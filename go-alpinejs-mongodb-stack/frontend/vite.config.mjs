@@ -17,7 +17,7 @@ export default defineConfig({
     handlebars({
       partialDirectory: 'src/partials', 
       context: {
-        siteTitle: 'My Static Site',
+        siteTitle: 'shop',
       },
     }),
   ],
