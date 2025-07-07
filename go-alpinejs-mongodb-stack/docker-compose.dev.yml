@@ -4,7 +4,10 @@ services:
       context: ./backend
       dockerfile: Dockerfile.dev
     volumes:
-      - ./backend:/app
+      - ./backend/.air.toml:/app/.air.toml          
+      - ./backend/src:/app/src                      
+      - ./backend/go.mod:/app/go.mod                
+      - ./backend/go.sum:/app/go.sum               
     ports:
       - "8080:8080"
     environment:

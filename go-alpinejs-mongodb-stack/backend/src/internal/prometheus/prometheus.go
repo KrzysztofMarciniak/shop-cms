@@ -26,3 +26,7 @@ func InitPrometheus() {
 		http.ListenAndServe("0.0.0.0:9091", prometheusMux)
 	}()
 }
+
+func TrackRequest(path string) {
+	RequestCounter.WithLabelValues(path).Inc()
+}

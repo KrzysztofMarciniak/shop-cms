@@ -2,7 +2,7 @@ package logs
 
 import (
 	"os"
-
+	"net/http"
 	log "github.com/sirupsen/logrus"
 )
 
@@ -19,4 +19,18 @@ func InitLogs() {
 	log.SetOutput(f)
 	log.SetFormatter(&log.JSONFormatter{})
 	log.SetLevel(log.InfoLevel)
+}
+
+func LogRequest(r *http.Request, path string, statusCode int, meta map[string]interface{}) {
+	entry := log.WithFields(log.Fields{
+		"path":   path,
+		"method": r.Method,
+		"status": statusCode,
+	})
+
+	for k, v := range meta {
+		entry = entry.WithField(k, v)
+	}
+
+	entry.Info("Handled request")
 }
