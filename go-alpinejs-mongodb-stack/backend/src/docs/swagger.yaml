@@ -1,0 +1,63 @@
+definitions:
+  date.DateResponse:
+    properties:
+      date:
+        type: string
+    type: object
+  health.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /date:
+    get:
+      description: Returns the server’s current date and time
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/date.DateResponse'
+      summary: Current Date
+      tags:
+      - date
+  /db:
+    get:
+      description: Checks if database connection is alive and returns status and message.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: status and message
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: error message
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Database Status
+      tags:
+      - db
+  /health:
+    get:
+      description: Returns the health status of the service
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/health.HealthResponse'
+      summary: Health Check Endpoint
+      tags:
+      - health
+swagger: "2.0"

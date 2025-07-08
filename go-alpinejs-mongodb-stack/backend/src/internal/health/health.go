@@ -7,6 +7,18 @@ import (
 	"encoding/json"
 )
 
+// HealthResponse represents the JSON response from /health endpoint
+type HealthResponse struct {
+	Status string `json:"status" example:"ok"`
+}
+
+// HealthHandler godoc
+// @Summary      Health Check Endpoint
+// @Description  Returns the health status of the service
+// @Tags         health
+// @Produce      json
+// @Success      200  {object}  HealthResponse
+// @Router       /health [get]
 func HealthHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)

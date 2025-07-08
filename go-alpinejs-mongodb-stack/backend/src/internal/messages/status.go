@@ -1,5 +1,6 @@
 package messages
 
+// Status is the standard response status.
 type Status string
 
 const (

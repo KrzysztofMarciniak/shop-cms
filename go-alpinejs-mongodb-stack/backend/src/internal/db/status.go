@@ -8,6 +8,14 @@ import (
 	"backend/src/internal/prometheus"
 )
 
+// StatusHandler returns database connection status.
+// @Summary      Database Status
+// @Description  Checks if database connection is alive and returns status and message.
+// @Tags         db
+// @Produce      json
+// @Success      200  {object}  map[string]string  "status and message"
+// @Failure      500  {object}  map[string]string  "error message"
+// @Router       /db [get]
 func StatusHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	status, message, err := CheckConnection()

@@ -1,7 +1,8 @@
-package json 
+package json
 
 import (
-	""
+	"encoding/json"
+	"net/http"
 )
 
 func JsonResponse(w http.ResponseWriter, status int, payload any) {
