@@ -3,9 +3,6 @@ package db
 import (
 	"encoding/json"
 	"net/http"
-
-	log "github.com/sirupsen/logrus"
-	"backend/src/internal/prometheus"
 )
 
 // StatusHandler returns database connection status.
@@ -17,7 +14,6 @@ import (
 // @Failure      500  {object}  map[string]string  "error message"
 // @Router       /db [get]
 func StatusHandler(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
 	status, message, err := CheckConnection()
 	code := http.StatusOK
 	if err != nil {
@@ -28,12 +24,4 @@ func StatusHandler(w http.ResponseWriter, r *http.Request) {
 		"status":  string(status),
 		"message": string(message),
 	})
-	prometheus.RequestCounter.WithLabelValues("/api/db").Inc()
-	log.WithFields(log.Fields{
-		"path":    "/api/db",
-		"method":  r.Method,
-		"status":  status,
-		"message": message,
-		"error":   err,
-	}).Info("Served /api/db")
 }

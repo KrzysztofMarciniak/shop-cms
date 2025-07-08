@@ -18,7 +18,7 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/date.DateResponse"
+                            "$ref": "#/definitions/dat.DateResponse"
                         }
                     }
                 }
@@ -78,7 +78,7 @@
         }
     },
     "definitions": {
-        "date.DateResponse": {
+        "dat.DateResponse": {
             "type": "object",
             "properties": {
                 "date": {
