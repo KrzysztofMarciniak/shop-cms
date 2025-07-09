@@ -1,3 +1,5 @@
-{ "Index_greeting": "Witaj, świecie!",
-    "Menu_LanguageSelection": "Wybór języka"
+{
+    "Index_greeting": "Witaj, świecie!",
+    "Menu_LanguageSelection": "Wybór języka",
+    "Menu_About": "O mnie"
 }

@@ -50,7 +50,9 @@
         >
                 <!-- Nav Links -->
                 <a href='/' @click='close' class='block text-lg font-medium hover:underline'>Home</a>
-                <a href='/about' @click='close' class='block text-lg font-medium hover:underline'>About</a>
+                <a href='/about' @click='close' class='block text-lg font-medium hover:underline'><p
+                                x-text="window.Lang.t('Menu_About')"
+                        ></p></a>
                 <a href='#' @click='close' class='block text-lg font-medium hover:underline'>Contact</a>
 
                 <!-- Language Submenu -->

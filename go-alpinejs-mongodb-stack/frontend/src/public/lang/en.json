@@ -1,4 +1,5 @@
 {
     "Index_greeting": "Hello, world!",
-    "Menu_LanguageSelection": "Language Selection"
+    "Menu_LanguageSelection": "Language Selection",
+    "Menu_About": "About"
 }

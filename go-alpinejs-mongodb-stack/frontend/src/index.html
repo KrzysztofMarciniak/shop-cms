@@ -1,9 +1,7 @@
 {{> head }} {{> header }}
 
 <main class="max-w-4xl mx-auto py-8 px-4 bg-white shadow-md rounded mt-6">
-        <div x-data="lang">
-                <h1 x-text="t('Index_greeting')"></h1>
-        </div>
+        <h1 x-text="window.Lang.t('Index_greeting')"></h1>
 </main>
 
 {{> footer }}
