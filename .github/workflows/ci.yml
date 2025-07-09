@@ -17,6 +17,10 @@ jobs:
         with:
           go-version: '1.24'
 
+      - name: Generate go.sum
+        working-directory: go-alpinejs-mongodb-stack/backend/src
+        run: go mod tidy
+
       - name: Run tests
         working-directory: go-alpinejs-mongodb-stack/backend/src
         run: go test ./... -v
