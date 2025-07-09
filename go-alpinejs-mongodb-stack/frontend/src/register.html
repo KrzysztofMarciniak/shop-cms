@@ -82,12 +82,14 @@
                                 x-model="passwordRepeat"
                         />
                 </div>
+
                 <div class="flex flex-col space-y-2">
                         <label class="text-sm flex items-center space-x-2">
                                 <input
                                         type="checkbox"
                                         id="terms"
                                         x-model="acceptedTerms"
+                                        :value="true"
                                         required
                                         class="form-checkbox"
                                 />
@@ -106,6 +108,7 @@
                                         type="checkbox"
                                         id="privacy"
                                         x-model="acceptedPrivacy"
+                                        :value="true"
                                         required
                                         class="form-checkbox"
                                 />
@@ -119,8 +122,9 @@
                                 </span>
                         </label>
                 </div>
-                <div class="text-red-600" x-text="errorMessage"></div>
-                <div class="text-green-600" x-text="successMessage"></div>
+
+                <p class="text-red-600" x-text="errorMessage"></p>
+                <p class="text-green-600" x-text="successMessage"></p>
 
                 <button
                         type="submit"
@@ -146,9 +150,15 @@
                         errorMessage: '',
                         successMessage: '',
                         loading: false,
+
                         async submit() {
                                 this.errorMessage = '';
                                 this.successMessage = '';
+
+                                // Trim and normalize
+                                this.username = this.username.trim();
+                                this.email = this.email.trim().toLowerCase();
+                                this.emailRepeat = this.emailRepeat.trim().toLowerCase();
 
                                 if (
                                         !this.username ||
@@ -214,8 +224,9 @@
                                         }
                                 } catch {
                                         this.errorMessage = window.Lang.t('Generic_Error_Network');
+                                } finally {
+                                        this.loading = false;
                                 }
-                                this.loading = false;
                         },
                 };
         }
