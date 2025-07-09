@@ -1,7 +1,7 @@
 package router_test
 
 import (
-	"backend/src/router"
+	"backend/src/internal/router"
 	"net/http"
 	"net/http/httptest"
 	"testing"
