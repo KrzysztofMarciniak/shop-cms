@@ -4,16 +4,6 @@
         <div x-data="lang">
                 <h1 x-text="t('Index_greeting')"></h1>
         </div>
-
-        <section x-data="{ message: 'Hello World from Alpine!' }" class="mt-6 p-4 bg-white rounded shadow">
-                <p x-text="message" class="text-lg font-semibold"></p>
-                <button
-                        x-on:click="message = 'You clicked the button!'"
-                        class="mt-2 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
-                >
-                        Click me
-                </button>
-        </section>
 </main>
 
 {{> footer }}

@@ -1,4 +1,4 @@
-import './style.css'; // Tailwind
+import './style.css';
 import Lang from './lang.js';
 import Alpine from 'alpinejs';
 
@@ -11,6 +11,9 @@ function ensureLangCookie() {
 (async () => {
         ensureLangCookie();
         await Lang.init();
+
+        window.Lang = Lang;
+
         Alpine.data('lang', () => Lang);
         window.Alpine = Alpine;
         Alpine.start();

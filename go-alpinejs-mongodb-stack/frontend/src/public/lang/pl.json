@@ -1,1 +1,3 @@
-{ "Index_greeting": "Witaj, świecie!" }
+{ "Index_greeting": "Witaj, świecie!",
+    "Menu_LanguageSelection": "Wybór języka"
+}

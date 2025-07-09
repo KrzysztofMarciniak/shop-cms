@@ -1,1 +1,4 @@
-{ "Index_greeting": "Hallo, Welt!" }
+{
+    "Index_greeting": "Hallo, Welt!",
+    "Menu_LanguageSelection": "Sprachauswahl"
+}

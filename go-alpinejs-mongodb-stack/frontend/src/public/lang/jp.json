@@ -1,1 +1,3 @@
-{ "Index_greeting": "こんにちは、世界！" }
+{ "Index_greeting": "こんにちは、世界！",
+  "Menu_LanguageSelection": "言語選択"
+}
