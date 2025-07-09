@@ -1,0 +1,224 @@
+{{> head }} {{> header }}
+
+<main class="max-w-4xl mx-auto py-8 px-4 bg-white shadow-md rounded mt-6">
+        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang.t('Register_TitlePage')"></h1>
+
+        <form id="registerForm" x-data="registerForm()" @submit.prevent="submit" class="space-y-4">
+                <div>
+                        <label
+                                for="username"
+                                class="block font-medium"
+                                x-text="window.Lang.t('Register_Username')"
+                        ></label>
+                        <input
+                                id="username"
+                                name="username"
+                                type="text"
+                                required
+                                minlength="3"
+                                class="w-full border border-gray-300 rounded px-3 py-2"
+                                x-model="username"
+                        />
+                </div>
+
+                <div>
+                        <label for="email" class="block font-medium" x-text="window.Lang.t('Register_Email')"></label>
+                        <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                required
+                                class="w-full border border-gray-300 rounded px-3 py-2"
+                                x-model="email"
+                        />
+                </div>
+
+                <div>
+                        <label
+                                for="emailRepeat"
+                                class="block font-medium"
+                                x-text="window.Lang.t('Register_EmailRepeat')"
+                        ></label>
+                        <input
+                                id="emailRepeat"
+                                name="emailRepeat"
+                                type="email"
+                                required
+                                class="w-full border border-gray-300 rounded px-3 py-2"
+                                x-model="emailRepeat"
+                        />
+                </div>
+
+                <div>
+                        <label
+                                for="password"
+                                class="block font-medium"
+                                x-text="window.Lang.t('Register_Password')"
+                        ></label>
+                        <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                required
+                                minlength="8"
+                                class="w-full border border-gray-300 rounded px-3 py-2"
+                                x-model="password"
+                        />
+                </div>
+
+                <div>
+                        <label
+                                for="passwordRepeat"
+                                class="block font-medium"
+                                x-text="window.Lang.t('Register_PasswordRepeat')"
+                        ></label>
+                        <input
+                                id="passwordRepeat"
+                                name="passwordRepeat"
+                                type="password"
+                                required
+                                minlength="8"
+                                class="w-full border border-gray-300 rounded px-3 py-2"
+                                x-model="passwordRepeat"
+                        />
+                </div>
+                <div class="flex flex-col space-y-2">
+                        <label class="text-sm flex items-center space-x-2">
+                                <input
+                                        type="checkbox"
+                                        id="terms"
+                                        x-model="acceptedTerms"
+                                        required
+                                        class="form-checkbox"
+                                />
+                                <span>
+                                        <a
+                                                href="/terms"
+                                                target="_blank"
+                                                class="underline hover:text-blue-600"
+                                                x-text="window.Lang.t('Register_Terms')"
+                                        ></a>
+                                </span>
+                        </label>
+
+                        <label class="text-sm flex items-center space-x-2">
+                                <input
+                                        type="checkbox"
+                                        id="privacy"
+                                        x-model="acceptedPrivacy"
+                                        required
+                                        class="form-checkbox"
+                                />
+                                <span>
+                                        <a
+                                                href="/privacy"
+                                                target="_blank"
+                                                class="underline hover:text-blue-600"
+                                                x-text="window.Lang.t('Register_Privacy')"
+                                        ></a>
+                                </span>
+                        </label>
+                </div>
+                <div class="text-red-600" x-text="errorMessage"></div>
+                <div class="text-green-600" x-text="successMessage"></div>
+
+                <button
+                        type="submit"
+                        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+                        :disabled="loading"
+                >
+                        <span x-show="!loading" x-text="window.Lang.t('Register_Button')"></span>
+                        <span x-show="loading" x-text="window.Lang.t('Register_ButtonInProgress')"></span>
+                </button>
+        </form>
+</main>
+
+<script>
+        function registerForm() {
+                return {
+                        username: '',
+                        email: '',
+                        emailRepeat: '',
+                        password: '',
+                        passwordRepeat: '',
+                        acceptedTerms: false,
+                        acceptedPrivacy: false,
+                        errorMessage: '',
+                        successMessage: '',
+                        loading: false,
+                        async submit() {
+                                this.errorMessage = '';
+                                this.successMessage = '';
+
+                                if (
+                                        !this.username ||
+                                        !this.email ||
+                                        !this.emailRepeat ||
+                                        !this.password ||
+                                        !this.passwordRepeat
+                                ) {
+                                        this.errorMessage = window.Lang.t('Register_Error_RequiredField');
+                                        return;
+                                }
+                                if (!/.+@.+\..+/.test(this.email)) {
+                                        this.errorMessage = window.Lang.t('Register_Error_InvalidEmail');
+                                        return;
+                                }
+                                if (this.email !== this.emailRepeat) {
+                                        this.errorMessage = window.Lang.t('Register_Error_EmailMismatch');
+                                        return;
+                                }
+                                if (this.password.length < 8) {
+                                        this.errorMessage = window.Lang.t('Register_Error_WeakPassword');
+                                        return;
+                                }
+                                if (this.password !== this.passwordRepeat) {
+                                        this.errorMessage = window.Lang.t('Register_Error_PasswordMismatch');
+                                        return;
+                                }
+                                if (!this.acceptedTerms) {
+                                        this.errorMessage = window.Lang.t('Register_Error_Terms');
+                                        return;
+                                }
+                                if (!this.acceptedPrivacy) {
+                                        this.errorMessage = window.Lang.t('Register_Error_Privacy');
+                                        return;
+                                }
+
+                                this.loading = true;
+                                try {
+                                        const res = await fetch('/api/register', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                body: JSON.stringify({
+                                                        username: this.username,
+                                                        email: this.email,
+                                                        password: this.password,
+                                                }),
+                                        });
+                                        const data = await res.json();
+                                        if (!res.ok) {
+                                                this.errorMessage =
+                                                        window.Lang.t(data.code) ||
+                                                        window.Lang.t('Register_Error_Failed');
+                                        } else {
+                                                this.successMessage = window.Lang.t('Register_Success');
+                                                this.username =
+                                                        this.email =
+                                                        this.emailRepeat =
+                                                        this.password =
+                                                        this.passwordRepeat =
+                                                                '';
+                                                this.acceptedTerms = false;
+                                                this.acceptedPrivacy = false;
+                                        }
+                                } catch {
+                                        this.errorMessage = window.Lang.t('Generic_Error_Network');
+                                }
+                                this.loading = false;
+                        },
+                };
+        }
+</script>
+
+{{> footer }}

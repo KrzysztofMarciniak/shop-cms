@@ -1,0 +1,55 @@
+<div x-data='{ openLang: false }' class='relative'>
+        <button
+                @click='openLang = !openLang'
+                class='w-full text-left font-medium hover:underline flex justify-between items-center'
+                type='button'
+        >
+                <span x-text="window.Lang.t('Menu_LanguageSelection') || 'Language Selection'"></span>
+                <svg
+                        :class="{ 'rotate-180': openLang }"
+                        class='w-4 h-4 transition-transform'
+                        fill='none'
+                        stroke='currentColor'
+                        viewBox='0 0 24 24'
+                >
+                        <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7' />
+                </svg>
+        </button>
+        <div
+                x-show='openLang'
+                x-transition
+                class='mt-2 space-y-1 pl-4 border-l border-gray-600'
+                @click.away='openLang = false'
+        >
+                <button
+                        @click="$parent.setLang('en'); openLang = false"
+                        class='block w-full text-left hover:underline'
+                        title='English'
+                >🇺🇸 English</button>
+                <button
+                        @click="setLang('pl'); openLang = false"
+                        class='block w-full text-left hover:underline'
+                        title='Polski'
+                >🇵🇱 Polski</button>
+                <button
+                        @click="setLang('de'); openLang = false"
+                        class='block w-full text-left hover:underline'
+                        title='Deutsch'
+                >🇩🇪 Deutsch</button>
+                <button
+                        @click="setLang('fre'); openLang = false"
+                        class='block w-full text-left hover:underline'
+                        title='Français'
+                >🇫🇷 Français</button>
+                <button
+                        @click="setLang('zh'); openLang = false"
+                        class='block w-full text-left hover:underline'
+                        title='中文'
+                >🇨🇳 中文</button>
+                <button
+                        @click="setLang('jp'); openLang = false"
+                        class='block w-full text-left hover:underline'
+                        title='日本語'
+                >🇯🇵 日本語</button>
+        </div>
+</div>

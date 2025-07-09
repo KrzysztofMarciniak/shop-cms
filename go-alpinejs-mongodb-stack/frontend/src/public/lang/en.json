@@ -1,5 +1,41 @@
 {
-    "Index_greeting": "Hello, world!",
-    "Menu_LanguageSelection": "Language Selection",
-    "Menu_About": "About"
+  "Generic_Error_Network": "Network error. Please check your connection.",
+
+  "Index_greeting": "Hello, world!",
+  "Menu_LanguageSelection": "Language Selection",
+  "Menu_About": "About",
+
+  "Register_TitlePage": "Register",
+  "Register_Username": "Username",
+  "Register_Button": "Register",
+  "Register_ButtonInProgress": "Registering...",
+  "Register_Email": "Email",
+  "Register_EmailRepeat": "Repeat Email",
+  "Register_Password": "Password",
+  "Register_PasswordRepeat": "Repeat Password",
+  "Register_FullName": "Full Name",
+  "Register_Phone": "Phone Number",
+  "Register_Address": "Address",
+  "Register_Postcode": "Postal Code",
+  "Register_City": "City",
+  "Register_Terms": "I accept the Terms and Conditions",
+  "Register_Privacy": "I agree to the Privacy Policy",
+
+  "Register_Error_EmailMismatch": "Emails do not match.",
+  "Register_Error_PasswordMismatch": "Passwords do not match.",
+  "Register_Error_Terms": "You must accept the Terms and Conditions.",
+  "Register_Error_Privacy": "You must accept the Privacy Policy.",
+  "Register_Error_RequiredField": "All fields are required.",
+  "Register_Error_InvalidEmail": "Please enter a valid email address.",
+  "Register_Error_WeakPassword": "Password must be at least 8 characters.",
+  "Register_Error_UsernameTaken": "This username is already taken.",
+  "Register_Error_EmailTaken": "This email is already registered.",
+  "Register_Error_Failed": "Registration failed. Please try again.",
+  "Register_Success": "Registration successful.",
+
+  "Privacy_Title": "Privacy Policy",
+  "Privacy_Text": "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information in compliance with applicable laws.",
+
+  "Terms_Title": "Terms and Conditions",
+  "Terms_Text": "Welcome to our store. By accessing or using our services, you agree to comply with these Terms and Conditions. You confirm that you are at least 18 years old. We collect and process your personal data in accordance with applicable privacy laws. We reserve the right to modify these terms at any time; continued use constitutes acceptance of the updated terms."
 }
