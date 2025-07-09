@@ -8,6 +8,16 @@
         <div class='flex items-center justify-between'>
                 <div class='text-2xl font-semibold tracking-wide'>My Site</div>
 
+                <!-- Language Picker -->
+                <div class='flex gap-2 items-center'>
+                        <button @click="setLang('en')" title='English'>🇺🇸</button>
+                        <button @click="setLang('pl')" title='Polski'>🇵🇱</button>
+                        <button @click="setLang('de')" title='Deutsch'>🇩🇪</button>
+                        <button @click="setLang('fre')" title='Français'>🇫🇷</button>
+                        <button @click="setLang('zh')" title='中文'>🇨🇳</button>
+                        <button @click="setLang('jp')" title='日本語'>🇯🇵</button>
+                </div>
+
                 <!-- Hamburger -->
                 <button
                         @click='toggle'
@@ -49,8 +59,8 @@
                 class='absolute top-full inset-x-0 bg-gray-800 rounded-b-lg shadow-lg p-6 mt-2 space-y-4'
         >
                 <!-- Nav Links -->
-                <a href='#' @click='close' class='block text-lg font-medium hover:underline'>Home</a>
-                <a href='#' @click='close' class='block text-lg font-medium hover:underline'>About</a>
+                <a href='/' @click='close' class='block text-lg font-medium hover:underline'>Home</a>
+                <a href='/about' @click='close' class='block text-lg font-medium hover:underline'>About</a>
                 <a href='#' @click='close' class='block text-lg font-medium hover:underline'>Contact</a>
 
                 <!-- Status + Date -->
@@ -74,5 +84,6 @@
         'Healthy', error: 'Unhealthy', loading: 'Loading...' }[this.status]; }, toggle() { this.open = !this.open; },
         close() { this.open = false; }, async init() { try { const health = await fetch('/api/health'); this.status =
         health.ok ? 'ok' : 'error'; } catch { this.status = 'error'; } try { const date = await fetch('/api/date');
-        const json = await date.json(); this.date = json.date || ''; } catch { this.date = ''; } } } }
+        const json = await date.json(); this.date = json.date || ''; } catch { this.date = ''; } }, setLang(lang) {
+        document.cookie = `lang=${lang}; path=/; max-age=31536000`; location.reload(); } }; }
 </script>

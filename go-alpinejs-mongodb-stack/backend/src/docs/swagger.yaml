@@ -1,5 +1,5 @@
 definitions:
-  dat.DateResponse:
+  date.DateResponse:
     properties:
       date:
         type: string
@@ -22,7 +22,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dat.DateResponse'
+            $ref: '#/definitions/date.DateResponse'
       summary: Current Date
       tags:
       - date

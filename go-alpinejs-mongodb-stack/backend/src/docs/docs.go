@@ -29,7 +29,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/dat.DateResponse"
+                            "$ref": "#/definitions/date.DateResponse"
                         }
                     }
                 }
@@ -89,7 +89,7 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "dat.DateResponse": {
+        "date.DateResponse": {
             "type": "object",
             "properties": {
                 "date": {
