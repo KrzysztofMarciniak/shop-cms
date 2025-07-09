@@ -18,4 +18,5 @@ jobs:
           go-version: '1.24'
 
       - name: Run tests
+        working-directory: backend/src
         run: go test ./... -v
