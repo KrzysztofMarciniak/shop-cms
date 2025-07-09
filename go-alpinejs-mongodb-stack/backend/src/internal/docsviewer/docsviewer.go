@@ -30,10 +30,10 @@ func buildHTML() string {
 	raw := docs.SwaggerInfo.ReadDoc()
 	var parsed struct {
 		Paths       map[string]map[string]struct {
-			Summary     string                 `json:"summary"`
-			Description string                 `json:"description"`
-			Tags        []string               `json:"tags"`
-			Produces    []string               `json:"produces"`
+			Summary     string                   `json:"summary"`
+			Description string                   `json:"description"`
+			Tags        []string                 `json:"tags"`
+			Produces    []string                 `json:"produces"`
 			Responses   map[string]struct {
 				Description string                 `json:"description"`
 				Schema      map[string]interface{} `json:"schema"`
@@ -44,37 +44,112 @@ func buildHTML() string {
 	if err := json.Unmarshal([]byte(raw), &parsed); err != nil {
 		return fmt.Sprintf("<h1>Error parsing swagger spec: %v</h1>", err)
 	}
+
 	var sb strings.Builder
-	sb.WriteString(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>API Routes</title>
+
+	sb.WriteString(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>API Documentation</title>
 <style>
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#000;color:#ddd;margin:2rem;-webkit-font-smoothing:antialiased}
-  h1{color:#0af;margin-bottom:.5rem;text-align:center}
-  .summary-center{font-size:1.3em;margin-bottom:1rem;color:#0af;font-weight:700;text-align:center}
-  ul{list-style:none;padding:0;max-width:900px;margin:auto}
-  li{background:#111;margin:1rem 0;padding:1rem;border-radius:6px;box-shadow:0 1px 8px rgba(0,170,255,.3);transition:background .3s}
-  li:hover{background:#222}
-  code,pre{background:#222;padding:.2rem .4rem;border-radius:3px;font-size:.9em;color:#fff}
-  .method{display:inline-block;min-width:60px;font-weight:700;padding:.2rem .5rem;border-radius:3px;text-transform:uppercase;font-size:.9em;margin-right:1rem;user-select:none}
-  .get{background:#28a745}.post{background:#007bff}.put{background:#ffc107;color:#212529}.delete{background:#dc3545}.patch{background:#17a2b8}
-  .summary{font-weight:700;font-size:1.1em;margin-top:.5rem}.desc{margin:.5rem 0;white-space:pre-wrap;color:#aaa}.tags{font-style:italic;color:#666;font-size:.9em}
-  .responses{margin-top:.5rem}.response-code{font-weight:700}.schema{margin-left:1rem;font-family:monospace;white-space:pre-wrap;background:#111;padding:.5rem;border-radius:4px;overflow-x:auto}
+	body {
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+		background: #fff;
+		color: #333;
+		margin: 2rem auto;
+		max-width: 900px;
+		-webkit-font-smoothing: antialiased;
+	}
+	h1 {
+		text-align: center;
+		color: #222;
+		margin-bottom: 1rem;
+	}
+	.endpoint {
+		background: #f9f9f9;
+		border: 1px solid #ddd;
+		border-radius: 6px;
+		margin: 1rem 0;
+		padding: 1rem;
+		transition: background-color 0.3s;
+	}
+	.endpoint:hover {
+		background-color: #f0f0f0;
+	}
+	code {
+		background: #eee;
+		padding: 0.2rem 0.4rem;
+		border-radius: 3px;
+		font-size: 0.95em;
+	}
+	.method {
+		display: inline-block;
+		min-width: 60px;
+		font-weight: 700;
+		padding: 0.2rem 0.5rem;
+		border-radius: 3px;
+		text-transform: uppercase;
+		font-size: 0.9em;
+		margin-right: 1rem;
+		user-select: none;
+		color: #fff;
+	}
+	.get { background-color: #28a745; }
+	.post { background-color: #007bff; }
+	.put { background-color: #ffc107; color: #212529; }
+	.delete { background-color: #dc3545; }
+	.patch { background-color: #17a2b8; }
+	.summary {
+		font-weight: 700;
+		font-size: 1.1em;
+		margin: 0.5rem 0;
+	}
+	.description {
+		margin: 0.5rem 0;
+		color: #555;
+		white-space: pre-wrap;
+	}
+	.tags {
+		font-style: italic;
+		color: #777;
+		font-size: 0.9em;
+		margin-bottom: 0.5rem;
+	}
+	.responses {
+		margin-top: 1rem;
+	}
+	.response-code {
+		font-weight: 700;
+	}
+	.schema {
+		margin-left: 1rem;
+		font-family: monospace;
+		white-space: pre-wrap;
+		background: #f5f5f5;
+		padding: 0.5rem;
+		border-radius: 4px;
+		overflow-x: auto;
+		border: 1px solid #ddd;
+		margin-top: 0.25rem;
+	}
 </style>
 </head><body>
-<h1>API Endpoints</h1>`)
-	total := 0
-	for _, m := range parsed.Paths {
-		total += len(m)
+<h1>API Documentation</h1>
+`)
+
+	totalEndpoints := 0
+	for _, methods := range parsed.Paths {
+		totalEndpoints += len(methods)
 	}
-	sb.WriteString(fmt.Sprintf(`<div class="summary-center">%d endpoints</div><ul>`, total))
+	sb.WriteString(fmt.Sprintf(`<p style="text-align:center; font-weight:bold; margin-bottom: 1rem;">Total endpoints: %d</p>`, totalEndpoints))
+
 	for path, methods := range parsed.Paths {
 		for method, info := range methods {
-			sb.WriteString(fmt.Sprintf(`<li><span class="method %s">%s</span><code>%s</code>`,
+			sb.WriteString(fmt.Sprintf(`<div class="endpoint"><span class="method %s">%s</span><code>%s</code>`,
 				methodClass(method), strings.ToUpper(method), html.EscapeString(path)))
+
 			if info.Summary != "" {
 				sb.WriteString(fmt.Sprintf(`<div class="summary">%s</div>`, html.EscapeString(info.Summary)))
 			}
 			if info.Description != "" {
-				sb.WriteString(fmt.Sprintf(`<div class="desc">%s</div>`, html.EscapeString(info.Description)))
+				sb.WriteString(fmt.Sprintf(`<div class="description">%s</div>`, html.EscapeString(info.Description)))
 			}
 			if len(info.Tags) > 0 {
 				sb.WriteString(fmt.Sprintf(`<div class="tags">Tags: %s</div>`, html.EscapeString(strings.Join(info.Tags, ", "))))
@@ -94,11 +169,11 @@ func buildHTML() string {
 				}
 				sb.WriteString(`</li>`)
 			}
-			sb.WriteString(`</ul></div></li>`)
+			sb.WriteString(`</ul></div></div>`)
 		}
 	}
 
-	sb.WriteString("</ul></body></html>")
+	sb.WriteString(`</body></html>`)
 	return sb.String()
 }
 
@@ -110,7 +185,7 @@ func DocsViewer(w http.ResponseWriter, r *http.Request) {
 }
 
 func methodClass(m string) string {
-	switch m {
+	switch strings.ToLower(m) {
 	case "get":
 		return "get"
 	case "post":
@@ -128,11 +203,12 @@ func methodClass(m string) string {
 
 func renderSchema(sb *strings.Builder, schema map[string]interface{}, defs map[string]Definition, indent int) {
 	indentStr := strings.Repeat("  ", indent)
+
 	if ref, ok := schema["$ref"].(string); ok {
 		key := ref[strings.LastIndex(ref, "/")+1:]
-		def, ok := defs[key]
-		if !ok {
-			sb.WriteString(fmt.Sprintf("%s%s (not found)\n", indentStr, key))
+		def, found := defs[key]
+		if !found {
+			sb.WriteString(fmt.Sprintf("%s%s (definition not found)\n", indentStr, key))
 			return
 		}
 		sb.WriteString(fmt.Sprintf("%s%s {\n", indentStr, key))
@@ -152,6 +228,7 @@ func renderSchema(sb *strings.Builder, schema map[string]interface{}, defs map[s
 		sb.WriteString(fmt.Sprintf("%s}\n", indentStr))
 		return
 	}
+
 	if t, ok := schema["type"].(string); ok {
 		sb.WriteString(fmt.Sprintf("%stype: %s\n", indentStr, t))
 		switch t {
@@ -174,8 +251,9 @@ func renderSchema(sb *strings.Builder, schema map[string]interface{}, defs map[s
 				renderSchema(sb, items, defs, indent+1)
 			}
 		}
-	} else {
-		b, _ := json.MarshalIndent(schema, "", "  ")
-		sb.WriteString(indentStr + string(b) + "\n")
+		return
 	}
+
+	b, _ := json.MarshalIndent(schema, "", "  ")
+	sb.WriteString(indentStr + string(b) + "\n")
 }
