@@ -140,13 +140,14 @@
                         </label>
                 </div>
 
-                <p class="text-red-600" x-text="errorMessage"></p>
-                <p class="text-green-600" x-text="successMessage"></p>
+                <p class="error-message" x-show="errorMessage" x-text="errorMessage"></p>
+                <p class="success-message" x-show="successMessage" x-text="successMessage"></p>
 
                 <button
                         type="submit"
                         class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
                         :disabled="loading"
+                        :class="{ 'pointer-events-none': loading }"
                 >
                         <span x-show="!loading" x-text="window.Lang.t('Register_Button')"></span>
                         <span x-show="loading" x-text="window.Lang.t('Register_ButtonInProgress')"></span>
@@ -156,6 +157,23 @@
 
 <script>
         function registerForm() {
+                const handler = window.useFormHandler(
+                        async ({ firstName, surname, email, password }) => {
+                                const res = await fetch('/api/register', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ firstName, surname, email, password }),
+                                });
+                                const data = await res.json();
+                                if (!res.ok) throw data;
+                                return data;
+                        },
+                        {
+                                onSuccessMsg: window.Lang.t('Register_Success'),
+                                onErrorMsg: window.Lang.t('Register_Error_Failed'),
+                        }
+                );
+
                 return {
                         firstName: '',
                         surname: '',
@@ -214,24 +232,19 @@
                                 }
 
                                 this.loading = true;
+
                                 try {
-                                        const res = await fetch('/api/register', {
-                                                method: 'POST',
-                                                headers: { 'Content-Type': 'application/json' },
-                                                body: JSON.stringify({
-                                                        firstName: this.firstName,
-                                                        surname: this.surname,
-                                                        email: this.email,
-                                                        password: this.password,
-                                                }),
+                                        await handler.handle({
+                                                firstName: this.firstName,
+                                                surname: this.surname,
+                                                email: this.email,
+                                                password: this.password,
                                         });
-                                        const data = await res.json();
-                                        if (!res.ok) {
-                                                this.errorMessage = window.Lang.t(
-                                                        data.lang_code || 'Register_Error_Failed'
-                                                );
-                                        } else {
-                                                this.successMessage = window.Lang.t('Register_Success');
+
+                                        this.errorMessage = handler.errorMessage;
+                                        this.successMessage = handler.successMessage;
+
+                                        if (!this.errorMessage) {
                                                 this.firstName =
                                                         this.surname =
                                                         this.email =
@@ -243,7 +256,8 @@
                                                 this.acceptedPrivacy = false;
                                         }
                                 } catch {
-                                        this.errorMessage = window.Lang.t('Generic_Error_Network');
+                                        this.errorMessage = handler.errorMessage;
+                                        this.successMessage = '';
                                 } finally {
                                         this.loading = false;
                                 }

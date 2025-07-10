@@ -89,7 +89,7 @@ const docTemplate = `{
         },
         "/register": {
             "post": {
-                "description": "Registers a new user with first name, surname, email, and password",
+                "description": "Registers a user with first name, surname, email, and password",
                 "consumes": [
                     "application/json"
                 ],
@@ -99,7 +99,7 @@ const docTemplate = `{
                 "tags": [
                     "auth"
                 ],
-                "summary": "Register Endpoint",
+                "summary": "Register a new user",
                 "parameters": [
                     {
                         "description": "Registration payload",
@@ -113,7 +113,7 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "201": {
-                        "description": "message: registration success",
+                        "description": "lang_code: Register_Success",
                         "schema": {
                             "type": "object",
                             "additionalProperties": {
@@ -122,21 +122,30 @@ const docTemplate = `{
                         }
                     },
                     "400": {
-                        "description": "invalid JSON or input",
+                        "description": "lang_code: Register_Error_WeakPassword, etc.",
                         "schema": {
-                            "type": "string"
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
                         }
                     },
                     "405": {
-                        "description": "method not allowed",
+                        "description": "lang_code: Register_Error_Failed",
                         "schema": {
-                            "type": "string"
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
                         }
                     },
                     "409": {
-                        "description": "duplicate email",
+                        "description": "lang_code: Register_Error_EmailTaken",
                         "schema": {
-                            "type": "string"
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
                         }
                     }
                 }
@@ -165,15 +174,19 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "email": {
+                    "description": "Email address\nrequired: true",
                     "type": "string"
                 },
                 "firstName": {
+                    "description": "First name of the user\nrequired: true",
                     "type": "string"
                 },
                 "password": {
+                    "description": "Password (min 8 characters)\nrequired: true",
                     "type": "string"
                 },
                 "surname": {
+                    "description": "Surname of the user\nrequired: true",
                     "type": "string"
                 }
             }

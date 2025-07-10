@@ -13,12 +13,24 @@ definitions:
   register.RegisterRequest:
     properties:
       email:
+        description: |-
+          Email address
+          required: true
         type: string
       firstName:
+        description: |-
+          First name of the user
+          required: true
         type: string
       password:
+        description: |-
+          Password (min 8 characters)
+          required: true
         type: string
       surname:
+        description: |-
+          Surname of the user
+          required: true
         type: string
     type: object
 info:
@@ -75,7 +87,7 @@ paths:
     post:
       consumes:
       - application/json
-      description: Registers a new user with first name, surname, email, and password
+      description: Registers a user with first name, surname, email, and password
       parameters:
       - description: Registration payload
         in: body
@@ -87,24 +99,30 @@ paths:
       - application/json
       responses:
         "201":
-          description: 'message: registration success'
+          description: 'lang_code: Register_Success'
           schema:
             additionalProperties:
               type: string
             type: object
         "400":
-          description: invalid JSON or input
+          description: 'lang_code: Register_Error_WeakPassword, etc.'
           schema:
-            type: string
+            additionalProperties:
+              type: string
+            type: object
         "405":
-          description: method not allowed
+          description: 'lang_code: Register_Error_Failed'
           schema:
-            type: string
+            additionalProperties:
+              type: string
+            type: object
         "409":
-          description: duplicate email
+          description: 'lang_code: Register_Error_EmailTaken'
           schema:
-            type: string
-      summary: Register Endpoint
+            additionalProperties:
+              type: string
+            type: object
+      summary: Register a new user
       tags:
       - auth
 swagger: "2.0"

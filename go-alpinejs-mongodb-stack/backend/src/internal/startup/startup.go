@@ -12,7 +12,6 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
-// ExecuteStartup runs startup tasks in order
 func ExecuteStartup() {
 	tasks := []func(){
 		MongoDBEmailUniqueIndex,
