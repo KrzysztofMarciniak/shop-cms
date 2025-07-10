@@ -10,3 +10,9 @@ func Respond(w http.ResponseWriter, status int, langCode string) {
 		"lang_code": langCode,
 	})
 }
+
+
+func JSON(w http.ResponseWriter, status int, data map[string]string) {
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(data)
+}

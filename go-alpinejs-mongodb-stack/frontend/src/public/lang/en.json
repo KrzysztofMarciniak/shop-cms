@@ -11,7 +11,7 @@
   "Menu_LanguageSelection": "Language Selection",
   "Menu_About": "About",
 
-  "_comment": "Form Section:",
+  "_comment": "Register Form Section:",
 
   "Register_TitlePage": "Register",
   "Register_Username": "Username",
@@ -30,13 +30,24 @@
   "Register_Error_Terms": "You must accept the Terms and Conditions.",
   "Register_Error_Privacy": "You must accept the Privacy Policy.",
 
-  "_comment": "Backend Reply Section:",
+  "_comment": "Register Backend Reply Section:",
 
   "Register_Error_Failed": "Registration failed. Please try again.",
   "Register_Error_InvalidFirstNameOrSurnameInput": "First name and surname are required.",
   "Register_Success": "Registration successful.",
   "Register_Error_EmailTaken": "This email is already registered.",
   "Register_Error_WeakPassword": "Password must be at least 8 characters.",
+
+  "_comment": "Login Form:",
+  "Login_Title":       "Login",
+  "Login_Email":       "Email",
+  "Login_Password":    "Password",
+  "Login_Button":      "Log in",
+  "Login_ButtonInProgress": "Logging in...",
+
+  "_comment": "Login Backend:",
+  "Login_Error_Failed":     "Login failed. Please try again.",
+  "Login_Success":          "Login successful.",
 
   "Privacy_Title": "Privacy Policy",
   "Privacy_Text": "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information in compliance with applicable laws.",

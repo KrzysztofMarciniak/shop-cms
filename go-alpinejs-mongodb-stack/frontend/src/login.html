@@ -1,0 +1,101 @@
+{{> head }} {{> header }}
+
+<main class="max-w-md mx-auto py-8 px-4 bg-white shadow-md rounded mt-6">
+        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang.t('Login_Title')"></h1>
+        <form id="loginForm" x-data="loginForm()" @submit.prevent="submit" class="space-y-4">
+                <div>
+                        <label for="email" class="block font-medium" x-text="window.Lang.t('Login_Email')"></label>
+                        <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                required
+                                class="w-full border rounded px-3 py-2"
+                                x-model="email"
+                        />
+                </div>
+                <div>
+                        <label
+                                for="password"
+                                class="block font-medium"
+                                x-text="window.Lang.t('Login_Password')"
+                        ></label>
+                        <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                required
+                                minlength="8"
+                                class="w-full border rounded px-3 py-2"
+                                x-model="password"
+                        />
+                </div>
+                <p class="error-message" x-show="errorMessage" x-text="errorMessage"></p>
+                <p class="success-message" x-show="successMessage" x-text="successMessage"></p>
+                <button
+                        type="submit"
+                        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+                        :disabled="loading"
+                        :class="{ 'pointer-events-none': loading }"
+                >
+                        <span x-show="!loading" x-text="window.Lang.t('Login_Button')"></span>
+                        <span x-show="loading" x-text="window.Lang.t('Login_ButtonInProgress')"></span>
+                </button>
+        </form>
+</main>
+
+<script>
+        function loginForm() {
+                const handler = window.useFormHandler(
+                        async ({ email, password }) => {
+                                const res = await fetch('/api/login', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ email, password }),
+                                });
+                                const data = await res.json();
+                                if (!res.ok) throw data;
+                        },
+                        {
+                                onSuccessMsg: window.Lang.t('Login_Success'),
+                                onErrorMsg: window.Lang.t('Login_Error_Failed'),
+                        }
+                );
+
+                return {
+                        email: '',
+                        password: '',
+                        errorMessage: '',
+                        successMessage: '',
+                        loading: false,
+
+                        async submit() {
+                                this.errorMessage = '';
+                                this.successMessage = '';
+                                if (!/.+@.+\..+/.test(this.email)) {
+                                        this.errorMessage = window.Lang.t('Generic_Error_InvalidEmail');
+                                        return;
+                                }
+                                this.loading = true;
+                                try {
+                                        await handler.handle({
+                                                email: this.email.trim().toLowerCase(),
+                                                password: this.password,
+                                        });
+                                        this.errorMessage = handler.errorMessage;
+                                        this.successMessage = handler.successMessage;
+                                        if (!this.errorMessage) {
+                                                window.location.href = '/';
+                                        }
+                                } catch {
+                                        this.errorMessage = handler.errorMessage;
+                                        this.successMessage = '';
+                                } finally {
+                                        this.loading = false;
+                                }
+                        },
+                };
+        }
+</script>
+
+{{> footer }}

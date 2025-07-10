@@ -7,6 +7,7 @@ import (
 	"backend/src/internal/middleware"
 	"backend/src/internal/docsviewer"
 	"backend/src/internal/register"
+	"backend/src/internal/login"
 	"net/http"
 )
 
@@ -18,6 +19,7 @@ func SetupRoutes() http.Handler {
 	mux.HandleFunc("/db", db.StatusHandler)
 	mux.HandleFunc("/docs", docsviewer.DocsViewer)
 	mux.HandleFunc("/register", register.RegisterHandler)
+	mux.HandleFunc("/login", login.LoginHandler)
 
 	chain := []middleware.Middleware{
 		middleware.WithJSONHeaders,
