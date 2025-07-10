@@ -6,7 +6,15 @@ function ensureLangCookie() {
         if (!document.cookie.includes('lang=')) {
                 document.cookie = 'lang=en; path=/; max-age=31536000'; // 1 year
         }
+        
 }
+
+function ensureThemeLocal() {
+    if (!localStorage.getItem('theme')) {
+        localStorage.setItem('theme', 'dark');
+    }
+}
+
 export function useFormHandler(submitFn, { onSuccessMsg = '', onErrorMsg = '' } = {}) {
         return {
                 loading: false,
@@ -35,6 +43,7 @@ export function useFormHandler(submitFn, { onSuccessMsg = '', onErrorMsg = '' } 
 }
 (async () => {
         ensureLangCookie();
+        ensureThemeLocal();
         await Lang.init();
 
         window.Lang = Lang;
