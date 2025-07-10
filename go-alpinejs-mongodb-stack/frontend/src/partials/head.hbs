@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" >
   <head>
     <meta charset="UTF-8" />
     <title>{{siteTitle}}</title>
@@ -9,6 +9,7 @@
 <body
   class="bg-blue-200 opacity-0 transition-opacity duration-500 ease-in-out"
   x-init="$nextTick(() => $el.classList.add('opacity-100'))"
+  x-data="cookieBanner()"
 >
 <noscript>
   <div style="color:red;">
