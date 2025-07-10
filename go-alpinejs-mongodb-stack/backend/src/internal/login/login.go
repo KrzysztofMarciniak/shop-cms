@@ -50,7 +50,20 @@ func generateToken(n int) (string, error) {
 	}
 	return hex.EncodeToString(b), nil
 }
-
+// LoginHandler handles user login
+//
+// @Summary      Login user
+// @Description  Authenticates user and creates a secure session cookie
+// @Tags         auth
+// @Accept       json
+// @Produce      json
+// @Param        payload  body      LoginRequest  true  "Login payload"
+// @Success      200      {object}  map[string]string  "lang_code: Login_Success"
+// @Failure      400      {object}  map[string]string  "lang_code: Login_Error_Failed"
+// @Failure      401      {object}  map[string]string  "lang_code: Login_Error_Failed"
+// @Failure      405      {object}  map[string]string  "lang_code: Generic_MethodNotAllowed"
+// @Failure      500      {object}  map[string]string  "lang_code: Generic_Error_Server"
+// @Router       /login [post]
 func LoginHandler(w http.ResponseWriter, request *http.Request) {
 	if request.Method != http.MethodPost {
 		respond.Respond(w, http.StatusMethodNotAllowed, "Generic_MethodNotAllowed")
