@@ -6,18 +6,35 @@
         <form id="registerForm" x-data="registerForm()" @submit.prevent="submit" class="space-y-4">
                 <div>
                         <label
-                                for="username"
+                                for="firstName"
                                 class="block font-medium"
-                                x-text="window.Lang.t('Register_Username')"
+                                x-text="window.Lang.t('Register_FirstName')"
                         ></label>
                         <input
-                                id="username"
-                                name="username"
+                                id="firstName"
+                                name="firstName"
                                 type="text"
                                 required
-                                minlength="3"
+                                minlength="1"
                                 class="w-full border border-gray-300 rounded px-3 py-2"
-                                x-model="username"
+                                x-model="firstName"
+                        />
+                </div>
+
+                <div>
+                        <label
+                                for="surname"
+                                class="block font-medium"
+                                x-text="window.Lang.t('Register_Surname')"
+                        ></label>
+                        <input
+                                id="surname"
+                                name="surname"
+                                type="text"
+                                required
+                                minlength="1"
+                                class="w-full border border-gray-300 rounded px-3 py-2"
+                                x-model="surname"
                         />
                 </div>
 
@@ -140,7 +157,8 @@
 <script>
         function registerForm() {
                 return {
-                        username: '',
+                        firstName: '',
+                        surname: '',
                         email: '',
                         emailRepeat: '',
                         password: '',
@@ -154,14 +172,14 @@
                         async submit() {
                                 this.errorMessage = '';
                                 this.successMessage = '';
-
-                                // Trim and normalize
-                                this.username = this.username.trim();
+                                this.firstName = this.firstName.trim();
+                                this.surname = this.surname.trim();
                                 this.email = this.email.trim().toLowerCase();
                                 this.emailRepeat = this.emailRepeat.trim().toLowerCase();
 
                                 if (
-                                        !this.username ||
+                                        !this.firstName ||
+                                        !this.surname ||
                                         !this.email ||
                                         !this.emailRepeat ||
                                         !this.password ||
@@ -171,11 +189,11 @@
                                         return;
                                 }
                                 if (!/.+@.+\..+/.test(this.email)) {
-                                        this.errorMessage = window.Lang.t('Register_Error_InvalidEmail');
+                                        this.errorMessage = window.Lang.t('Generic_Error_InvalidEmail');
                                         return;
                                 }
                                 if (this.email !== this.emailRepeat) {
-                                        this.errorMessage = window.Lang.t('Register_Error_EmailMismatch');
+                                        this.errorMessage = window.Lang.t('Generic_Error_EmailMismatch');
                                         return;
                                 }
                                 if (this.password.length < 8) {
@@ -201,19 +219,21 @@
                                                 method: 'POST',
                                                 headers: { 'Content-Type': 'application/json' },
                                                 body: JSON.stringify({
-                                                        username: this.username,
+                                                        firstName: this.firstName,
+                                                        surname: this.surname,
                                                         email: this.email,
                                                         password: this.password,
                                                 }),
                                         });
                                         const data = await res.json();
                                         if (!res.ok) {
-                                                this.errorMessage =
-                                                        window.Lang.t(data.code) ||
-                                                        window.Lang.t('Register_Error_Failed');
+                                                this.errorMessage = window.Lang.t(
+                                                        data.lang_code || 'Register_Error_Failed'
+                                                );
                                         } else {
                                                 this.successMessage = window.Lang.t('Register_Success');
-                                                this.username =
+                                                this.firstName =
+                                                        this.surname =
                                                         this.email =
                                                         this.emailRepeat =
                                                         this.password =

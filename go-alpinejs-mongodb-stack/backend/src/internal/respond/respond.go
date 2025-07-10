@@ -1,0 +1,12 @@
+package respond 
+
+import (
+	"net/http"
+	"encoding/json"
+)
+func Respond(w http.ResponseWriter, status int, langCode string) {
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(map[string]string{
+		"lang_code": langCode,
+	})
+}

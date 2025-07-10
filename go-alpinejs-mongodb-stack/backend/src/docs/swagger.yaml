@@ -10,6 +10,17 @@ definitions:
         example: ok
         type: string
     type: object
+  register.RegisterRequest:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      password:
+        type: string
+      surname:
+        type: string
+    type: object
 info:
   contact: {}
 paths:
@@ -60,4 +71,40 @@ paths:
       summary: Health Check Endpoint
       tags:
       - health
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Registers a new user with first name, surname, email, and password
+      parameters:
+      - description: Registration payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/register.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 'message: registration success'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: invalid JSON or input
+          schema:
+            type: string
+        "405":
+          description: method not allowed
+          schema:
+            type: string
+        "409":
+          description: duplicate email
+          schema:
+            type: string
+      summary: Register Endpoint
+      tags:
+      - auth
 swagger: "2.0"

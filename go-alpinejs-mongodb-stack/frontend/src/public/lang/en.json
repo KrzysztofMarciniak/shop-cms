@@ -1,9 +1,17 @@
 {
   "Generic_Error_Network": "Network error. Please check your connection.",
+  "Generic_MethodNotAllowed": "Method not allowed.",
+  "Generic_Error_InvalidJSON": "Invalid request data.",
+  "Generic_Error_InvalidEmail": "Invalid email address.",
+  "Generic_Error_EmailMismatch": "Emails do not match.",
+  "Generic_Error_Server": "A internal server error occurred. Please try again.",
 
   "Index_greeting": "Hello, world!",
+
   "Menu_LanguageSelection": "Language Selection",
   "Menu_About": "About",
+
+  "_comment": "Form Section:",
 
   "Register_TitlePage": "Register",
   "Register_Username": "Username",
@@ -13,25 +21,22 @@
   "Register_EmailRepeat": "Repeat Email",
   "Register_Password": "Password",
   "Register_PasswordRepeat": "Repeat Password",
-  "Register_FullName": "Full Name",
-  "Register_Phone": "Phone Number",
-  "Register_Address": "Address",
-  "Register_Postcode": "Postal Code",
-  "Register_City": "City",
+  "Register_FirstName": "First Name",
+  "Register_Surname": "Surname",
   "Register_Terms": "I accept the Terms and Conditions",
   "Register_Privacy": "I agree to the Privacy Policy",
 
-  "Register_Error_EmailMismatch": "Emails do not match.",
   "Register_Error_PasswordMismatch": "Passwords do not match.",
   "Register_Error_Terms": "You must accept the Terms and Conditions.",
   "Register_Error_Privacy": "You must accept the Privacy Policy.",
-  "Register_Error_RequiredField": "All fields are required.",
-  "Register_Error_InvalidEmail": "Please enter a valid email address.",
-  "Register_Error_WeakPassword": "Password must be at least 8 characters.",
-  "Register_Error_UsernameTaken": "This username is already taken.",
-  "Register_Error_EmailTaken": "This email is already registered.",
+
+  "_comment": "Backend Reply Section:",
+
   "Register_Error_Failed": "Registration failed. Please try again.",
+  "Register_Error_InvalidFirstNameOrSurnameInput": "First name and surname are required.",
   "Register_Success": "Registration successful.",
+  "Register_Error_EmailTaken": "This email is already registered.",
+  "Register_Error_WeakPassword": "Password must be at least 8 characters.",
 
   "Privacy_Title": "Privacy Policy",
   "Privacy_Text": "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information in compliance with applicable laws.",
