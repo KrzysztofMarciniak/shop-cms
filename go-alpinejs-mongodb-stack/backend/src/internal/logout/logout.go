@@ -10,6 +10,7 @@ import (
 	"backend/src/internal/respond"
 	"go.mongodb.org/mongo-driver/bson"
 )
+
 // LogoutHandler invalidates user session and clears session cookie
 //
 // @Summary      Logout user
@@ -22,16 +23,16 @@ import (
 // @Failure      405  {object}  map[string]string  "lang_code: Generic_MethodNotAllowed"
 // @Router       /logout [post]
 func LogoutHandler(w http.ResponseWriter, request *http.Request) {
-if request.Method != http.MethodPost {
-	respond.MethodNotAllowed(w, "Generic_MethodNotAllowed")
-	return
-}
+	if request.Method != http.MethodPost {
+		respond.MethodNotAllowed(w, "Generic_MethodNotAllowed")
+		return
+	}
 
-cookie, err := request.Cookie("session_token")
-if err != nil || strings.TrimSpace(cookie.Value) == "" {
-	respond.BadRequest(w, "Logout_Error_NoToken")
-	return
-}
+	cookie, err := request.Cookie("session_token")
+	if err != nil || strings.TrimSpace(cookie.Value) == "" {
+		respond.BadRequest(w, "Logout_Error_NoToken")
+		return
+	}
 
 	sessionsCol := db.MongoClient.Database(os.Getenv("DB_NAME")).Collection("sessions")
 	_, _ = sessionsCol.UpdateOne(
@@ -50,5 +51,5 @@ if err != nil || strings.TrimSpace(cookie.Value) == "" {
 		SameSite: http.SameSiteStrictMode,
 	})
 
-respond.OK(w, "Logout_Success")
+	respond.OK(w, "Logout_Success")
 }

@@ -4,37 +4,56 @@ import Alpine from 'alpinejs';
 
 function ensureLangCookie() {
         if (!document.cookie.includes('lang=')) {
-                document.cookie = 'lang=en; path=/; max-age=31536000'; // 1 year
+                const lang = (navigator.language || navigator.userLanguage || 'en').slice(0, 2);
+                const supported = ['de', 'en', 'fre', 'jp', 'pl', 'zh'];
+                const chosen = supported.includes(lang) ? lang : 'en';
+                document.cookie = `lang=${chosen}; path=/; max-age=31536000`;
         }
-        
 }
-
 function ensureThemeLocal() {
-    if (!localStorage.getItem('theme')) {
-        localStorage.setItem('theme', 'dark');
-    }
+        if (!localStorage.getItem('theme')) {
+                localStorage.setItem('theme', 'dark');
+        }
 }
-
-export function useFormHandler(submitFn, { onSuccessMsg = '', onErrorMsg = '' } = {}) {
+export function useFormHandler(url, method = 'POST', fields = []) {
         return {
                 loading: false,
                 errorMessage: '',
                 successMessage: '',
-                async handle(...args) {
+
+                async handle(data) {
                         this.errorMessage = '';
                         this.successMessage = '';
                         this.loading = true;
+
                         try {
-                                const data = await submitFn(...args);
-                                this.successMessage = onSuccessMsg || data.message || '';
-                                return data;
-                        } catch (err) {
-                                if (err?.lang_code) {
-                                        this.errorMessage = window.Lang.t(err.lang_code);
-                                } else {
-                                        this.errorMessage = onErrorMsg || err?.message || '';
+                                const payload = {};
+                                for (const field of fields) {
+                                        if (!(field in data)) throw new Error(`Missing field: ${field}`);
+                                        payload[field] = data[field];
                                 }
-                                throw err;
+
+                                const response = await fetch(url, {
+                                        method,
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify(payload),
+                                });
+
+                                const result = await response.json();
+
+                                if (!response.ok) throw result;
+
+                                this.successMessage = result.lang_code
+                                        ? window.Lang.t(result.lang_code)
+                                        : result.message
+                                          ? window.Lang.t(result.message)
+                                          : '';
+
+                                return result;
+                        } catch (error) {
+                                const code = error.lang_code || 'Generic_Error_Network';
+                                this.errorMessage = window.Lang.t(code);
+                                throw error;
                         } finally {
                                 this.loading = false;
                         }
@@ -45,10 +64,8 @@ export function useFormHandler(submitFn, { onSuccessMsg = '', onErrorMsg = '' } 
         ensureLangCookie();
         ensureThemeLocal();
         await Lang.init();
-
         window.Lang = Lang;
         window.useFormHandler = useFormHandler;
-
         Alpine.data('lang', () => Lang);
         window.Alpine = Alpine;
         Alpine.start();

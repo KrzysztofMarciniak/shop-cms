@@ -154,25 +154,14 @@
                 </button>
         </form>
 </main>
-
 <script>
         function registerForm() {
-                const handler = window.useFormHandler(
-                        async ({ firstName, surname, email, password }) => {
-                                const res = await fetch('/api/register', {
-                                        method: 'POST',
-                                        headers: { 'Content-Type': 'application/json' },
-                                        body: JSON.stringify({ firstName, surname, email, password }),
-                                });
-                                const data = await res.json();
-                                if (!res.ok) throw data;
-                                return data;
-                        },
-                        {
-                                onSuccessMsg: window.Lang.t('Register_Success'),
-                                onErrorMsg: window.Lang.t('Register_Error_Failed'),
-                        }
-                );
+                const handler = window.useFormHandler('/api/register', 'POST', [
+                        'firstName',
+                        'surname',
+                        'email',
+                        'password',
+                ]);
 
                 return {
                         firstName: '',
@@ -241,8 +230,8 @@
                                                 password: this.password,
                                         });
 
-                                        this.errorMessage = handler.errorMessage;
                                         this.successMessage = handler.successMessage;
+                                        this.errorMessage = handler.errorMessage;
 
                                         if (!this.errorMessage) {
                                                 this.firstName =

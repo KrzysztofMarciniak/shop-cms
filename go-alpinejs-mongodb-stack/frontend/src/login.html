@@ -46,21 +46,7 @@
 
 <script>
         function loginForm() {
-                const handler = window.useFormHandler(
-                        async ({ email, password }) => {
-                                const res = await fetch('/api/login', {
-                                        method: 'POST',
-                                        headers: { 'Content-Type': 'application/json' },
-                                        body: JSON.stringify({ email, password }),
-                                });
-                                const data = await res.json();
-                                if (!res.ok) throw data;
-                        },
-                        {
-                                onSuccessMsg: window.Lang.t('Login_Success'),
-                                onErrorMsg: window.Lang.t('Login_Error_Failed'),
-                        }
-                );
+                const handler = window.useFormHandler('/api/login', 'POST', ['email', 'password']);
 
                 return {
                         email: '',
@@ -72,18 +58,23 @@
                         async submit() {
                                 this.errorMessage = '';
                                 this.successMessage = '';
+
                                 if (!/.+@.+\..+/.test(this.email)) {
                                         this.errorMessage = window.Lang.t('Generic_Error_InvalidEmail');
                                         return;
                                 }
+
                                 this.loading = true;
+
                                 try {
                                         await handler.handle({
                                                 email: this.email.trim().toLowerCase(),
                                                 password: this.password,
                                         });
+
                                         this.errorMessage = handler.errorMessage;
                                         this.successMessage = handler.successMessage;
+
                                         if (!this.errorMessage) {
                                                 window.location.href = '/';
                                         }
