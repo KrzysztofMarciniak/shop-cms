@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" >
+<html lang="en" x-data="{ loaded: false }" x-init="loaded = true">
   <head>
     <meta charset="UTF-8" />
     <title>{{siteTitle}}</title>
@@ -7,11 +7,34 @@
     <script type="module" src="/main.js"></script>
   </head>
 <body
-  class="bg-blue-200 opacity-0 transition-opacity duration-500 ease-in-out"
-  x-init="$nextTick(() => $el.classList.add('opacity-100'))"
+  x-data="{ loaded: false }"
+  x-init="loaded = true"
+  :class="loaded ? 'opacity-100' : 'opacity-0'"
+  class="bg-blue-200 transition-opacity duration-500 ease-in-out"
+  style="background-color:#bfdbfe"
 >
 <noscript>
-  <div style="color:red;">
-    JavaScript is required to access the website.
-  </div>
+  <style>
+    .no-js-warning {
+      position: fixed;
+      inset: 0;
+      background: white;
+      color: red;
+      font-size: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      user-select: none;
+    }
+  </style>
+<div class="no-js-warning" role="alert" aria-live="assertive" style="white-space: pre-line;">
+JavaScript is required to access this website.
+JavaScript jest wymagany, aby uzyskać dostęp do tej strony.
+JavaScript ist erforderlich, um auf diese Website zuzugreifen.
+JavaScript est requis pour accéder à ce site.
+</div>
 </noscript>
