@@ -1,11 +1,9 @@
 package register
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"net/mail"
-	"os"
 	"strings"
 	"time"
 

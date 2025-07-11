@@ -1,9 +1,7 @@
 package logout
 
 import (
-	"context"
 	"net/http"
-	"os"
 	"strings"
 
 	"backend/src/internal/db"

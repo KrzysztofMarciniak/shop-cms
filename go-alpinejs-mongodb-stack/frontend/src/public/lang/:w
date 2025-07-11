@@ -1,0 +1,92 @@
+{
+  "Generic_Error_Network": "Network error. Please check your connection.",
+  "Generic_MethodNotAllowed": "Method not allowed.",
+  "Generic_Zero_Results": "Zero Results.",
+  "Generic_Error_Unauthorized": "Unauthorized to perform this operation.",
+  "Generic_Error_InvalidJSON": "Invalid request data.",
+  "Generic_Error_InvalidEmail": "Invalid email address.",
+  "Generic_Error_EmailMismatch": "Emails do not match.",
+  "Generic_Error_InvalidAfterParam": "Invalid 'after' parameter format; must be ISO 8601 timestamp.",
+  "Generic_Error_Server": "A internal server error occurred. Please try again.",
+  "Generic_Load_ButtonInProgress": "Loading...",
+
+  "Index_greeting": "Hello, world!",
+
+  "Menu_LanguageSelection": "Language Selection",
+  "Menu_About": "About",
+  "Menu_Login": "Login",
+  "Menu_Logout": "Logout",
+  "Menu_Register": "Register",
+  "Menu_LoginHistory": "Your login history.",
+
+  "_comment": "Register Form Section:",
+
+  "Register_TitlePage": "Register",
+  "Register_Username": "Username",
+  "Register_Button": "Register",
+  "Register_ButtonInProgress": "Registering...",
+  "Register_Email": "Email",
+  "Register_EmailRepeat": "Repeat Email",
+  "Register_Password": "Password",
+  "Register_PasswordRepeat": "Repeat Password",
+  "Register_FirstName": "First Name",
+  "Register_Surname": "Surname",
+  "Register_Terms": "I accept the Terms and Conditions",
+  "Register_Privacy": "I agree to the Privacy Policy",
+
+  "Register_Error_PasswordMismatch": "Passwords do not match.",
+  "Register_Error_Terms": "You must accept the Terms and Conditions.",
+  "Register_Error_Privacy": "You must accept the Privacy Policy.",
+
+  "_comment": "Register Backend Reply Section:",
+
+  "Register_Error_Failed": "Registration failed. Please try again.",
+  "Register_Error_InvalidFirstNameOrSurnameInput": "First name and surname are required.",
+  "Register_Success": "Registration successful.",
+  "Register_Error_EmailTaken": "This email is already registered.",
+  "Register_Error_WeakPassword": "Password must be at least 8 characters.",
+
+  "_comment": "Login Form:",
+  "Login_Title":       "Login",
+  "Login_Email":       "Email",
+  "Login_Password":    "Password",
+  "Login_Button":      "Log in",
+  "Login_ButtonInProgress": "Logging in...",
+
+  "_comment": "Login Backend:",
+  "Login_Error_Failed":     "Login failed. Please try again.",
+  "Login_Success":          "Login successful.",
+
+  "_comment": "Logout:",
+  "Logout_Error_NoToken": "You are not logged in.",
+  "Logout_Success":"You logged out.",
+
+  "Privacy_Title": "Privacy Policy",
+  "Privacy_Text": "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information in compliance with applicable laws.",
+
+  "Terms_Title": "Terms and Conditions",
+  "Terms_Text": "Welcome to our store. By accessing or using our services, you agree to comply with these Terms and Conditions. You confirm that you are at least 18 years old. We collect and process your personal data in accordance with applicable privacy laws. We reserve the right to modify these terms at any time; continued use constitutes acceptance of the updated terms.",
+
+
+  "_comment": "Login History",
+  "LoginHistory_Title": "Login History",
+  "LoginHistory_After": "After (date)",
+  "LoginHistory_Limit": "Limit (max 100)",
+  "LoginHistory_Load_Button": "Load History",
+  "LoginHistory_Title": "Login History",
+  "LoginHistory_Success": "Success",
+  "LoginHistory_Failure": "Failure",
+
+  "_comment": "Sessions",
+  "SessionList_Success": "Session list retrieved.",
+  "SessionRevoke_Success": "Session revoked.",
+  "SessionList_Title": "Your Sessions",
+  "SessionList_After": "After (date)",
+  "SessionList_Limit": "Limit (max 100)",
+  "SessionList_Load_Button": "Load Sessions",
+  "SessionList_Valid": "Valid",
+  "SessionList_Invalid": "Revoked",
+  "Session_Revoke_Button": "Revoke",
+  "SessionList_Success": "Sessions loaded successfully.",
+  "SessionList_Revoked_Message": "Selected sessions were revoked."
+}

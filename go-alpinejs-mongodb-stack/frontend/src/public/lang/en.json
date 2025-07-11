@@ -75,5 +75,19 @@
   "LoginHistory_Load_Button": "Load History",
   "LoginHistory_Title": "Login History",
   "LoginHistory_Success": "Success",
-  "LoginHistory_Failure": "Failure"
+  "LoginHistory_Failure": "Failure",
+
+  "_comment": "Sessions",
+  "SessionList_Success": "Session list retrieved.",
+  "SessionRevoke_Success": "Session revoked.",
+  "SessionList_Title": "Your Sessions",
+  "SessionList_Current_Valid": "Delete the current cookie and logout.",
+  "SessionList_After": "After (date)",
+  "SessionList_Limit": "Limit (max 100)",
+  "SessionList_Load_Button": "Load Sessions",
+  "SessionList_Valid": "Valid",
+  "SessionList_Invalid": "Revoked",
+  "SessionList_Revoke_Button": "Revoke",
+  "SessionList_Success": "Sessions loaded successfully.",
+  "SessionList_Revoked_Message": "Selected sessions were revoked."
 }

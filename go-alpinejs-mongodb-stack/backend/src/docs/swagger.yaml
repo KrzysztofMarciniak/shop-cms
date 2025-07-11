@@ -43,23 +43,6 @@ definitions:
 info:
   contact: {}
 paths:
-  /api/session:
-    get:
-      description: Returns 200 if user is logged in (session_token present)
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            type: string
-        "401":
-          description: Unauthorized
-          schema:
-            type: string
-      summary: Check session status
-      tags:
-      - session
   /date:
     get:
       description: Returns the server’s current date and time

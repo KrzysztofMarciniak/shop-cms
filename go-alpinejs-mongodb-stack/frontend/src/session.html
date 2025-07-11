@@ -1,0 +1,172 @@
+{{> head }} {{> header }}
+
+<main class="max-w-md mx-auto py-8 px-4 bg-white shadow-md rounded mt-6" x-data="sessionManager()">
+        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang.t('SessionList_Title')"></h1>
+
+        <form @submit.prevent="submit" class="space-y-4">
+                <div>
+                        <label
+                                for="after"
+                                class="block font-medium"
+                                x-text="window.Lang.t('SessionList_After')"
+                        ></label>
+                        <input
+                                type="datetime-local"
+                                id="after"
+                                name="after"
+                                x-model="after"
+                                :max="maxDate"
+                                class="border rounded px-3 py-2 w-full"
+                        />
+                </div>
+
+                <div>
+                        <label
+                                for="limit"
+                                class="block font-medium"
+                                x-text="window.Lang.t('SessionList_Limit')"
+                        ></label>
+                        <input
+                                type="number"
+                                id="limit"
+                                name="limit"
+                                min="1"
+                                max="100"
+                                x-model.number="limit"
+                                class="border rounded px-3 py-2 w-20"
+                        />
+                </div>
+
+                <p x-show="successMessage" class="success-message" x-text="window.Lang.t(successMessage)"></p>
+                <p x-show="errorMessage" class="error-message" x-text="window.Lang.t(errorMessage)"></p>
+
+                <button
+                        type="submit"
+                        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+                        :disabled="loading"
+                        :class="{ 'pointer-events-none': loading }"
+                >
+                        <span x-show="!loading" x-text="window.Lang.t('SessionList_Load_Button')"></span>
+                        <span x-show="loading" x-text="window.Lang.t('Generic_Load_ButtonInProgress')"></span>
+                </button>
+        </form>
+
+        <template x-if="records.length">
+                <section class="mt-6">
+                        <ul class="divide-y">
+                                <template x-for="rec in records" :key="rec.id">
+                                        <li class="py-2">
+                                                <div class="flex justify-between items-center">
+                                                        <div>
+                                                                <strong
+                                                                        :class="rec.valid ? 'text-green-700' : 'text-red-700'"
+                                                                >
+                                                                        <template x-if="rec.isCurrent">
+                                                                                <a
+                                                                                        @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload())"
+                                                                                        class="underline cursor-pointer"
+                                                                                        style="transition: color 0.2s"
+                                                                                        @mouseenter="event.target.style.color = 'blue'"
+                                                                                        @mouseleave="event.target.style.color = ''"
+                                                                                        x-text="window.Lang.t(rec.isCurrent && rec.valid ? 'SessionList_Current_Valid' : 'SessionList_Current_Invalid')"
+                                                                                ></a>
+                                                                        </template>
+                                                                        <template x-if="!rec.isCurrent">
+                                                                                <span
+                                                                                        x-text="rec.valid ? window.Lang.t('SessionList_Valid') : window.Lang.t('SessionList_Invalid')"
+                                                                                ></span>
+                                                                        </template>
+                                                                </strong>
+                                                                <span
+                                                                        class="text-gray-600 ml-2"
+                                                                        x-text="formatDate(rec.issuedAt)"
+                                                                ></span>
+                                                        </div>
+                                                        <button
+                                                                @click="revokeSession(rec.id)"
+                                                                class="text-red-600 hover:underline text-sm"
+                                                                x-show="rec.valid && !rec.isCurrent"
+                                                        >
+                                                                <span
+                                                                        x-text="window.Lang.t('SessionList_Revoke_Button')"
+                                                                ></span>
+                                                        </button>
+                                                </div>
+                                                <div class="text-sm text-gray-500">
+                                                        <span x-text="'Exp: ' + formatDate(rec.expiresAt)"></span>
+                                                </div>
+                                        </li>
+                                </template>
+                        </ul>
+                </section>
+        </template>
+</main>
+
+<script>
+        function sessionManager() {
+                return {
+                        after: new Date(Date.now() - 7 * 86400 * 1000).toISOString().slice(0, 16),
+                        maxDate: new Date().toISOString().slice(0, 16),
+                        limit: 20,
+                        loading: false,
+                        errorMessage: '',
+                        successMessage: '',
+                        records: [],
+
+                        formatDate(ts) {
+                                return new Date(ts).toLocaleString('en-GB', { hour12: false });
+                        },
+
+                        async submit() {
+                                this.errorMessage = '';
+                                this.successMessage = '';
+                                this.loading = true;
+                                this.records = [];
+
+                                const params = new URLSearchParams();
+                                if (this.after) {
+                                        params.append('after', new Date(this.after).toISOString());
+                                }
+                                params.append('limit', this.limit);
+
+                                try {
+                                        const res = await fetch('/api/sessions/list?' + params);
+                                        const data = await res.json();
+                                        if (!res.ok) {
+                                                this.errorMessage = data.lang_code || 'Generic_Error_Server';
+                                        } else {
+                                                this.records = data.records || [];
+                                                this.successMessage = data.lang_code || 'SessionList_Success';
+                                        }
+                                } catch {
+                                        this.errorMessage = 'Generic_Error_Server';
+                                } finally {
+                                        this.loading = false;
+                                }
+                        },
+
+                        async revokeSession(id) {
+                                this.loading = true;
+                                try {
+                                        const res = await fetch('/api/sessions/revoke', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                body: JSON.stringify({ ids: [id] }),
+                                        });
+                                        if (res.ok) {
+                                                this.submit();
+                                        } else {
+                                                const err = await res.json().catch(() => ({}));
+                                                this.errorMessage = err.lang_code || 'Generic_Error_Server';
+                                        }
+                                } catch {
+                                        this.errorMessage = 'Generic_Error_Server';
+                                } finally {
+                                        this.loading = false;
+                                }
+                        },
+                };
+        }
+</script>
+
+{{> footer }}

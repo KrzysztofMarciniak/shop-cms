@@ -25,6 +25,8 @@ func SetupRoutes() http.Handler {
 	mux.HandleFunc("/login", login.LoginHandler)
 	mux.HandleFunc("/logout", logout.LogoutHandler)
 	mux.HandleFunc("/session", session.SessionStatus)
+	mux.HandleFunc("/sessions/list", session.ListSessionsHandler)
+	mux.HandleFunc("/sessions/revoke", session.RevokeSessionHandler)
 	mux.HandleFunc("/history", history.LoginHistoryHandler)
 
 
