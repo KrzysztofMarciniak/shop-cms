@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"backend/src/internal/db"
+	"backend/src/internal/models"
 	"backend/src/internal/respond"
 
 	"golang.org/x/crypto/bcrypt"
@@ -34,18 +35,6 @@ type RegisterRequest struct {
 	Password string `json:"password"`
 }
 
-// User represents the user document in MongoDB
-//
-// swagger:model User
-type User struct {
-	ID            primitive.ObjectID `bson:"_id,omitempty"`
-	FirstName     string             `bson:"firstName"`
-	Surname       string             `bson:"surname"`
-	Email         string             `bson:"email"`
-	PasswordHash  string             `bson:"passwordHash"`
-	EmailVerified bool               `bson:"emailVerified"`
-	CreatedAt     time.Time          `bson:"createdAt"`
-}
 
 // RegisterHandler handles user registration
 //
@@ -91,7 +80,7 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	user := User{
+	user := models.User{
 		ID:            primitive.NewObjectID(),
 		FirstName:     req.FirstName,
 		Surname:       req.Surname,

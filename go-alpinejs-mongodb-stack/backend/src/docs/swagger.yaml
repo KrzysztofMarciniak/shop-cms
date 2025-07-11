@@ -10,6 +10,13 @@ definitions:
         example: ok
         type: string
     type: object
+  login.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
   register.RegisterRequest:
     properties:
       email:
@@ -83,6 +90,54 @@ paths:
       summary: Health Check Endpoint
       tags:
       - health
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticates user and creates a secure session cookie
+      parameters:
+      - description: Login payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/login.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'lang_code: Login_Success'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: 'lang_code: Login_Error_Failed'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: 'lang_code: Login_Error_Failed'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "405":
+          description: 'lang_code: Generic_MethodNotAllowed'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Login user
+      tags:
+      - auth
   /register:
     post:
       consumes:

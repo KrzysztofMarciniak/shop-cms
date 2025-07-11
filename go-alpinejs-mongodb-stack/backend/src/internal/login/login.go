@@ -12,6 +12,7 @@ import (
 
 	"backend/src/internal/db"
 	"backend/src/internal/respond"
+	"backend/src/internal/models"
 
 	"golang.org/x/crypto/bcrypt"
 	"go.mongodb.org/mongo-driver/bson"
@@ -21,25 +22,6 @@ import (
 type LoginRequest struct {
 	Email    string `json:"email"`
 	Password string `json:"password"`
-}
-
-type Session struct {
-	ID        primitive.ObjectID `bson:"_id,omitempty"`
-	UserID    primitive.ObjectID `bson:"userId"`
-	Token     string             `bson:"token"`
-	IssuedAt  time.Time          `bson:"issuedAt"`
-	ExpiresAt time.Time          `bson:"expiresAt"`
-	Valid     bool               `bson:"valid"`
-}
-
-type LoginAttempt struct {
-	ID        primitive.ObjectID `bson:"_id,omitempty"`
-	UserID    primitive.ObjectID `bson:"userId,omitempty"`
-	Email     string             `bson:"email"`
-	Success   bool               `bson:"success"`
-	IP        string             `bson:"ip,omitempty"`
-	UserAgent string             `bson:"userAgent,omitempty"`
-	Timestamp time.Time          `bson:"timestamp"`
 }
 
 func generateToken(n int) (string, error) {
@@ -83,7 +65,7 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 	usersCol := dbConn.Collection("users")
 	loginsCol := dbConn.Collection("logins")
 
-	attempt := LoginAttempt{
+	attempt := models.LoginAttempt{
 		Email:     email,
 		IP:        request.RemoteAddr,
 		UserAgent: request.UserAgent(),
@@ -128,7 +110,7 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 		return
 	}
 
-	session := Session{
+	session := models.Session{
 		ID:        primitive.NewObjectID(),
 		UserID:    dbUser.ID,
 		Token:     token,

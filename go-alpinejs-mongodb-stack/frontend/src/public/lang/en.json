@@ -49,6 +49,10 @@
   "Login_Error_Failed":     "Login failed. Please try again.",
   "Login_Success":          "Login successful.",
 
+  "_comment": "Logout:",
+  "Logout_Error_NoToken": "You are not logged in.",
+  "Logout_Success":"You logged out.",
+
   "Privacy_Title": "Privacy Policy",
   "Privacy_Text": "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information in compliance with applicable laws.",
 

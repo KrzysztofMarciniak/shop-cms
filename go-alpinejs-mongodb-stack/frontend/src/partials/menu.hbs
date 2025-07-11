@@ -4,6 +4,7 @@
         class='bg-gray-900 text-white shadow-md p-4 relative z-30'
         @keydown.escape.window='close'
 >
+
         <!-- Top bar -->
         <div class='flex items-center justify-between'>
                 <div class='text-2xl font-semibold tracking-wide'>My Site</div>
@@ -55,6 +56,13 @@
                 </a>
                 <a href='#' @click='close' class='block text-lg font-medium hover:underline'>Contact</a>
 
+                <button
+                        x-show='isLoggedIn'
+                        @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload())"
+                        class='block w-full text-left text-red-400 hover:text-red-300 font-medium'
+                >
+                        Logout
+                </button>
                 <!-- Language Submenu -->
                 <div class='relative'>
                         <button
@@ -133,10 +141,10 @@
 </nav>
 
 <script>
-        function navbar() { return { open: false, openLang: false, status: "loading", get statusLabel() { return { ok:
-        "Healthy", error: "Unhealthy", loading: "Loading..." }[this.status]; }, toggle() { this.open = !this.open; },
-        close() { this.open = false; this.openLang = false; }, async init() { try { const health = await
-        fetch("/api/health"); this.status = health.ok ? "ok" : "error"; } catch { this.status = "error"; } },
-        setLang(lang) { document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax`; location.reload(); },
-        }; }
+        function navbar() { return { open: false, openLang: false, status: "loading", isLoggedIn: false, get
+        statusLabel() { return { ok: "Healthy", error: "Unhealthy", loading: "Loading..." }[this.status]; }, toggle() {
+        this.open = !this.open; }, close() { this.open = false; this.openLang = false; }, async init() { try { const
+        health = await fetch("/api/health"); this.status = health.ok ? "ok" : "error"; const session = await
+        fetch("/api/session"); this.isLoggedIn = session.ok; } catch { this.status = "error"; } }, setLang(lang) {
+        document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax`; location.reload(); }, }; }
 </script>
