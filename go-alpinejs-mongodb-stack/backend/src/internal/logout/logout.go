@@ -22,21 +22,19 @@ import (
 // @Failure      400  {object}  map[string]string  "lang_code: Logout_Error_NoToken"
 // @Failure      405  {object}  map[string]string  "lang_code: Generic_MethodNotAllowed"
 // @Router       /logout [post]
-func LogoutHandler(w http.ResponseWriter, request *http.Request) {
-	if request.Method != http.MethodPost {
+func LogoutHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
 		respond.MethodNotAllowed(w, "Generic_MethodNotAllowed")
 		return
 	}
 
-	cookie, err := request.Cookie("session_token")
+	cookie, err := r.Cookie("session_token")
 	if err != nil || strings.TrimSpace(cookie.Value) == "" {
 		respond.BadRequest(w, "Logout_Error_NoToken")
 		return
 	}
 
-	sessionsCol := db.MongoClient.Database(os.Getenv("DB_NAME")).Collection("sessions")
-	_, _ = sessionsCol.UpdateOne(
-		context.Background(),
+	_, _ = db.UpdateOneIn("sessions",
 		bson.M{"token": cookie.Value},
 		bson.M{"$set": bson.M{"valid": false}},
 	)

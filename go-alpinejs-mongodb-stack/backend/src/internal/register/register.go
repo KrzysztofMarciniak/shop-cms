@@ -35,6 +35,11 @@ type RegisterRequest struct {
 	Password string `json:"password"`
 }
 
+func isValidEmail(e string) bool {
+	_, err := mail.ParseAddress(e)
+	return err == nil
+}
+
 
 // RegisterHandler handles user registration
 //
@@ -49,14 +54,14 @@ type RegisterRequest struct {
 // @Failure      405      {object}  map[string]string  "lang_code: Register_Error_Failed"
 // @Failure      409      {object}  map[string]string  "lang_code: Register_Error_EmailTaken"
 // @Router       /register [post]
-func RegisterHandler(w http.ResponseWriter, request *http.Request) {
-	if request.Method != http.MethodPost {
+func RegisterHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
 		respond.MethodNotAllowed(w, "Register_Error_Failed")
 		return
 	}
 
 	var req RegisterRequest
-	if err := json.NewDecoder(request.Body).Decode(&req); err != nil {
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		respond.BadRequest(w, "Generic_Error_InvalidJSON")
 		return
 	}
@@ -65,22 +70,20 @@ func RegisterHandler(w http.ResponseWriter, request *http.Request) {
 		respond.BadRequest(w, "Register_Error_InvalidFirstNameOrSurnameInput")
 		return
 	}
+
 	if !isValidEmail(req.Email) {
 		respond.BadRequest(w, "Generic_Error_InvalidEmail")
 		return
 	}
+
 	if len(req.Password) < 8 {
 		respond.BadRequest(w, "Register_Error_WeakPassword")
 		return
 	}
 
-	db := db.MongoClient.Database(os.Getenv("DB_NAME"))
-	usersCol := db.Collection("users")
+	email := strings.ToLower(req.Email)
 
-	// Check for duplicate email
-	count, err := usersCol.CountDocuments(context.Background(), bson.M{
-		"email": strings.ToLower(req.Email),
-	})
+	count, err := db.CountIn("users", bson.M{"email": email})
 	if err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
@@ -100,13 +103,13 @@ func RegisterHandler(w http.ResponseWriter, request *http.Request) {
 		ID:            primitive.NewObjectID(),
 		FirstName:     req.FirstName,
 		Surname:       req.Surname,
-		Email:         strings.ToLower(req.Email),
+		Email:         email,
 		PasswordHash:  string(hash),
 		EmailVerified: false,
 		CreatedAt:     time.Now(),
 	}
 
-	if _, err := usersCol.InsertOne(context.Background(), user); err != nil {
+	if _, err := db.InsertOneInto("users", user); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
@@ -114,7 +117,3 @@ func RegisterHandler(w http.ResponseWriter, request *http.Request) {
 	respond.Created(w, "Register_Success")
 }
 
-func isValidEmail(e string) bool {
-	_, err := mail.ParseAddress(e)
-	return err == nil
-}

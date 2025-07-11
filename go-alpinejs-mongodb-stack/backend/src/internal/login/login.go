@@ -47,35 +47,31 @@ func generateToken(n int) (string, error) {
 // @Failure      405      {object}  map[string]string  "lang_code: Generic_MethodNotAllowed"
 // @Failure      500      {object}  map[string]string  "lang_code: Generic_Error_Server"
 // @Router       /login [post]
-func LoginHandler(w http.ResponseWriter, request *http.Request) {
-	if request.Method != http.MethodPost {
+func LoginHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
 		respond.MethodNotAllowed(w, "Generic_MethodNotAllowed")
 		return
 	}
 
-	var requestData LoginRequest
-	if err := json.NewDecoder(request.Body).Decode(&requestData); err != nil {
+	var req LoginRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		respond.BadRequest(w, "Generic_Error_InvalidJSON")
 		return
 	}
 
-	email := strings.ToLower(strings.TrimSpace(requestData.Email))
-	password := requestData.Password
-
-	dbConn := db.MongoClient.Database(os.Getenv("DB_NAME"))
-	usersCol := dbConn.Collection("users")
-	loginsCol := dbConn.Collection("logins")
+	email := strings.ToLower(strings.TrimSpace(req.Email))
+	password := req.Password
 
 	attempt := models.LoginAttempt{
 		Email:     email,
-		IP:        request.RemoteAddr,
-		UserAgent: request.UserAgent(),
+		IP:        r.RemoteAddr,
+		UserAgent: r.UserAgent(),
 		Timestamp: time.Now(),
 	}
 
 	if email == "" || password == "" {
 		attempt.Success = false
-		loginsCol.InsertOne(context.Background(), attempt)
+		db.InsertOneInto("logins", attempt)
 		respond.BadRequest(w, "Login_Error_Failed")
 		return
 	}
@@ -85,10 +81,10 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 		Password string             `bson:"passwordHash"`
 	}
 
-	err := usersCol.FindOne(context.Background(), bson.M{"email": email}).Decode(&dbUser)
+	err := db.FindOneIn("users", bson.M{"email": email}).Decode(&dbUser)
 	if err != nil {
 		attempt.Success = false
-		loginsCol.InsertOne(context.Background(), attempt)
+		db.InsertOneInto("logins", attempt)
 		respond.Unauthorized(w, "Login_Error_Failed")
 		return
 	}
@@ -97,15 +93,15 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 
 	if bcrypt.CompareHashAndPassword([]byte(dbUser.Password), []byte(password)) != nil {
 		attempt.Success = false
-		loginsCol.InsertOne(context.Background(), attempt)
+		db.InsertOneInto("logins", attempt)
 		respond.Unauthorized(w, "Login_Error_Failed")
 		return
 	}
 
 	attempt.Success = true
-	loginsCol.InsertOne(context.Background(), attempt)
+	db.InsertOneInto("logins", attempt)
 
-	token, err := generateToken(32) // 256 bits secure token
+	token, err := generateToken(32)
 	if err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
@@ -120,8 +116,7 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 		Valid:     true,
 	}
 
-	sessionsCol := dbConn.Collection("sessions")
-	if _, err := sessionsCol.InsertOne(context.Background(), session); err != nil {
+	if _, err := db.InsertOneInto("sessions", session); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}

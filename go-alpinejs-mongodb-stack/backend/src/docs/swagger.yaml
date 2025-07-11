@@ -107,6 +107,47 @@ paths:
       summary: Health Check Endpoint
       tags:
       - health
+  /history:
+    get:
+      description: Retrieves recent login attempts for the authenticated user
+      parameters:
+      - description: Only return attempts after this RFC3339 datetime
+        in: query
+        name: after
+        type: string
+      - description: Max number of records (1-100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'lang_code: LoginHistory_Success'
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: 'lang_code: Generic_Error_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "405":
+          description: 'lang_code: Generic_Error_MethodNotAllowed'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Login history
+      tags:
+      - history
   /login:
     post:
       consumes:

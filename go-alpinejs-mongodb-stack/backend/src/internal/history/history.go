@@ -17,6 +17,19 @@ import (
 // Query params:
 // ?after=2025-07-10T15:00:00Z&limit=20
 
+// LoginHistoryHandler returns user's login attempt history
+//
+// @Summary      Login history
+// @Description  Retrieves recent login attempts for the authenticated user
+// @Tags         history
+// @Produce      json
+// @Param        after  query     string  false  "Only return attempts after this RFC3339 datetime"
+// @Param        limit  query     int     false  "Max number of records (1-100)"
+// @Success      200    {object}  map[string]interface{}  "lang_code: LoginHistory_Success"
+// @Failure      401    {object}  map[string]string        "lang_code: Generic_Error_Unauthorized"
+// @Failure      405    {object}  map[string]string        "lang_code: Generic_Error_MethodNotAllowed"
+// @Failure      500    {object}  map[string]string        "lang_code: Generic_Error_Server"
+// @Router       /history [get]
 func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
