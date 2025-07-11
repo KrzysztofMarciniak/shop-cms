@@ -49,34 +49,50 @@ type RegisterRequest struct {
 // @Failure      405      {object}  map[string]string  "lang_code: Register_Error_Failed"
 // @Failure      409      {object}  map[string]string  "lang_code: Register_Error_EmailTaken"
 // @Router       /register [post]
-func RegisterHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		respond.Respond(w, http.StatusMethodNotAllowed, "Register_Error_Failed")
+func RegisterHandler(w http.ResponseWriter, request *http.Request) {
+	if request.Method != http.MethodPost {
+		respond.MethodNotAllowed(w, "Register_Error_Failed")
 		return
 	}
 
 	var req RegisterRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		respond.Respond(w, http.StatusBadRequest, "Generic_Error_InvalidJSON")
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
 		return
 	}
 
 	if len(req.FirstName) < 1 || len(req.Surname) < 1 {
-		respond.Respond(w, http.StatusBadRequest, "Register_Error_InvalidFirstNameOrSurnameInput")
+		respond.BadRequest(w, "Register_Error_InvalidFirstNameOrSurnameInput")
 		return
 	}
 	if !isValidEmail(req.Email) {
-		respond.Respond(w, http.StatusBadRequest, "Generic_Error_InvalidEmail")
+		respond.BadRequest(w, "Generic_Error_InvalidEmail")
 		return
 	}
 	if len(req.Password) < 8 {
-		respond.Respond(w, http.StatusBadRequest, "Register_Error_WeakPassword")
+		respond.BadRequest(w, "Register_Error_WeakPassword")
+		return
+	}
+
+	db := db.MongoClient.Database(os.Getenv("DB_NAME"))
+	usersCol := db.Collection("users")
+
+	// Check for duplicate email
+	count, err := usersCol.CountDocuments(context.Background(), bson.M{
+		"email": strings.ToLower(req.Email),
+	})
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+	if count > 0 {
+		respond.Conflict(w, "Register_Error_EmailTaken")
 		return
 	}
 
 	hash, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 	if err != nil {
-		respond.Respond(w, http.StatusInternalServerError, "Generic_Error_Server")
+		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
 
@@ -90,15 +106,12 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 		CreatedAt:     time.Now(),
 	}
 
-	db := db.MongoClient.Database(os.Getenv("DB_NAME"))
-	coll := db.Collection("users")
-
-	if _, err := coll.InsertOne(context.Background(), user); err != nil {
-		respond.Respond(w, http.StatusConflict, "Register_Error_EmailTaken")
+	if _, err := usersCol.InsertOne(context.Background(), user); err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
 
-	respond.Respond(w, http.StatusCreated, "Register_Success")
+	respond.Created(w, "Register_Success")
 }
 
 func isValidEmail(e string) bool {

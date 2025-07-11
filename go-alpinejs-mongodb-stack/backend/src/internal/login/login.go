@@ -32,6 +32,7 @@ func generateToken(n int) (string, error) {
 	}
 	return hex.EncodeToString(b), nil
 }
+
 // LoginHandler handles user login
 //
 // @Summary      Login user
@@ -48,13 +49,13 @@ func generateToken(n int) (string, error) {
 // @Router       /login [post]
 func LoginHandler(w http.ResponseWriter, request *http.Request) {
 	if request.Method != http.MethodPost {
-		respond.Respond(w, http.StatusMethodNotAllowed, "Generic_MethodNotAllowed")
+		respond.MethodNotAllowed(w, "Generic_MethodNotAllowed")
 		return
 	}
 
 	var requestData LoginRequest
 	if err := json.NewDecoder(request.Body).Decode(&requestData); err != nil {
-		respond.Respond(w, http.StatusBadRequest, "Generic_Error_InvalidJSON")
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
 		return
 	}
 
@@ -75,7 +76,7 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 	if email == "" || password == "" {
 		attempt.Success = false
 		loginsCol.InsertOne(context.Background(), attempt)
-		respond.Respond(w, http.StatusBadRequest, "Login_Error_Failed")
+		respond.BadRequest(w, "Login_Error_Failed")
 		return
 	}
 
@@ -88,7 +89,7 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 	if err != nil {
 		attempt.Success = false
 		loginsCol.InsertOne(context.Background(), attempt)
-		respond.Respond(w, http.StatusUnauthorized, "Login_Error_Failed")
+		respond.Unauthorized(w, "Login_Error_Failed")
 		return
 	}
 
@@ -97,7 +98,7 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 	if bcrypt.CompareHashAndPassword([]byte(dbUser.Password), []byte(password)) != nil {
 		attempt.Success = false
 		loginsCol.InsertOne(context.Background(), attempt)
-		respond.Respond(w, http.StatusUnauthorized, "Login_Error_Failed")
+		respond.Unauthorized(w, "Login_Error_Failed")
 		return
 	}
 
@@ -106,7 +107,7 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 
 	token, err := generateToken(32) // 256 bits secure token
 	if err != nil {
-		respond.Respond(w, http.StatusInternalServerError, "Generic_Error_Server")
+		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
 
@@ -121,7 +122,7 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 
 	sessionsCol := dbConn.Collection("sessions")
 	if _, err := sessionsCol.InsertOne(context.Background(), session); err != nil {
-		respond.Respond(w, http.StatusInternalServerError, "Generic_Error_Server")
+		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
 
@@ -135,5 +136,5 @@ func LoginHandler(w http.ResponseWriter, request *http.Request) {
 		SameSite: http.SameSiteStrictMode,
 	})
 
-	respond.Respond(w, http.StatusOK, "Login_Success")
+	respond.OK(w, "Login_Success")
 }

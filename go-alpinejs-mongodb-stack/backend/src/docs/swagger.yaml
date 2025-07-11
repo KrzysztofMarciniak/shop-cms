@@ -43,6 +43,23 @@ definitions:
 info:
   contact: {}
 paths:
+  /api/session:
+    get:
+      description: Returns 200 if user is logged in (session_token present)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+      summary: Check session status
+      tags:
+      - session
   /date:
     get:
       description: Returns the server’s current date and time
@@ -136,6 +153,35 @@ paths:
               type: string
             type: object
       summary: Login user
+      tags:
+      - auth
+  /logout:
+    post:
+      consumes:
+      - application/json
+      description: Revokes session token and deletes session cookie
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'lang_code: Logout_Success'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: 'lang_code: Logout_Error_NoToken'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "405":
+          description: 'lang_code: Generic_MethodNotAllowed'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Logout user
       tags:
       - auth
   /register:
