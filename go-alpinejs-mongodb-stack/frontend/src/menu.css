@@ -1,0 +1,11 @@
+.menu-link {
+        @apply block text-lg font-medium text-white hover:underline;
+}
+
+.menu-button {
+        @apply block w-full text-left text-white text-lg font-medium hover:underline;
+}
+
+.logout-button {
+        @apply block w-full text-left text-red-600 hover:text-red-300 font-medium;
+}

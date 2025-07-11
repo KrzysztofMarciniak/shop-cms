@@ -50,7 +50,7 @@
                 class='absolute top-full inset-x-0 bg-gray-800 rounded-b-lg shadow-lg p-6 mt-2 space-y-4'
         >
                 <!-- Nav Links -->
-                <a href='/' @click='close' class='block text-lg font-medium hover:underline'>Home</a>
+                <a href='/' @click='close' class='menu-link'>Home</a>
                 <a href='/about' @click='close' class='block text-lg font-medium hover:underline'>
                         <p x-text="window.Lang.t('Menu_About')"></p>
                 </a>
@@ -59,7 +59,7 @@
                 <button
                         x-show='isLoggedIn'
                         @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload())"
-                        class='block w-full text-left text-red-400 hover:text-red-300 font-medium'
+                        class='logout-button'
                 >
                         Logout
                 </button>
@@ -67,15 +67,15 @@
                         x-show='!isLoggedIn'
                         href='/login'
                         @click='close'
-                        class='block text-lg font-medium hover:underline'
-                        x-text="window.Lang.t('Menu_Login') || 'Login'"
+                        class='menu-link'
+                        x-text="window.Lang.t('Menu_Login')"
                 ></a>
                 <a
                         x-show='!isLoggedIn'
                         href='/register'
                         @click='close'
-                        class='block text-lg font-medium hover:underline'
-                        x-text="window.Lang.t('Menu_Register') || 'Register'"
+                        class='menu-link'
+                        x-text="window.Lang.t('Menu_Register')"
                 ></a>
 
                 <!-- Language Submenu -->
