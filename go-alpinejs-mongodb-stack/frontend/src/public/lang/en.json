@@ -17,6 +17,7 @@
   "Menu_Login": "Login",
   "Menu_Logout": "Logout",
   "Menu_Register": "Register",
+  "Menu_LoginHistory": "Your login history.",
 
   "_comment": "Register Form Section:",
 
@@ -68,7 +69,7 @@
 
 
   "_comment": "Login History",
-  "LoginHistory_Title": "Your login history.",
+  "LoginHistory_Title": "Login History",
   "LoginHistory_After": "After (date)",
   "LoginHistory_Limit": "Limit (max 100)",
   "LoginHistory_Load_Button": "Load History",

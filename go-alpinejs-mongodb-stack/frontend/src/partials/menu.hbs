@@ -77,6 +77,13 @@
                         class='menu-link'
                         x-text="window.Lang.t('Menu_Register')"
                 ></a>
+                <a
+                        x-show='isLoggedIn'
+                        href='/history'
+                        @click='close'
+                        class='menu-link'
+                        x-text="window.Lang.t('Menu_LoginHistory')"
+                ></a>
 
                 <!-- Language Submenu -->
                 <div class='relative'>
