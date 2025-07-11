@@ -84,12 +84,23 @@ func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	defer cursor.Close(ctx)
 
-	var attempts []models.LoginAttempt
-	if err := cursor.All(ctx, &attempts); err != nil {
+	var rawAttempts []models.LoginAttempt
+	var attempts []models.PublicLoginAttempt
+
+	if err := cursor.All(ctx, &rawAttempts); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
 
+	for _, a := range rawAttempts {
+		attempts = append(attempts, models.PublicLoginAttempt{
+			ID:        a.ID,
+			Success:   a.Success,
+			IP:        a.IP,
+			UserAgent: a.UserAgent,
+			Timestamp: a.Timestamp,
+		})
+	}
 	resp := map[string]interface{}{
 		"lang_code": "LoginHistory_Success",
 		"records":   attempts,
