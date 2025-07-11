@@ -63,6 +63,21 @@
                 >
                         Logout
                 </button>
+                <a
+                        x-show='!isLoggedIn'
+                        href='/login'
+                        @click='close'
+                        class='block text-lg font-medium hover:underline'
+                        x-text="window.Lang.t('Menu_Login') || 'Login'"
+                ></a>
+                <a
+                        x-show='!isLoggedIn'
+                        href='/register'
+                        @click='close'
+                        class='block text-lg font-medium hover:underline'
+                        x-text="window.Lang.t('Menu_Register') || 'Register'"
+                ></a>
+
                 <!-- Language Submenu -->
                 <div class='relative'>
                         <button

@@ -10,6 +10,8 @@
 
   "Menu_LanguageSelection": "Language Selection",
   "Menu_About": "About",
+  "Menu_Login": "Login",
+  "Menu_Register": "Register",
 
   "_comment": "Register Form Section:",
 
