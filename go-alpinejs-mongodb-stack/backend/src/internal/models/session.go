@@ -4,6 +4,7 @@ import (
 	"time"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
+// 'sessions'
 type Session struct {
 	ID        primitive.ObjectID `bson:"_id,omitempty"`
 	UserID    primitive.ObjectID `bson:"userId"`
@@ -12,7 +13,7 @@ type Session struct {
 	ExpiresAt time.Time          `bson:"expiresAt"`
 	Valid     bool               `bson:"valid"`
 }
-
+// 'logins'
 type LoginAttempt struct {
 	ID        primitive.ObjectID `bson:"_id,omitempty"`
 	UserID    primitive.ObjectID `bson:"userId,omitempty"`

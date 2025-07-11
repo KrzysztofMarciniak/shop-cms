@@ -10,6 +10,7 @@ import (
 	"backend/src/internal/login"
 	"backend/src/internal/logout"
 	"backend/src/internal/session"
+	"backend/src/internal/history"
 	"net/http"
 )
 
@@ -24,6 +25,7 @@ func SetupRoutes() http.Handler {
 	mux.HandleFunc("/login", login.LoginHandler)
 	mux.HandleFunc("/logout", logout.LogoutHandler)
 	mux.HandleFunc("/session", session.SessionStatus)
+	mux.HandleFunc("/history", history.LoginHistoryHandler)
 
 
 	chain := []middleware.Middleware{

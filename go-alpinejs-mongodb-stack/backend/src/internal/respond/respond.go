@@ -11,8 +11,7 @@ func Respond(w http.ResponseWriter, status int, langCode string) {
 	})
 }
 
-
-func JSON(w http.ResponseWriter, status int, data map[string]string) {
+func JSON(w http.ResponseWriter, status int, data interface{}) {
 	w.WriteHeader(status)
 	json.NewEncoder(w).Encode(data)
 }

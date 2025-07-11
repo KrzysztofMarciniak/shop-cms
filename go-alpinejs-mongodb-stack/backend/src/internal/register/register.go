@@ -12,7 +12,7 @@ import (
 	"backend/src/internal/db"
 	"backend/src/internal/models"
 	"backend/src/internal/respond"
-
+	"go.mongodb.org/mongo-driver/bson" 
 	"golang.org/x/crypto/bcrypt"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
@@ -56,7 +56,7 @@ func RegisterHandler(w http.ResponseWriter, request *http.Request) {
 	}
 
 	var req RegisterRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	if err := json.NewDecoder(request.Body).Decode(&req); err != nil {
 		respond.BadRequest(w, "Generic_Error_InvalidJSON")
 		return
 	}

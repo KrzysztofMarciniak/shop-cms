@@ -1,10 +1,14 @@
 {
   "Generic_Error_Network": "Network error. Please check your connection.",
   "Generic_MethodNotAllowed": "Method not allowed.",
+  "Generic_Zero_Results": "Zero Results.",
+  "Generic_Error_Unauthorized": "Unauthorized to perform this operation.",
   "Generic_Error_InvalidJSON": "Invalid request data.",
   "Generic_Error_InvalidEmail": "Invalid email address.",
   "Generic_Error_EmailMismatch": "Emails do not match.",
+  "Generic_Error_InvalidAfterParam": "Invalid 'after' parameter format; must be ISO 8601 timestamp.",
   "Generic_Error_Server": "A internal server error occurred. Please try again.",
+  "Generic_Load_ButtonInProgress": "Loading...",
 
   "Index_greeting": "Hello, world!",
 
@@ -60,5 +64,15 @@
   "Privacy_Text": "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information in compliance with applicable laws.",
 
   "Terms_Title": "Terms and Conditions",
-  "Terms_Text": "Welcome to our store. By accessing or using our services, you agree to comply with these Terms and Conditions. You confirm that you are at least 18 years old. We collect and process your personal data in accordance with applicable privacy laws. We reserve the right to modify these terms at any time; continued use constitutes acceptance of the updated terms."
+  "Terms_Text": "Welcome to our store. By accessing or using our services, you agree to comply with these Terms and Conditions. You confirm that you are at least 18 years old. We collect and process your personal data in accordance with applicable privacy laws. We reserve the right to modify these terms at any time; continued use constitutes acceptance of the updated terms.",
+
+
+  "_comment": "Login History",
+  "LoginHistory_Title": "Your login history.",
+  "LoginHistory_After": "After (date)",
+  "LoginHistory_Limit": "Limit (max 100)",
+  "LoginHistory_Load_Button": "Load History",
+  "LoginHistory_Title": "Login History",
+  "LoginHistory_Success": "Success",
+  "LoginHistory_Failure": "Failure"
 }

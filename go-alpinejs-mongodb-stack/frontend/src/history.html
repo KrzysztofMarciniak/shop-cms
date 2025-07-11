@@ -1,0 +1,144 @@
+{{> head }} {{> header }}
+
+<main class="max-w-md mx-auto py-8 px-4 bg-white shadow-md rounded mt-6" x-data="loginHistoryForm()">
+        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang.t('LoginHistory_Title')"></h1>
+
+        <form @submit.prevent="submit" class="space-y-4">
+                <div>
+                        <label
+                                for="after"
+                                class="block font-medium"
+                                x-text="window.Lang.t('LoginHistory_After')"
+                        ></label>
+                        <input
+                                type="date"
+                                id="after"
+                                name="after"
+                                x-model="after"
+                                :max="maxDate"
+                                class="border rounded px-3 py-2 w-full"
+                        />
+                </div>
+
+                <div>
+                        <label
+                                for="limit"
+                                class="block font-medium"
+                                x-text="window.Lang.t('LoginHistory_Limit')"
+                        ></label>
+                        <input
+                                type="number"
+                                id="limit"
+                                name="limit"
+                                min="1"
+                                max="100"
+                                x-model.number="limit"
+                                class="border rounded px-3 py-2 w-20"
+                        />
+                </div>
+
+                <p x-show="successMessage" class="success-message" x-text="window.Lang.t(successMessage)"></p>
+                <p x-show="errorMessage" class="error-message" x-text="window.Lang.t(errorMessage)"></p>
+
+                <button
+                        type="submit"
+                        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+                        :disabled="loading"
+                        :class="{ 'pointer-events-none': loading }"
+                >
+                        <span x-show="!loading" x-text="window.Lang.t('LoginHistory_Load_Button')"></span>
+                        <span x-show="loading" x-text="window.Lang.t('Generic_Load_ButtonInProgress')"></span>
+                </button>
+        </form>
+
+        <template x-if="records.length">
+                <section class="mt-6">
+                        <h2 class="text-xl font-semibold mb-4" x-text="window.Lang.t('LoginHistory_Title')"></h2>
+                        <ul class="divide-y">
+                                <template x-for="rec in records" :key="rec.ID">
+                                        <li class="py-2">
+                                                <div>
+                                                        <strong
+                                                                :class="rec.Success ? 'text-green-700' : 'text-red-700'"
+                                                                x-text="rec.Success
+    ? window.Lang.t('LoginHistory_Success')
+    : window.Lang.t('LoginHistory_Failure')"
+                                                        ></strong>
+                                                        <span
+                                                                class="text-gray-600 ml-2"
+                                                                x-text="formatDate(rec.Timestamp)"
+                                                        ></span>
+                                                </div>
+                                                <div class="text-sm text-gray-500">
+                                                        <span x-text="rec.IP"></span> —
+                                                        <span x-text="rec.UserAgent"></span>
+                                                </div>
+                                        </li>
+                                </template>
+                        </ul>
+                </section>
+        </template>
+</main>
+
+<script>
+        function loginHistoryForm() {
+                return {
+                        after: (() => {
+                                const d = new Date();
+                                d.setDate(d.getDate() - 7);
+                                return d.toISOString().slice(0, 10);
+                        })(),
+                        maxDate: new Date().toISOString().slice(0, 10),
+                        limit: 50,
+                        loading: false,
+                        errorMessage: '',
+                        successMessage: '',
+                        records: [],
+
+                        formatDate(ts) {
+                                return new Date(ts).toLocaleString('en-GB', { hour12: false });
+                        },
+
+                        async submit() {
+                                this.errorMessage = '';
+                                this.successMessage = '';
+                                this.records = [];
+                                this.loading = true;
+
+                                if (this.limit < 1) this.limit = 1;
+                                if (this.limit > 100) this.limit = 100;
+
+                                const params = new URLSearchParams();
+                                if (this.after) {
+                                        params.append('after', new Date(this.after).toISOString());
+                                }
+                                params.append('limit', this.limit);
+
+                                try {
+                                        const res = await fetch('/api/history?' + params);
+                                        if (!res.ok) {
+                                                const err = await res.json().catch(() => ({}));
+                                                this.errorMessage =
+                                                        err.lang_code || window.Lang.t('Generic_Error_Server');
+                                                return;
+                                        }
+
+                                        const data = await res.json();
+                                        if (!data.records || data.records.length === 0) {
+                                                this.records = [];
+                                                this.successMessage = 'Generic_Zero_Results';
+                                        } else {
+                                                this.records = data.records;
+                                                this.successMessage = data.lang_code || '';
+                                        }
+                                } catch {
+                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
+                                } finally {
+                                        this.loading = false;
+                                }
+                        },
+                };
+        }
+</script>
+
+{{> footer }}
