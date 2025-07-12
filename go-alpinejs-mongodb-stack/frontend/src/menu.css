@@ -3,9 +3,12 @@
 }
 
 .menu-button {
-        @apply block w-full text-left text-white text-lg font-medium hover:underline;
+        @apply block w-full text-white text-lg font-medium hover:underline;
 }
 
 .logout-button {
         @apply block w-full text-left text-red-600 hover:text-red-300 font-medium hover:underline cursor-pointer;
+}
+.menu-icon {
+        @apply w-5 h-5 mr-2 inline-block align-middle;
 }

@@ -32,14 +32,14 @@ import (
 // @Router       /history [get]
 func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		respond.MethodNotAllowedWithText(w)
 		return
 	}
 
 	// Get session_token from cookie
 	cookie, err := r.Cookie("session_token")
 	if err != nil || cookie.Value == "" {
-		respond.Unauthorized(w, "Generic_Error_Unauthorized")
+		respond.UnauthorizedWithText(w)
 		return
 	}
 	token := cookie.Value
@@ -57,7 +57,7 @@ func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 		"expiresAt": bson.M{"$gt": time.Now()},
 	}).Decode(&session)
 	if err != nil {
-		respond.Unauthorized(w, "Generic_Error_Unauthorized")
+		respond.UnauthorizedWithText(w)
 		return
 	}
 
@@ -78,7 +78,7 @@ func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 	if afterStr != "" {
 		afterTime, err := time.Parse(time.RFC3339, afterStr)
 		if err != nil {
-			respond.BadRequest(w, "Generic_Error_InvalidAfterParam")
+			respond.InvalidAfterParam(w)
 			return
 		}
 		filter["timestamp"] = bson.M{"$gt": afterTime}
@@ -92,7 +92,7 @@ func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 
 	cursor, err := loginAttemptsCol.Find(ctx, filter, opts)
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 	defer cursor.Close(ctx)
@@ -101,7 +101,7 @@ func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 	var attempts []models.PublicLoginAttempt
 
 	if err := cursor.All(ctx, &rawAttempts); err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 

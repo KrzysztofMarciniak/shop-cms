@@ -17,7 +17,9 @@
   "Menu_Login": "Login",
   "Menu_Logout": "Logout",
   "Menu_Register": "Register",
-  "Menu_LoginHistory": "Your login history.",
+  "Menu_LoggedInSecurity": "Account Security",
+  "Menu_LoggedInHistory": "Your login history.",
+  "Menu_LoggedInSession": "Your active sessions.",
 
   "_comment": "Register Form Section:",
 
@@ -88,6 +90,7 @@
   "SessionList_Valid": "Valid",
   "SessionList_Invalid": "Revoked",
   "SessionList_Revoke_Button": "Revoke",
+  "SessionList_Expiry": "Expires:",
   "SessionList_Success": "Sessions loaded successfully.",
   "SessionList_Revoked_Message": "Selected sessions were revoked."
 }

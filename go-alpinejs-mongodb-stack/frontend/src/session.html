@@ -93,7 +93,9 @@
                                                         </button>
                                                 </div>
                                                 <div class="text-sm text-gray-500">
-                                                        <span x-text="'Exp: ' + formatDate(rec.expiresAt)"></span>
+                                                        <span
+                                                                x-text="window.Lang.t('SessionList_Expiry') + formatDate(rec.expiresAt)"
+                                                        ></span>
                                                 </div>
                                         </li>
                                 </template>

@@ -27,9 +27,16 @@ func Created(w http.ResponseWriter, langCode string) {
 func BadRequest(w http.ResponseWriter, langCode string) {
 	Respond(w, http.StatusBadRequest, langCode)
 }
+func InvalidAfterParam(w http.ResponseWriter){
+	BadRequest(w, "Generic_Error_InvalidAfterParam")
+}
 
 func Unauthorized(w http.ResponseWriter, langCode string) {
 	Respond(w, http.StatusUnauthorized, langCode)
+}
+
+func UnauthorizedWithText(w http.ResponseWriter){
+	Unauthorized(w, "Generic_Error_Unauthorized")
 }
 
 func Conflict(w http.ResponseWriter, langCode string) {
@@ -40,6 +47,14 @@ func MethodNotAllowed(w http.ResponseWriter, langCode string) {
 	Respond(w, http.StatusMethodNotAllowed, langCode)
 }
 
+func MethodNotAllowedWithText(w http.ResponseWriter) {
+	MethodNotAllowed(w, "Generic_MethodNotAllowed")
+}
+
 func ServerError(w http.ResponseWriter, langCode string) {
 	Respond(w, http.StatusInternalServerError, langCode)
+}
+
+func ServerErrorWithText(w http.ResponseWriter){
+	ServerError(w, "Generic_Error_Server")
 }
