@@ -66,8 +66,9 @@
                                         stroke-linecap='round'
                                         stroke-linejoin='round'
                                 />
+                                <span x-text="window.Lang.t('Menu_Logout')"></span>
+
                         </svg>
-                        <span x-text="window.Lang.t('Menu_Logout')"></span>
                 </button>
 
                 <!-- Login link with icon -->
@@ -78,16 +79,22 @@
                                         stroke-linecap='round'
                                         stroke-linejoin='round'
                                 />
+
+                                <span x-text="window.Lang.t('Menu_Login')"></span>
                         </svg>
-                        <span x-text="window.Lang.t('Menu_Login')"></span>
                 </a>
 
                 <!-- Register link with icon -->
                 <a x-show='!isLoggedIn' href='/register' @click='close' class='menu-link flex items-center'>
                         <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
-                                <path d='M12 4.5v15m7.5-7.5h-15' stroke-linecap='round' stroke-linejoin='round' />
+                                <path
+                                        d='M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z'
+                                        stroke-linecap='round'
+                                        stroke-linejoin='round'
+                                />
+
+                                <span x-text="window.Lang.t('Menu_Register')"></span>
                         </svg>
-                        <span x-text="window.Lang.t('Menu_Register')"></span>
                 </a>
                 <!-- Security submenu -->
                 <div x-show='isLoggedIn' class='relative'>
@@ -107,7 +114,7 @@
                                                 <path
                                                         stroke-linecap='round'
                                                         stroke-linejoin='round'
-                                                        d='M12 11c0-.667-.333-1-1-1s-1 .333-1 1v2c0 .667.333 1 1 1s1-.333 1-1v-2zm4-4h.01M6 7h.01M4 11v6a2 2 0 002 2h12a2 2 0 002-2v-6M8 11V7a4 4 0 018 0v4'
+                                                        d='M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z'
                                                 />
                                         </svg>
                                         <span x-text="window.Lang.t('Menu_LoggedInSecurity')"></span>
