@@ -3,6 +3,7 @@ package db
 import (
 	"backend/src/internal/cachekeys"
 	"backend/src/internal/startup"
+	"backend/src/internal/models"
 	"context"
 	"fmt"
 	"time"
@@ -117,8 +118,11 @@ func collection(name string) *mongo.Collection {
 func FindOneDecodedIn[T any](collectionName string, filter interface{}) (*T, error) {
 	key := fmt.Sprintf("findone:%s:%x", collectionName, cachekeys.HashFilter(filter))
 	if val, ok := startup.Cfg.Cache.Get(key); ok {
+		fmt.Printf("CACHE HIT: FindOne, Collection: %s, Key: %s\n", collectionName, key)
 		return val.(*T), nil
 	}
+
+	fmt.Printf("CACHE MISS: FindOne, Collection: %s, Key: %s\n", collectionName, key)
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
@@ -133,11 +137,32 @@ func FindOneDecodedIn[T any](collectionName string, filter interface{}) (*T, err
 	return &result, nil
 }
 
+func FindOneDecodedInSession(filter interface{}) (*models.Session, error) {
+	var collectionName = "sessions"
+	key := fmt.Sprintf("findone:%s:%x", collectionName, cachekeys.HashFilter(filter))
+	if val, ok := startup.Cfg.Cache.Get(key); ok {
+		fmt.Printf("CACHE HIT: FindOneSession, Collection: %s, Key: %s\n", collectionName, key)
+		return val.(*models.Session), nil
+	}
+	fmt.Printf("CACHE MISS: FindOneSession, Collection: %s, Key: %s\n", collectionName, key)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	var result models.Session 
+	err := collection(collectionName).FindOne(ctx, filter).Decode(&result)
+	if err != nil {
+		return nil, err
+	}
+	startup.Cfg.Cache.SetWithTTL(key, &result, 1, 24*time.Hour) 
+	return &result, nil
+}
+
 func FindManyDecodedIn[T any](collectionName string, filter interface{}, opts ...*options.FindOptions) ([]T, error) {
 	key := fmt.Sprintf("findmany:%s:%x", collectionName, cachekeys.HashFilter(filter))
 	if val, ok := startup.Cfg.Cache.Get(key); ok {
+		fmt.Printf("CACHE HIT: FindMany, Collection: %s, Key: %s\n", collectionName, key)
 		return val.([]T), nil
 	}
+	fmt.Printf("CACHE MISS: FindMany, Collection: %s, Key: %s\n", collectionName, key)
 
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
@@ -160,8 +185,10 @@ func FindManyDecodedIn[T any](collectionName string, filter interface{}, opts ..
 func CountInCached(collectionName string, filter interface{}) (int64, error) {
 	key := fmt.Sprintf("count:%s:%x", collectionName, cachekeys.HashFilter(filter))
 	if val, ok := startup.Cfg.Cache.Get(key); ok {
+		fmt.Printf("CACHE HIT: Count, Collection: %s, Key: %s\n", collectionName, key)
 		return val.(int64), nil
 	}
+	fmt.Printf("CACHE MISS: Count, Collection: %s, Key: %s\n", collectionName, key)
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
