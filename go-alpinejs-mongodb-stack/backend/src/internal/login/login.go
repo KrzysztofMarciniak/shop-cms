@@ -9,12 +9,12 @@ import (
 	"time"
 
 	"backend/src/internal/db"
-	"backend/src/internal/respond"
 	"backend/src/internal/models"
+	"backend/src/internal/respond"
 
-	"golang.org/x/crypto/bcrypt"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"golang.org/x/crypto/bcrypt"
 )
 
 type LoginRequest struct {
@@ -69,35 +69,30 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 
 	if email == "" || password == "" {
 		attempt.Success = false
-		db.InsertOneInto("logins", attempt)
+		db.InsertOneInto("logins", attempt, bson.M{"email": email}) // Added cache invalidation for logins
 		respond.BadRequest(w, "Login_Error_Failed")
 		return
 	}
 
-	var dbUser struct {
-		ID       primitive.ObjectID `bson:"_id"`
-		Password string             `bson:"passwordHash"`
-	}
-
-	err := db.FindOneIn("users", bson.M{"email": email}).Decode(&dbUser)
+	dbUser, err := db.FindOneDecodedIn[models.User]("users", bson.M{"email": email})
 	if err != nil {
 		attempt.Success = false
-		db.InsertOneInto("logins", attempt)
+		db.InsertOneInto("logins", attempt, bson.M{"email": email}) // Added cache invalidation for logins
 		respond.Unauthorized(w, "Login_Error_Failed")
 		return
 	}
 
 	attempt.UserID = dbUser.ID
 
-	if bcrypt.CompareHashAndPassword([]byte(dbUser.Password), []byte(password)) != nil {
+	if bcrypt.CompareHashAndPassword([]byte(dbUser.PasswordHash), []byte(password)) != nil {
 		attempt.Success = false
-		db.InsertOneInto("logins", attempt)
+		db.InsertOneInto("logins", attempt, bson.M{"email": email}) // Added cache invalidation for logins
 		respond.Unauthorized(w, "Login_Error_Failed")
 		return
 	}
 
 	attempt.Success = true
-	db.InsertOneInto("logins", attempt)
+	db.InsertOneInto("logins", attempt, bson.M{"email": email}) // Added cache invalidation for logins
 
 	token, err := generateToken(32)
 	if err != nil {
@@ -114,7 +109,7 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 		Valid:     true,
 	}
 
-	if _, err := db.InsertOneInto("sessions", session); err != nil {
+	if _, err := db.InsertOneInto("sessions", session, bson.M{"userID": dbUser.ID}); err != nil { //Added cache invalidation sessions
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}

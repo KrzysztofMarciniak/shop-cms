@@ -10,6 +10,7 @@ func WithJSONHeaders(next http.Handler) http.Handler {
 		next.ServeHTTP(w, r)
 	})
 }
+
 type Middleware func(http.Handler) http.Handler
 
 func Chain(h http.Handler, mws ...Middleware) http.Handler {

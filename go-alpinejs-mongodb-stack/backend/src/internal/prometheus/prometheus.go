@@ -9,13 +9,12 @@ import (
 )
 
 var RequestCounter = prometheus.NewCounterVec(
-    prometheus.CounterOpts{
-        Name: "http_requests_total",
-        Help: "Total number of HTTP requests",
-    },
-    []string{"path", "method", "status"},
+	prometheus.CounterOpts{
+		Name: "http_requests_total",
+		Help: "Total number of HTTP requests",
+	},
+	[]string{"path", "method", "status"},
 )
-
 
 // InitPrometheus initializes Prometheus metrics and starts the /metrics endpoint on internal port 9091 only for prometheus server
 func InitPrometheus() {

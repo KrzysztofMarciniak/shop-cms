@@ -9,9 +9,7 @@
   "Generic_Error_InvalidAfterParam": "Invalid 'after' parameter format; must be ISO 8601 timestamp.",
   "Generic_Error_Server": "A internal server error occurred. Please try again.",
   "Generic_Load_ButtonInProgress": "Loading...",
-
   "Index_greeting": "Hello, world!",
-
   "Menu_LanguageSelection": "Language Selection",
   "Menu_About": "About",
   "Menu_Login": "Login",
@@ -20,9 +18,7 @@
   "Menu_LoggedInSecurity": "Account Security",
   "Menu_LoggedInHistory": "Your login history.",
   "Menu_LoggedInSession": "Your active sessions.",
-
   "_comment": "Register Form Section:",
-
   "Register_TitlePage": "Register",
   "Register_Username": "Username",
   "Register_Button": "Register",
@@ -35,41 +31,31 @@
   "Register_Surname": "Surname",
   "Register_Terms": "I accept the Terms and Conditions",
   "Register_Privacy": "I agree to the Privacy Policy",
-
   "Register_Error_PasswordMismatch": "Passwords do not match.",
   "Register_Error_Terms": "You must accept the Terms and Conditions.",
   "Register_Error_Privacy": "You must accept the Privacy Policy.",
-
   "_comment": "Register Backend Reply Section:",
-
   "Register_Error_Failed": "Registration failed. Please try again.",
   "Register_Error_InvalidFirstNameOrSurnameInput": "First name and surname are required.",
   "Register_Success": "Registration successful.",
   "Register_Error_EmailTaken": "This email is already registered.",
   "Register_Error_WeakPassword": "Password must be at least 8 characters.",
-
   "_comment": "Login Form:",
-  "Login_Title":       "Login",
-  "Login_Email":       "Email",
-  "Login_Password":    "Password",
-  "Login_Button":      "Log in",
+  "Login_Title": "Login",
+  "Login_Email": "Email",
+  "Login_Password": "Password",
+  "Login_Button": "Log in",
   "Login_ButtonInProgress": "Logging in...",
-
   "_comment": "Login Backend:",
-  "Login_Error_Failed":     "Login failed. Please try again.",
-  "Login_Success":          "Login successful.",
-
+  "Login_Error_Failed": "Login failed. Please try again.",
+  "Login_Success": "Login successful.",
   "_comment": "Logout:",
   "Logout_Error_NoToken": "You are not logged in.",
-  "Logout_Success":"You logged out.",
-
+  "Logout_Success": "You logged out.",
   "Privacy_Title": "Privacy Policy",
   "Privacy_Text": "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and safeguard your information in compliance with applicable laws.",
-
   "Terms_Title": "Terms and Conditions",
   "Terms_Text": "Welcome to our store. By accessing or using our services, you agree to comply with these Terms and Conditions. You confirm that you are at least 18 years old. We collect and process your personal data in accordance with applicable privacy laws. We reserve the right to modify these terms at any time; continued use constitutes acceptance of the updated terms.",
-
-
   "_comment": "Login History",
   "LoginHistory_Title": "Login History",
   "LoginHistory_After": "After (date)",
@@ -78,7 +64,6 @@
   "LoginHistory_Title": "Login History",
   "LoginHistory_Success": "Success",
   "LoginHistory_Failure": "Failure",
-
   "_comment": "Sessions",
   "SessionList_Success": "Session list retrieved.",
   "SessionRevoke_Success": "Session revoked.",
@@ -92,5 +77,12 @@
   "SessionList_Revoke_Button": "Revoke",
   "SessionList_Expiry": "Expires:",
   "SessionList_Success": "Sessions loaded successfully.",
-  "SessionList_Revoked_Message": "Selected sessions were revoked."
+  "SessionList_Revoked_Message": "Selected sessions were revoked.",
+  "_comment": "User update",
+  "UserUpdate_Success": "User details updated successfully.",
+  "UserUpdate_Error_InvalidFirstName": "Invalid first name.",
+  "UserUpdate_Error_InvalidSurname": "Invalid surname.",
+  "UserUpdate_Error_InvalidCurrentPassword": "Incorrect current password.",
+  "UserUpdate_Error_InvalidError": "Incorrect email entered.",
+  "UserUser_Error_NotFound": "User not found."
 }

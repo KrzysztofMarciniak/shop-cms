@@ -40,6 +40,13 @@ definitions:
           required: true
         type: string
     type: object
+  session.revokeRequest:
+    properties:
+      ids:
+        items:
+          type: string
+        type: array
+    type: object
 info:
   contact: {}
 paths:
@@ -250,4 +257,86 @@ paths:
       summary: Register a new user
       tags:
       - auth
+  /session/revoke:
+    post:
+      consumes:
+      - application/json
+      description: Invalidates one or more user sessions by ID
+      parameters:
+      - description: Session IDs to revoke
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/session.revokeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: SessionRevoke_Success
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Generic_Error_InvalidID, Generic_Error_MissingIDs, Generic_Error_InvalidJSON
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Generic_Error_Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "405":
+          description: Generic_MethodNotAllowed
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Generic_Error_Server
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Revoke session(s)
+      tags:
+      - session
+  /sessions:
+    get:
+      consumes:
+      - application/json
+      description: Lists all sessions for the current user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Response with session list
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Generic_Error_Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "405":
+          description: Generic_MethodNotAllowed
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Generic_Error_Server
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List user sessions
+      tags:
+      - session
 swagger: "2.0"

@@ -1,14 +1,14 @@
 package date
 
 import (
-    "time"
-    "net/http"
-    "encoding/json"
+	"encoding/json"
+	"net/http"
+	"time"
 )
 
 // DateResponse holds the JSON payload for /date
 type DateResponse struct {
-    Date string `json:"date"`
+	Date string `json:"date"`
 }
 
 // DateHandler returns the current server date/time

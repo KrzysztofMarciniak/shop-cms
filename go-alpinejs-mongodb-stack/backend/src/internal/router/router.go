@@ -1,16 +1,16 @@
 package router
 
 import (
-	"backend/src/internal/db"
-	"backend/src/internal/health"
 	"backend/src/internal/date"
-	"backend/src/internal/middleware"
+	"backend/src/internal/db"
 	"backend/src/internal/docsviewer"
-	"backend/src/internal/register"
+	"backend/src/internal/health"
+	"backend/src/internal/history"
 	"backend/src/internal/login"
 	"backend/src/internal/logout"
+	"backend/src/internal/middleware"
+	"backend/src/internal/register"
 	"backend/src/internal/session"
-	"backend/src/internal/history"
 	"net/http"
 )
 
@@ -29,10 +29,10 @@ func SetupRoutes() http.Handler {
 	mux.HandleFunc("/sessions/revoke", session.RevokeSessionHandler)
 	mux.HandleFunc("/history", history.LoginHistoryHandler)
 
-
 	chain := []middleware.Middleware{
 		middleware.WithJSONHeaders,
 		middleware.WithMetricsAndLogging(),
+		middleware.UserContext,
 	}
 
 	return middleware.Chain(mux, chain...)

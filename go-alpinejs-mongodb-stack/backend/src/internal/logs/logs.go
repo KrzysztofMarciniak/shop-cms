@@ -1,9 +1,9 @@
 package logs
 
 import (
-	"os"
-	"net/http"
 	log "github.com/sirupsen/logrus"
+	"net/http"
+	"os"
 )
 
 func InitLogs() {

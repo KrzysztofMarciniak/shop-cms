@@ -1,8 +1,11 @@
 package db
 
 import (
+	"backend/src/internal/startup"
+	"context"
 	"encoding/json"
 	"net/http"
+	"time"
 )
 
 // StatusHandler returns database connection status.
@@ -14,7 +17,7 @@ import (
 // @Failure      500  {object}  map[string]string  "error message"
 // @Router       /db [get]
 func StatusHandler(w http.ResponseWriter, r *http.Request) {
-	status, message, err := CheckConnection()
+	status, message, err := checkConnection()
 	code := http.StatusOK
 	if err != nil {
 		code = http.StatusInternalServerError
@@ -24,4 +27,15 @@ func StatusHandler(w http.ResponseWriter, r *http.Request) {
 		"status":  string(status),
 		"message": string(message),
 	})
+}
+
+func checkConnection() (string, string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	err := startup.Cfg.Client.Ping(ctx, nil)
+	if err != nil {
+		return "error", "Database not reachable", err
+	}
+	return "ok", "Database connection alive", nil
 }
