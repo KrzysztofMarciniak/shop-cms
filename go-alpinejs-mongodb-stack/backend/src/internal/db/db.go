@@ -31,6 +31,13 @@ import (
 //     user, err := FindOneDecodedIn[models.User]("users", bson.M{"email": "john@example.com"})
 //
 // ─────────────────────────────────────────────────────────────────────────────
+// FIND ONE SESSION (CACHED)
+//
+// FindOneDecodedInSession(filter interface{}) (*models.Session, error)
+// → Finds one session document and caches the decoded result.
+// Example:
+//     session, err := FindOneDecodedInSession(bson.M{"session_id": "some_session_id"})
+// ─────────────────────────────────────────────────────────────────────────────
 // FIND MANY (CACHED)
 //
 // FindManyDecodedIn[T any](collectionName string, filter interface{}, opts...) ([]T, error)
@@ -52,12 +59,12 @@ import (
 // InvalidateFindOneCache(collectionName, filter interface{})
 // → Manually deletes cache for a single document lookup.
 // Example:
-//     InvalidateFindOneCache("users", bson.M{"email": "john@example.com"})
+//     invalidateFindOneCache("users", bson.M{"email": "john@example.com"})
 //
 // InvalidateFindManyCache(collectionName, filter interface{})
 // → Manually deletes cache for a multi-document lookup.
 // Example:
-//     InvalidateFindManyCache("users", bson.M{"active": true})
+//     invalidateFindManyCache("users", bson.M{"active": true})
 //
 // ─────────────────────────────────────────────────────────────────────────────
 // INSERT ONE (WITH CACHE INVALIDATION)
@@ -200,11 +207,11 @@ func CountInCached(collectionName string, filter interface{}) (int64, error) {
 	startup.Cfg.Cache.SetWithTTL(key, count, 1, 5*time.Minute)
 	return count, nil
 }
-func InvalidateFindOneCache(collectionName string, filter interface{}) {
+func invalidateFindOneCache(collectionName string, filter interface{}) {
 	key := fmt.Sprintf("findone:%s:%x", collectionName, cachekeys.HashFilter(filter))
 	startup.Cfg.Cache.Del(key)
 }
-func InvalidateFindManyCache(collectionName string, filter interface{}) {
+func invalidateFindManyCache(collectionName string, filter interface{}) {
 	key := fmt.Sprintf("findmany:%s:%x", collectionName, cachekeys.HashFilter(filter))
 	startup.Cfg.Cache.Del(key)
 }
@@ -213,7 +220,7 @@ func InsertOneInto(collectionName string, doc interface{}, filterForCache interf
 	defer cancel()
 	res, err := collection(collectionName).InsertOne(ctx, doc)
 	if err == nil && filterForCache != nil {
-		InvalidateFindOneCache(collectionName, filterForCache)
+		invalidateFindOneCache(collectionName, filterForCache)
 	}
 	return res, err
 }
@@ -222,7 +229,7 @@ func UpdateOneIn(collectionName string, filter interface{}, update interface{}) 
 	defer cancel()
 	res, err := collection(collectionName).UpdateOne(ctx, filter, update)
 	if err == nil {
-		InvalidateFindOneCache(collectionName, filter)
+		invalidateFindOneCache(collectionName, filter)
 	}
 	return res, err
 }
@@ -231,7 +238,7 @@ func DeleteOneFrom(collectionName string, filter interface{}) (*mongo.DeleteResu
 	defer cancel()
 	res, err := collection(collectionName).DeleteOne(ctx, filter)
 	if err == nil {
-		InvalidateFindOneCache(collectionName, filter)
+		invalidateFindOneCache(collectionName, filter)
 	}
 	return res, err
 }
@@ -240,7 +247,7 @@ func InsertManyInto(collectionName string, docs []interface{}, filterForCache in
 	defer cancel()
 	res, err := collection(collectionName).InsertMany(ctx, docs)
 	if err == nil && filterForCache != nil {
-		InvalidateFindManyCache(collectionName, filterForCache)
+		invalidateFindManyCache(collectionName, filterForCache)
 	}
 	return res, err
 }
@@ -249,7 +256,7 @@ func UpdateManyIn(collectionName string, filter interface{}, update interface{})
 	defer cancel()
 	res, err := collection(collectionName).UpdateMany(ctx, filter, update)
 	if err == nil {
-		InvalidateFindManyCache(collectionName, filter)
+		invalidateFindManyCache(collectionName, filter)
 	}
 	return res, err
 }
@@ -258,7 +265,7 @@ func DeleteManyFrom(collectionName string, filter interface{}) (*mongo.DeleteRes
 	defer cancel()
 	res, err := collection(collectionName).DeleteMany(ctx, filter)
 	if err == nil {
-		InvalidateFindManyCache(collectionName, filter)
+		invalidateFindManyCache(collectionName, filter)
 	}
 	return res, err
 }
