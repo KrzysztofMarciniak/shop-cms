@@ -32,8 +32,10 @@
                 </svg>
         </button>
 
-        <!-- Site Title -->
-        <div class='ml-4 text-xl font-semibold tracking-wide'>My Site</div>
+        <!-- Logo/Site Title -->
+        <div class='flex-1 flex justify-center'>
+                <div class='text-xl font-bold tracking-wide'>shop</div>
+        </div>
 
         <!-- Sliding Menu -->
         <div
@@ -67,6 +69,13 @@
                                 <path stroke-linecap='round' stroke-linejoin='round' d='M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75' />
                         </svg>
                         Contact
+                </a>
+                
+                <a href='/history' @click='close' class='menu-link flex items-center'>
+                        <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
+                                <path stroke-linecap='round' stroke-linejoin='round' d='M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z' />
+                        </svg>
+                        <span x-text="window.Lang.t('Menu_History')">History</span>
                 </a>
 
                 <!-- Authentication Section -->

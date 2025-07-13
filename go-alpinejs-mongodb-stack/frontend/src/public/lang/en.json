@@ -20,7 +20,7 @@
   "Menu_LoggedInSecurity": "Account Security",
   "Menu_LoggedInHistory": "Your login history.",
   "Menu_LoggedInSession": "Your active sessions.",
-
+  "Menu_History": "History",
   "_comment": "Register Form Section:",
 
   "Register_TitlePage": "Register",
