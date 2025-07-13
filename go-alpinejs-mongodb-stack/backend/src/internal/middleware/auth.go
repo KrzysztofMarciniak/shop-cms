@@ -1,12 +1,12 @@
 package middleware
 
 import (
-	"context"
-	"net/http"
 	"backend/src/internal/db"
 	"backend/src/internal/models"
 	"backend/src/internal/respond"
+	"context"
 	"go.mongodb.org/mongo-driver/bson"
+	"net/http"
 )
 
 type ctxKeyUser struct{}
@@ -20,8 +20,8 @@ func IsUserLoggedInMiddleware(next http.Handler) http.Handler {
 		}
 		token := cookie.Value
 		sess, err := db.FindOneDecodedIn[models.Session]("sessions", bson.M{
-			"token":     token,
-			"valid":     true,
+			"token": token,
+			"valid": true,
 		})
 		if err != nil {
 			respond.UnauthorizedWithText(w)

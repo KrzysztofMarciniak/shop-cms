@@ -32,7 +32,6 @@ func StatusHandler(w http.ResponseWriter, r *http.Request) {
 func checkConnection() (string, string, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-
 	err := startup.Cfg.Client.Ping(ctx, nil)
 	if err != nil {
 		return "error", "Database not reachable", err

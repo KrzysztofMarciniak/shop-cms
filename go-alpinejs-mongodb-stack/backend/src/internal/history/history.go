@@ -34,14 +34,6 @@ func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 		respond.MethodNotAllowedWithText(w)
 		return
 	}
-
-	user := middleware.GetCurrentUser(r.Context())
-	if user == nil {
-		respond.UnauthorizedWithText(w)
-		return
-	}
-
-	// parse pagination
 	afterStr := r.URL.Query().Get("after")
 	limit := int64(20)
 	if s := r.URL.Query().Get("limit"); s != "" {
@@ -49,7 +41,7 @@ func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 			limit = l
 		}
 	}
-
+	user := middleware.GetCurrentUser(r.Context())
 	filter := bson.M{"userId": user.ID}
 	if afterStr != "" {
 		t, err := time.Parse(time.RFC3339, afterStr)

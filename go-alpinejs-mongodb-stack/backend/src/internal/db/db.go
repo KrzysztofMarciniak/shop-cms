@@ -2,8 +2,8 @@ package db
 
 import (
 	"backend/src/internal/cachekeys"
-	"backend/src/internal/startup"
 	"backend/src/internal/models"
+	"backend/src/internal/startup"
 	"context"
 	"fmt"
 	"time"
@@ -147,12 +147,12 @@ func FindOneDecodedInSession(filter interface{}) (*models.Session, error) {
 	fmt.Printf("CACHE MISS: FindOneSession, Collection: %s, Key: %s\n", collectionName, key)
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	var result models.Session 
+	var result models.Session
 	err := collection(collectionName).FindOne(ctx, filter).Decode(&result)
 	if err != nil {
 		return nil, err
 	}
-	startup.Cfg.Cache.SetWithTTL(key, &result, 1, 24*time.Hour) 
+	startup.Cfg.Cache.SetWithTTL(key, &result, 1, 24*time.Hour)
 	return &result, nil
 }
 

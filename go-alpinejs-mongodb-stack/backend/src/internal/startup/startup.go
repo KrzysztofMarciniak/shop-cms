@@ -30,7 +30,7 @@ func ExecuteStartup() {
 		task()
 	}
 }
-func gobRegister(){
+func gobRegister() {
 	gob.Register(primitive.M{})
 	gob.Register(time.Time{})
 	gob.Register(primitive.ObjectID{})

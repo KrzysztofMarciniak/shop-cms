@@ -18,11 +18,6 @@ import (
 )
 
 func SessionStatus(w http.ResponseWriter, r *http.Request) {
-	user := middleware.GetCurrentUser(r.Context())
-	if user == nil {
-		respond.Unauthorized(w, "Generic_Error_Unauthorized")
-		return
-	}
 	respond.OK(w, "SessionStatus_Success")
 }
 
@@ -45,11 +40,6 @@ func ListSessionsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	user := middleware.GetCurrentUser(r.Context())
-	if user == nil {
-		respond.Unauthorized(w, "Generic_Error_Unauthorized")
-		return
-	}
-
 	cookie, err := r.Cookie("session_token")
 	var currentToken string
 	if err == nil && cookie != nil && cookie.Value != "" {
@@ -135,11 +125,6 @@ func RevokeSessionHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Get current user from context using middleware
 	user := middleware.GetCurrentUser(r.Context())
-	if user == nil {
-		respond.UnauthorizedWithText(w)
-		return
-	}
-
 	var req revokeRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		respond.BadRequest(w, "Generic_Error_InvalidJSON")

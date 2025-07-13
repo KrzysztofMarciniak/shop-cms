@@ -109,7 +109,7 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 		Valid:     true,
 	}
 
-	if _, err := db.InsertOneInto("sessions", session, bson.M{"userID": dbUser.ID}); err != nil { //Added cache invalidation sessions
+	if _, err := db.InsertOneInto("sessions", session, bson.M{"userID": dbUser.ID}); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
