@@ -8,6 +8,7 @@ import (
 	"backend/src/internal/history"
 	"backend/src/internal/login"
 	"backend/src/internal/logout"
+	"backend/src/internal/management/user"
 	"backend/src/internal/middleware"
 	"backend/src/internal/register"
 	"backend/src/internal/session"
@@ -31,7 +32,11 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/session", session.SessionStatus)
 	protected.HandleFunc("/sessions/list", session.ListSessionsHandler)
 	protected.HandleFunc("/sessions/revoke", session.RevokeSessionHandler)
-	protected.HandleFunc("/history", history.LoginHistoryHandler)
+	protected.HandleFunc("/history",history.LoginHistoryHandler)
+	protected.HandleFunc("/profile/update/general", user.UpdateUserHandler)
+	protected.HandleFunc("/profile/update/password", user.UpdateUserPasswordHandler)
+	protected.HandleFunc("/profile/update/history", user.GetCurrentUserHistoryChangeHandler)
+	protected.HandleFunc("/profile", user.GetCurrentUserHandler)
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)
 	mux.Handle("/", protectedHandler)
 

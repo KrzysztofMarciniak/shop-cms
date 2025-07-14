@@ -84,5 +84,12 @@
   "UserUpdate_Error_InvalidSurname": "Invalid surname.",
   "UserUpdate_Error_InvalidCurrentPassword": "Incorrect current password.",
   "UserUpdate_Error_InvalidError": "Incorrect email entered.",
-  "UserUser_Error_NotFound": "User not found."
+  "UserUser_Error_NotFound": "User not found.",
+  "UserProfile_Title": "UserProfile Title",
+  "UserProfile_FirstName": "UserProfile FirstName",
+  "UserProfile_Surname": "UserProfile Surname",
+  "UserProfile_Email": "UserProfile Email",
+  "UserProfile_CurrentPassword": "UserProfile CurrentPassword",
+  "UserProfile_NewPassword": "UserProfile NewPassword",
+  "UserProfile_Save": "UserProfile Save"
 }
