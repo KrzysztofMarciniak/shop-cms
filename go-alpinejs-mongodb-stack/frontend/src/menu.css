@@ -1,14 +1,25 @@
 .menu-link {
-        @apply block text-lg font-medium text-white hover:underline;
+        @apply block text-lg font-medium text-white hover:underline hover:bg-gray-700 px-3 py-2 rounded transition-colors;
 }
 
 .menu-button {
-        @apply block w-full text-white text-lg font-medium hover:underline;
+        @apply block w-full text-white text-lg font-medium hover:underline hover:bg-gray-700 px-3 py-2 rounded transition-colors;
 }
 
 .logout-button {
-        @apply block w-full text-left text-red-600 hover:text-red-300 font-medium hover:underline cursor-pointer;
+        @apply block w-full text-left text-red-600 hover:text-red-300 font-medium hover:underline cursor-pointer hover:bg-gray-700 px-3 py-2 rounded transition-colors;
 }
+
 .menu-icon {
         @apply w-5 h-5 mr-2 inline-block align-middle;
+}
+
+/* Add top margin to main content to account for fixed navbar */
+body {
+        @apply pt-16;
+}
+
+/* Ensure proper z-index stacking for dropdown menus */
+.navbar-dropdown {
+        z-index: 1000;
 }

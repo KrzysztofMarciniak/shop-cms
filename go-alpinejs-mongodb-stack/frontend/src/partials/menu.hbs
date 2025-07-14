@@ -1,185 +1,169 @@
+<!-- Navigation Bar -->
 <nav
         x-data='navbar()'
-        x-init='init()'
-        class='bg-gray-900 text-white shadow-md p-4 relative z-30'
         @keydown.escape.window='close'
+        class='fixed top-0 left-0 right-0 h-16 bg-gray-900 text-white shadow-lg z-50 flex items-center px-4'
 >
+        <!-- Hamburger Menu Button -->
+        <button
+                @click='toggle'
+                :aria-expanded='open.toString()'
+                aria-label='Toggle navigation menu'
+                class='w-10 h-10 bg-gray-800 text-white rounded-md flex items-center justify-center shadow-md focus:outline-none hover:bg-gray-700 transition-colors'
+        >
+                <svg class='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                        <path
+                                x-show='!open'
+                                x-transition
+                                stroke-linecap='round'
+                                stroke-linejoin='round'
+                                stroke-width='2'
+                                d='M4 6h16M4 12h16M4 18h16'
+                        />
+                        <path
+                                x-show='open'
+                                x-transition
+                                stroke-linecap='round'
+                                stroke-linejoin='round'
+                                stroke-width='2'
+                                d='M6 18L18 6M6 6l12 12'
+                        />
+                </svg>
+        </button>
 
-        <!-- Top bar -->
-        <div class='flex items-center justify-between'>
-                <div class='text-2xl font-semibold tracking-wide'>My Site</div>
-
-                <!-- Hamburger -->
-                <button
-                        @click='toggle'
-                        :aria-expanded='open.toString()'
-                        aria-label='Toggle navigation menu'
-                        class='z-40 relative w-8 h-8 flex items-center justify-center focus:outline-none'
-                >
-                        <svg class='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                                <path
-                                        x-show='!open'
-                                        x-transition
-                                        stroke-linecap='round'
-                                        stroke-linejoin='round'
-                                        stroke-width='2'
-                                        d='M4 6h16M4 12h16M4 18h16'
-                                />
-                                <path
-                                        x-show='open'
-                                        x-transition
-                                        stroke-linecap='round'
-                                        stroke-linejoin='round'
-                                        stroke-width='2'
-                                        d='M6 18L18 6M6 6l12 12'
-                                />
-                        </svg>
-                </button>
+        <!-- Logo/Site Title -->
+        <div class='flex-1 flex justify-center'>
+                <div class='text-xl font-bold tracking-wide'>shop</div>
         </div>
 
         <!-- Sliding Menu -->
         <div
                 x-show='open'
                 x-transition:enter='transition duration-300 ease-out'
-                x-transition:enter-start='opacity-0 -translate-y-4'
-                x-transition:enter-end='opacity-100 translate-y-0'
+                x-transition:enter-start='opacity-0 translate-x-4'
+                x-transition:enter-end='opacity-100 translate-x-0'
                 x-transition:leave='transition duration-200 ease-in'
-                x-transition:leave-start='opacity-100 translate-y-0'
-                x-transition:leave-end='opacity-0 -translate-y-4'
+                x-transition:leave-start='opacity-100 translate-x-0'
+                x-transition:leave-end='opacity-0 translate-x-4'
                 @click.away='close'
-                class='absolute top-full inset-x-0 bg-gray-800 rounded-b-lg shadow-lg p-6 mt-2 space-y-4'
+                class='absolute top-full left-4 w-80 bg-gray-800 rounded-lg shadow-xl mt-2 p-6 space-y-4'
         >
-                <!-- Nav Links -->
-                <a href='/' @click='close' class='menu-link'>Home</a>
-                <a href='/about' @click='close' class='block text-lg font-medium hover:underline'>
-                        <p x-text="window.Lang.t('Menu_About')"></p>
+                <!-- Basic Navigation Links -->
+                <a href='/' @click='close' class='menu-link flex items-center'>
+                        <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
+                                <path stroke-linecap='round' stroke-linejoin='round' d='m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25' />
+                        </svg>
+                        Home
                 </a>
-                <a href='#' @click='close' class='block text-lg font-medium hover:underline'>Contact</a>
-                <button
-                        x-show='isLoggedIn'
-                        @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload())"
-                        class='logout-button flex items-center'
-                >
+                
+                <a href='/about' @click='close' class='menu-link flex items-center'>
                         <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
-                                <path
-                                        d='M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M18 12H9m9 0-3-3m3 3-3 3'
-                                        stroke-linecap='round'
-                                        stroke-linejoin='round'
-                                />
-                                <span x-text="window.Lang.t('Menu_Logout')"></span>
-
+                                <path stroke-linecap='round' stroke-linejoin='round' d='M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z' />
                         </svg>
-                </button>
-
-                <!-- Login link with icon -->
-                <a x-show='!isLoggedIn' href='/login' @click='close' class='menu-link flex items-center'>
+                        <span x-text="window.Lang.t('Menu_About')"></span>
+                </a>
+                
+                <a href='#' @click='close' class='menu-link flex items-center'>
                         <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
-                                <path
-                                        d='M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M18 12H9m9 0-3-3m3 3-3 3'
-                                        stroke-linecap='round'
-                                        stroke-linejoin='round'
-                                />
-
-                                <span x-text="window.Lang.t('Menu_Login')"></span>
+                                <path stroke-linecap='round' stroke-linejoin='round' d='M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75' />
                         </svg>
+                        Contact
+                </a>
+                
+                <a href='/history' @click='close' class='menu-link flex items-center'>
+                        <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
+                                <path stroke-linecap='round' stroke-linejoin='round' d='M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z' />
+                        </svg>
+                        <span x-text="window.Lang.t('Menu_History')">History</span>
                 </a>
 
-                <!-- Register link with icon -->
-                <a x-show='!isLoggedIn' href='/register' @click='close' class='menu-link flex items-center'>
-                        <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
-                                <path
-                                        d='M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z'
-                                        stroke-linecap='round'
-                                        stroke-linejoin='round'
-                                />
-
-                                <span x-text="window.Lang.t('Menu_Register')"></span>
-                        </svg>
-                </a>
-                <!-- Security submenu -->
-                <div x-show='isLoggedIn' class='relative'>
+                <!-- Authentication Section -->
+                <div class='border-t border-gray-700 pt-4 mt-4'>
+                        <!-- Logout Button -->
                         <button
-                                @click='openSecurity = !openSecurity'
-                                class='w-full text-left font-medium hover:underline flex justify-between items-center'
-                                type='button'
+                                x-show='isLoggedIn'
+                                @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload())"
+                                class='logout-button flex items-center w-full'
                         >
-                                <a href='#' class='flex items-center space-x-2'>
-                                        <svg
-                                                class='menu-icon'
-                                                fill='none'
-                                                stroke='currentColor'
-                                                stroke-width='1.5'
-                                                viewBox='0 0 24 24'
-                                        >
-                                                <path
-                                                        stroke-linecap='round'
-                                                        stroke-linejoin='round'
-                                                        d='M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z'
-                                                />
-                                        </svg>
-                                        <span x-text="window.Lang.t('Menu_LoggedInSecurity')"></span>
-                                </a>
-                                <svg
-                                        :class="{ 'rotate-180': openSecurity }"
-                                        class='w-4 h-4 transition-transform'
-                                        fill='none'
-                                        stroke='currentColor'
-                                        viewBox='0 0 24 24'
-                                >
+                                <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
                                         <path
+                                                d='M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M18 12H9m9 0-3-3m3 3-3 3'
                                                 stroke-linecap='round'
                                                 stroke-linejoin='round'
-                                                stroke-width='2'
-                                                d='M19 9l-7 7-7-7'
                                         />
                                 </svg>
+                                <span x-text="window.Lang.t('Menu_Logout')"></span>
                         </button>
 
-                        <div
-                                x-show='openSecurity'
-                                x-transition
-                                class='mt-2 space-y-1 pl-4 border-l border-gray-600'
-                                @click.away='openSecurity = false'
-                        >
-                                <a href='/history' @click='close' class='menu-link flex items-center'>
-                                        <svg
-                                                class='menu-icon'
-                                                fill='none'
-                                                stroke='currentColor'
-                                                stroke-width='2'
-                                                viewBox='0 0 24 24'
-                                        >
-                                                <path
-                                                        d='M12 8v4l3 3M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10'
-                                                />
-                                        </svg>
-                                        <span x-text="window.Lang.t('Menu_LoggedInHistory')"></span>
-                                </a>
-                                <a href='/session' @click='close' class='menu-link flex items-center'>
-                                        <svg
-                                                class='menu-icon'
-                                                fill='none'
-                                                stroke='currentColor'
-                                                stroke-width='2'
-                                                viewBox='0 0 24 24'
-                                        >
-                                                <path d='M5 12h14M12 5l7 7-7 7' />
-                                        </svg>
-                                        <span x-text="window.Lang.t('Menu_LoggedInSession')"></span>
-                                </a>
+                        <!-- Login Link -->
+                        <a x-show='!isLoggedIn' href='/login' @click='close' class='menu-link flex items-center'>
+                                <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
+                                        <path
+                                                d='M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M18 12H9m9 0-3-3m3 3-3 3'
+                                                stroke-linecap='round'
+                                                stroke-linejoin='round'
+                                        />
+                                </svg>
+                                <span x-text="window.Lang.t('Menu_Login')"></span>
+                        </a>
+
+                        <!-- Register Link -->
+                        <a x-show='!isLoggedIn' href='/register' @click='close' class='menu-link flex items-center'>
+                                <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
+                                        <path
+                                                d='M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z'
+                                                stroke-linecap='round'
+                                                stroke-linejoin='round'
+                                        />
+                                </svg>
+                                <span x-text="window.Lang.t('Menu_Register')"></span>
+                        </a>
+                </div>
+
+                <!-- Security Section (for logged in users) -->
+                <div x-show='isLoggedIn' class='border-t border-gray-700 pt-4 mt-4'>
+                        <h3 class='text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wide' x-text="window.Lang.t('Menu_LoggedInSecurity')"></h3>
+                        
+                        <a href='/history' @click='close' class='menu-link flex items-center'>
+                                <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24'>
+                                        <path d='M12 8v4l3 3M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10' />
+                                </svg>
+                                <span x-text="window.Lang.t('Menu_LoggedInHistory')"></span>
+                        </a>
+                        
+                        <a href='/session' @click='close' class='menu-link flex items-center'>
+                                <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24'>
+                                        <path d='M5 12h14M12 5l7 7-7 7' />
+                                </svg>
+                                <span x-text="window.Lang.t('Menu_LoggedInSession')"></span>
+                        </a>
+                </div>
+
+                <!-- Status Section -->
+                <div class='border-t border-gray-700 pt-4 mt-4'>
+                        <div class='flex items-center gap-3 py-2 px-3 bg-gray-700 rounded-lg'>
+                                <span
+                                        class='w-3 h-3 rounded-full'
+                                        :class="{
+                                                'bg-green-500': status === 'ok',
+                                                'bg-red-500': status === 'error',
+                                                'bg-gray-400': status === 'loading'
+                                        }"
+                                        :title='statusLabel'
+                                ></span>
+                                <span class='text-sm text-gray-300' x-text='statusLabel'></span>
                         </div>
                 </div>
 
-                <!-- Language Submenu -->
-                <div class='relative'>
+                <!-- Language Section -->
+                <div class='border-t border-gray-700 pt-4 mt-4'>
                         <button
                                 @click='openLang = !openLang'
-                                class='w-full text-left font-medium hover:underline flex justify-between items-center'
+                                class='w-full text-left font-medium hover:bg-gray-700 px-3 py-2 rounded transition-colors flex justify-between items-center'
                                 type='button'
                         >
-                                <a href='#' class='flex items-center space-x-2'>
+                                <div class='flex items-center space-x-2'>
                                         <svg
-                                                data-slot='icon'
                                                 class='menu-icon'
                                                 aria-hidden='true'
                                                 fill='none'
@@ -195,8 +179,7 @@
                                                 ></path>
                                         </svg>
                                         <span x-text="window.Lang.t('Menu_LanguageSelection')"></span>
-                                </a>
-
+                                </div>
                                 <svg
                                         :class="{ 'rotate-180': openLang }"
                                         class='w-4 h-4 transition-transform'
@@ -212,56 +195,46 @@
                                         />
                                 </svg>
                         </button>
+                        
                         <div
                                 x-show='openLang'
                                 x-transition
                                 class='mt-2 space-y-1 pl-4 border-l border-gray-600'
                                 @click.away='openLang = false'
                         >
-                                <button
-                                        @click="setLang('en'); openLang = false"
-                                        class='block w-full text-left hover:underline'
-                                        title='English'
-                                >🇺🇸 English</button>
-                                <button
-                                        @click="setLang('pl'); openLang = false"
-                                        class='block w-full text-left hover:underline'
-                                        title='Polski'
-                                >🇵🇱 Polski</button>
-                                <button
-                                        @click="setLang('de'); openLang = false"
-                                        class='block w-full text-left hover:underline'
-                                        title='Deutsch'
-                                >🇩🇪 Deutsch</button>
-                                <button
-                                        @click="setLang('fre'); openLang = false"
-                                        class='block w-full text-left hover:underline'
-                                        title='Français'
-                                >🇫🇷 Français</button>
-                                <button
-                                        @click="setLang('zh'); openLang = false"
-                                        class='block w-full text-left hover:underline'
-                                        title='中文'
-                                >🇨🇳 中文</button>
-                                <button
-                                        @click="setLang('jp'); openLang = false"
-                                        class='block w-full text-left hover:underline'
-                                        title='日本語'
-                                >🇯🇵 日本語</button>
+                                <div class='grid grid-cols-2 gap-2'>
+                                        <button
+                                                @click="setLang('en'); openLang = false; close()"
+                                                class='flex items-center justify-center px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded text-sm transition-colors'
+                                                title='English'
+                                        >🇺🇸 EN</button>
+                                        <button
+                                                @click="setLang('pl'); openLang = false; close()"
+                                                class='flex items-center justify-center px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded text-sm transition-colors'
+                                                title='Polski'
+                                        >🇵🇱 PL</button>
+                                        <button
+                                                @click="setLang('de'); openLang = false; close()"
+                                                class='flex items-center justify-center px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded text-sm transition-colors'
+                                                title='Deutsch'
+                                        >🇩🇪 DE</button>
+                                        <button
+                                                @click="setLang('fre'); openLang = false; close()"
+                                                class='flex items-center justify-center px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded text-sm transition-colors'
+                                                title='Français'
+                                        >🇫🇷 FR</button>
+                                        <button
+                                                @click="setLang('zh'); openLang = false; close()"
+                                                class='flex items-center justify-center px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded text-sm transition-colors'
+                                                title='中文'
+                                        >🇨🇳 ZH</button>
+                                        <button
+                                                @click="setLang('jp'); openLang = false; close()"
+                                                class='flex items-center justify-center px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded text-sm transition-colors'
+                                                title='日本語'
+                                        >🇯🇵 JP</button>
+                                </div>
                         </div>
-                </div>
-
-                <!-- Status -->
-                <div class='flex items-center gap-3 pt-4 border-t border-gray-700'>
-                        <span
-                                class='w-3 h-3 rounded-full'
-                                :class="{
-                                        'bg-green-500': status === 'ok',
-                                        'bg-red-500': status === 'error',
-                                        'bg-gray-400': status === 'loading'
-                                }"
-                                :title='statusLabel'
-                        ></span>
                 </div>
         </div>
 </nav>
