@@ -46,7 +46,9 @@
                 x-transition:leave-start='opacity-100 translate-x-0'
                 x-transition:leave-end='opacity-0 translate-x-4'
                 @click.away='close'
-                class='absolute top-full left-4 w-80 bg-gray-800 rounded-lg shadow-xl mt-2 p-6 space-y-4'
+                @mouseenter='disablePageScroll'
+                @mouseleave='enablePageScroll'
+                class='absolute top-full left-4 w-80 bg-gray-800 rounded-lg shadow-xl mt-2 p-6 space-y-4 max-h-96 md:max-h-80 lg:max-h-none overflow-y-auto lg:overflow-visible scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-700'
         >
                 <!-- Basic Navigation Links -->
                 <a href='/' @click='close' class='menu-link flex items-center'>
@@ -242,7 +244,10 @@
 <script>
         function navbar() { return { openSecurity: false, open: false, openLang: false, status: "loading", isLoggedIn:
         false, get statusLabel() { return { ok: "Healthy", error: "Unhealthy", loading: "Loading..." }[this.status]; },
-        toggle() { this.open = !this.open; }, close() { this.open = false; this.openLang = false; }, async init() { try
+        toggle() { this.open = !this.open; }, close() { this.open = false; this.openLang = false; this.enablePageScroll(); },
+        disablePageScroll() { document.body.style.overflow = 'hidden'; },
+        enablePageScroll() { document.body.style.overflow = 'auto'; }, 
+        async init() { try
         { const health = await fetch("/api/health"); this.status = health.ok ? "ok" : "error"; const session = await
         fetch("/api/session"); this.isLoggedIn = session.ok; } catch { this.status = "error"; } }, setLang(lang) {
         document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax`; location.reload(); }, }; }
