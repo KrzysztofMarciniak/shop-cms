@@ -1,159 +1,218 @@
 {{> head }} {{> header }}
 
-<main class="max-w-4xl mx-auto py-8 px-4 bg-white shadow-md rounded mt-6">
-        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang.t('Register_TitlePage')"></h1>
-
-        <form id="registerForm" x-data="registerForm()" @submit.prevent="submit" class="space-y-4">
-                <div>
-                        <label
-                                for="firstName"
-                                class="block font-medium"
-                                x-text="window.Lang.t('Register_FirstName')"
-                        ></label>
-                        <input
-                                id="firstName"
-                                name="firstName"
-                                type="text"
-                                required
-                                minlength="1"
-                                class="w-full border border-gray-300 rounded px-3 py-2"
-                                x-model="firstName"
-                        />
+<div class="flex-grow">
+<!-- Hero Section -->
+<section class="py-16" style="background-color: #578FCA;">
+        <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center text-white">
+                        <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight" x-text="window.Lang.t('Register_TitlePage')">
+                                REGISTER
+                        </h1>
+                        <p class="text-xl font-light leading-relaxed opacity-90">
+                                Join our community and start your fashion journey
+                        </p>
                 </div>
+        </div>
+</section>
 
-                <div>
-                        <label
-                                for="surname"
-                                class="block font-medium"
-                                x-text="window.Lang.t('Register_Surname')"
-                        ></label>
-                        <input
-                                id="surname"
-                                name="surname"
-                                type="text"
-                                required
-                                minlength="1"
-                                class="w-full border border-gray-300 rounded px-3 py-2"
-                                x-model="surname"
-                        />
-                </div>
+<main class="max-w-4xl mx-auto -mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10">
+        <div class="bg-white rounded-lg shadow-md p-8">
+                <form id="registerForm" x-data="registerForm()" @submit.prevent="submit" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                        <label
+                                                for="firstName"
+                                                class="block text-sm font-semibold text-gray-900 mb-2"
+                                                x-text="window.Lang.t('Register_FirstName')"
+                                        ></label>
+                                        <input
+                                                id="firstName"
+                                                name="firstName"
+                                                type="text"
+                                                required
+                                                minlength="1"
+                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+                                                style="background-color: #F5F0CD; color: #000000;"
+                                                placeholder="Enter your first name"
+                                                x-model="firstName"
+                                        />
+                                </div>
 
-                <div>
-                        <label for="email" class="block font-medium" x-text="window.Lang.t('Register_Email')"></label>
-                        <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                required
-                                class="w-full border border-gray-300 rounded px-3 py-2"
-                                x-model="email"
-                        />
-                </div>
+                                <div>
+                                        <label
+                                                for="surname"
+                                                class="block text-sm font-semibold text-gray-900 mb-2"
+                                                x-text="window.Lang.t('Register_Surname')"
+                                        ></label>
+                                        <input
+                                                id="surname"
+                                                name="surname"
+                                                type="text"
+                                                required
+                                                minlength="1"
+                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+                                                style="background-color: #F5F0CD; color: #000000;"
+                                                placeholder="Enter your surname"
+                                                x-model="surname"
+                                         />
+                                </div>
+                        </div>
 
-                <div>
-                        <label
-                                for="emailRepeat"
-                                class="block font-medium"
-                                x-text="window.Lang.t('Register_EmailRepeat')"
-                        ></label>
-                        <input
-                                id="emailRepeat"
-                                name="emailRepeat"
-                                type="email"
-                                required
-                                class="w-full border border-gray-300 rounded px-3 py-2"
-                                x-model="emailRepeat"
-                        />
-                </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                        <label 
+                                                for="email" 
+                                                class="block text-sm font-semibold text-gray-900 mb-2" 
+                                                x-text="window.Lang.t('Register_Email')"
+                                        ></label>
+                                        <input
+                                                id="email"
+                                                name="email"
+                                                type="email"
+                                                required
+                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+                                                style="background-color: #F5F0CD; color: #000000;"
+                                                placeholder="Enter your email address"
+                                                x-model="email"
+                                        />
+                                </div>
 
-                <div>
-                        <label
-                                for="password"
-                                class="block font-medium"
-                                x-text="window.Lang.t('Register_Password')"
-                        ></label>
-                        <input
-                                id="password"
-                                name="password"
-                                type="password"
-                                required
-                                minlength="8"
-                                class="w-full border border-gray-300 rounded px-3 py-2"
-                                x-model="password"
-                        />
-                </div>
+                                <div>
+                                        <label
+                                                for="emailRepeat"
+                                                class="block text-sm font-semibold text-gray-900 mb-2"
+                                                x-text="window.Lang.t('Register_EmailRepeat')"
+                                        ></label>
+                                        <input
+                                                id="emailRepeat"
+                                                name="emailRepeat"
+                                                type="email"
+                                                required
+                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+                                                style="background-color: #F5F0CD; color: #000000;"
+                                                placeholder="Confirm your email address"
+                                                x-model="emailRepeat"
+                                        />
+                                </div>
+                        </div>
 
-                <div>
-                        <label
-                                for="passwordRepeat"
-                                class="block font-medium"
-                                x-text="window.Lang.t('Register_PasswordRepeat')"
-                        ></label>
-                        <input
-                                id="passwordRepeat"
-                                name="passwordRepeat"
-                                type="password"
-                                required
-                                minlength="8"
-                                class="w-full border border-gray-300 rounded px-3 py-2"
-                                x-model="passwordRepeat"
-                        />
-                </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                        <label
+                                                for="password"
+                                                class="block text-sm font-semibold text-gray-900 mb-2"
+                                                x-text="window.Lang.t('Register_Password')"
+                                        ></label>
+                                        <input
+                                                id="password"
+                                                name="password"
+                                                type="password"
+                                                required
+                                                minlength="8"
+                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+                                                style="background-color: #F5F0CD; color: #000000;"
+                                                placeholder="Enter your password (min 8 characters)"
+                                                x-model="password"
+                                        />
+                                </div>
 
-                <div class="flex flex-col space-y-2">
-                        <label class="text-sm flex items-center space-x-2">
-                                <input
-                                        type="checkbox"
-                                        id="terms"
-                                        x-model="acceptedTerms"
-                                        :value="true"
-                                        required
-                                        class="form-checkbox"
-                                />
-                                <span>
-                                        <a
-                                                href="/terms"
-                                                target="_blank"
-                                                class="underline hover:text-blue-600"
-                                                x-text="window.Lang.t('Register_Terms')"
-                                        ></a>
-                                </span>
-                        </label>
+                                <div>
+                                        <label
+                                                for="passwordRepeat"
+                                                class="block text-sm font-semibold text-gray-900 mb-2"
+                                                x-text="window.Lang.t('Register_PasswordRepeat')"
+                                        ></label>
+                                        <input
+                                                id="passwordRepeat"
+                                                name="passwordRepeat"
+                                                type="password"
+                                                required
+                                                minlength="8"
+                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
+                                                style="background-color: #F5F0CD; color: #000000;"
+                                                placeholder="Confirm your password"
+                                                x-model="passwordRepeat"
+                                        />
+                                </div>
+                        </div>
 
-                        <label class="text-sm flex items-center space-x-2">
-                                <input
-                                        type="checkbox"
-                                        id="privacy"
-                                        x-model="acceptedPrivacy"
-                                        :value="true"
-                                        required
-                                        class="form-checkbox"
-                                />
-                                <span>
-                                        <a
-                                                href="/privacy"
-                                                target="_blank"
-                                                class="underline hover:text-blue-600"
-                                                x-text="window.Lang.t('Register_Privacy')"
-                                        ></a>
-                                </span>
-                        </label>
-                </div>
+                        <div class="bg-gray-50 rounded-lg p-6 space-y-4">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Terms & Conditions</h3>
+                                <div class="space-y-3">
+                                        <label class="flex items-start space-x-3 cursor-pointer">
+                                                <input
+                                                        type="checkbox"
+                                                        id="terms"
+                                                        x-model="acceptedTerms"
+                                                        :value="true"
+                                                        required
+                                                        class="mt-1 w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                                />
+                                                <span class="text-sm text-gray-700">
+                                                        I agree to the 
+                                                        <a
+                                                                href="/terms"
+                                                                target="_blank"
+                                                                class="text-blue-600 underline hover:text-blue-800 font-medium"
+                                                                x-text="window.Lang.t('Register_Terms')"
+                                                        >Terms of Service</a>
+                                                </span>
+                                        </label>
 
-                <p class="error-message" x-show="errorMessage" x-text="errorMessage"></p>
-                <p class="success-message" x-show="successMessage" x-text="successMessage"></p>
+                                        <label class="flex items-start space-x-3 cursor-pointer">
+                                                <input
+                                                        type="checkbox"
+                                                        id="privacy"
+                                                        x-model="acceptedPrivacy"
+                                                        :value="true"
+                                                        required
+                                                        class="mt-1 w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                                />
+                                                <span class="text-sm text-gray-700">
+                                                        I agree to the 
+                                                        <a
+                                                                href="/privacy"
+                                                                target="_blank"
+                                                                class="text-blue-600 underline hover:text-blue-800 font-medium"
+                                                                x-text="window.Lang.t('Register_Privacy')"
+                                                        >Privacy Policy</a>
+                                                </span>
+                                        </label>
+                                </div>
+                        </div>
 
-                <button
-                        type="submit"
-                        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-                        :disabled="loading"
-                        :class="{ 'pointer-events-none': loading }"
-                >
-                        <span x-show="!loading" x-text="window.Lang.t('Register_Button')"></span>
-                        <span x-show="loading" x-text="window.Lang.t('Register_ButtonInProgress')"></span>
-                </button>
-        </form>
+                        <p
+                                x-show="successMessage"
+                                x-text="successMessage"
+                                class="mt-4 p-3 bg-green-100 text-green-800 rounded"
+                                x-cloak
+                        ></p>
+                        <p
+                                x-show="errorMessage"
+                                x-text="errorMessage"
+                                class="mt-4 p-3 bg-red-100 text-red-800 rounded"
+                                x-cloak
+                        ></p>
+
+                        <div class="flex justify-center pt-4">
+                                <button
+                                        type="submit"
+                                        :disabled="loading"
+                                        class="px-12 py-4 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2 text-lg"
+                                        :class="{ 'pointer-events-none': loading }"
+                                >
+                                        <svg x-show="loading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                        <span x-show="!loading" x-text="window.Lang.t('Register_Button')">CREATE ACCOUNT</span>
+                                        <span x-show="loading" x-text="window.Lang.t('Register_ButtonInProgress')">CREATING ACCOUNT...</span>
+                                </button>
+                        </div>
+                </form>
+        </div>
 </main>
+</div>
 <script>
         function registerForm() {
                 const handler = window.useFormHandler('/api/register', 'POST', [
