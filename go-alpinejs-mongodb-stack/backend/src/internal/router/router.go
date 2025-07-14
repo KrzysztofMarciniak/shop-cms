@@ -1,22 +1,24 @@
 package router
 
 import (
-	"backend/src/internal/db"
-	"backend/src/internal/health"
 	"backend/src/internal/date"
-	"backend/src/internal/middleware"
+	"backend/src/internal/db"
 	"backend/src/internal/docsviewer"
-	"backend/src/internal/register"
+	"backend/src/internal/health"
+	"backend/src/internal/history"
 	"backend/src/internal/login"
 	"backend/src/internal/logout"
+	"backend/src/internal/management/user"
+	"backend/src/internal/middleware"
+	"backend/src/internal/register"
 	"backend/src/internal/session"
-	"backend/src/internal/history"
 	"net/http"
 )
 
 func SetupRoutes() http.Handler {
-
 	mux := http.NewServeMux()
+
+	// Public routes
 	mux.HandleFunc("/health", health.HealthHandler)
 	mux.HandleFunc("/date", date.DateHandler)
 	mux.HandleFunc("/db", db.StatusHandler)
@@ -24,15 +26,25 @@ func SetupRoutes() http.Handler {
 	mux.HandleFunc("/register", register.RegisterHandler)
 	mux.HandleFunc("/login", login.LoginHandler)
 	mux.HandleFunc("/logout", logout.LogoutHandler)
-	mux.HandleFunc("/session", session.SessionStatus)
-	mux.HandleFunc("/sessions/list", session.ListSessionsHandler)
-	mux.HandleFunc("/sessions/revoke", session.RevokeSessionHandler)
-	mux.HandleFunc("/history", history.LoginHistoryHandler)
 
+	// Protected subrouter
+	protected := http.NewServeMux()
+	protected.HandleFunc("/session", session.SessionStatus)
+	protected.HandleFunc("/sessions/list", session.ListSessionsHandler)
+	protected.HandleFunc("/sessions/revoke", session.RevokeSessionHandler)
+	protected.HandleFunc("/history",history.LoginHistoryHandler)
+	protected.HandleFunc("/profile/update/general", user.UpdateUserHandler)
+	protected.HandleFunc("/profile/update/password", user.UpdateUserPasswordHandler)
+	protected.HandleFunc("/profile/update/history", user.GetCurrentUserHistoryChangeHandler)
+	protected.HandleFunc("/profile", user.GetCurrentUserHandler)
+	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)
+	mux.Handle("/", protectedHandler)
 
+	// Global middleware
 	chain := []middleware.Middleware{
 		middleware.WithJSONHeaders,
 		middleware.WithMetricsAndLogging(),
+		middleware.UserContext,
 	}
 
 	return middleware.Chain(mux, chain...)

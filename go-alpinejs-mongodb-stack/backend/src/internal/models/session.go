@@ -1,9 +1,10 @@
 package models
 
 import (
-	"time"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"time"
 )
+
 // 'sessions'
 type Session struct {
 	ID        primitive.ObjectID `bson:"_id,omitempty"`
@@ -13,6 +14,7 @@ type Session struct {
 	ExpiresAt time.Time          `bson:"expiresAt"`
 	Valid     bool               `bson:"valid"`
 }
+
 // 'logins'
 type LoginAttempt struct {
 	ID        primitive.ObjectID `bson:"_id,omitempty"`
@@ -23,6 +25,7 @@ type LoginAttempt struct {
 	UserAgent string             `bson:"userAgent,omitempty"`
 	Timestamp time.Time          `bson:"timestamp"`
 }
+
 // truncated version for history.go
 type PublicLoginAttempt struct {
 	ID        primitive.ObjectID `json:"ID"`

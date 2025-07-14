@@ -1,9 +1,9 @@
 package startup
 
 import (
-	"backend/src/internal/db"
 	"backend/src/internal/models"
 	"context"
+	"github.com/dgraph-io/ristretto"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
@@ -11,22 +11,93 @@ import (
 	"log"
 	"os"
 	"time"
+
+	"encoding/gob"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
 func ExecuteStartup() {
 	tasks := []func(){
-		MongoDBEmailUniqueIndex,
-		CreateAdminAccount,
+		gobRegister,
+		cacheENV,
+		connectDB,
+		initRistrettoCache,
+		mongoDBEmailUniqueIndex,
+		createAdminAccount,
 	}
 
 	for _, task := range tasks {
 		task()
 	}
 }
+func gobRegister() {
+	gob.Register(primitive.M{})
+	gob.Register(time.Time{})
+	gob.Register(primitive.ObjectID{})
+}
 
-func MongoDBEmailUniqueIndex() {
-	dbName := os.Getenv("DB_NAME")
-	coll := db.MongoClient.Database(dbName).Collection("users")
+var Cfg Config
+
+type Config struct {
+	MongoURI      string
+	AdminPassword string
+	AdminMail     string
+	DBName        string
+	Client        *mongo.Client
+	Cache         *ristretto.Cache
+}
+
+func initRistrettoCache() {
+	cache, err := ristretto.NewCache(&ristretto.Config{
+		NumCounters: 1e7,               // track frequency of 10 million keys
+		MaxCost:     200 * 1024 * 1024, // 200 MB max cost
+		BufferItems: 64,
+	})
+	if err != nil {
+		log.Fatalf("Failed to initialize cache: %v", err)
+	}
+	Cfg.Cache = cache
+	log.Println("Ristretto cache initialized with 200MB capacity")
+}
+
+func cacheENV() {
+	envVars := []struct {
+		key   string
+		value *string
+	}{
+		{"MONGO_URI", &Cfg.MongoURI},
+		{"ADMIN_PASSWORD", &Cfg.AdminPassword},
+		{"ADMIN_MAIL", &Cfg.AdminMail},
+		{"DB_NAME", &Cfg.DBName},
+	}
+
+	for _, env := range envVars {
+		*env.value = os.Getenv(env.key)
+		if *env.value == "" {
+			log.Fatalf("Missing env: %s", env.key)
+		}
+		log.Printf("CACHE: %s", env.key)
+	}
+}
+
+// ConnectDB connects to MongoDB and sets up the client.
+func connectDB() {
+	log.Println("Connecting to MongoDB...")
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	opts := options.Client().ApplyURI(Cfg.MongoURI)
+	client, err := mongo.Connect(ctx, opts)
+	if err != nil {
+		log.Fatalf("MongoDB connection failed: %v", err)
+	}
+	if err := client.Ping(ctx, nil); err != nil {
+		log.Fatalf("MongoDB ping failed: %v", err)
+	}
+	Cfg.Client = client
+	log.Println("MongoDB connected")
+}
+func mongoDBEmailUniqueIndex() {
+	coll := Cfg.Client.Database(Cfg.DBName).Collection("users")
 	mod := mongo.IndexModel{
 		Keys:    bson.D{{Key: "email", Value: 1}},
 		Options: options.Index().SetUnique(true),
@@ -38,19 +109,17 @@ func MongoDBEmailUniqueIndex() {
 		log.Fatalf("Failed to create unique index on email: %v", err)
 	}
 }
+func createAdminAccount() {
+	email := Cfg.AdminMail
+	password := Cfg.AdminPassword
+	dbName := Cfg.DBName
 
-func CreateAdminAccount() {
-	email := os.Getenv("ADMIN_MAIL")
-	password := os.Getenv("ADMIN_PASSWORD")
-
-	if email == "" || password == "" {
-		log.Println("Admin credentials not provided; skipping admin creation.")
+	if email == "" || password == "" || dbName == "" {
+		log.Println("Missing required env variables; skipping admin creation.")
 		return
 	}
 
-	dbName := os.Getenv("DB_NAME")
-	coll := db.MongoClient.Database(dbName).Collection("users")
-
+	coll := Cfg.Client.Database(Cfg.DBName).Collection("users")
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 

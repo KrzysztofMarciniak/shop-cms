@@ -10,9 +10,9 @@ import (
 	"backend/src/internal/db"
 	"backend/src/internal/models"
 	"backend/src/internal/respond"
-	"go.mongodb.org/mongo-driver/bson" 
-	"golang.org/x/crypto/bcrypt"
+	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"golang.org/x/crypto/bcrypt"
 )
 
 // RegisterRequest represents the incoming registration payload
@@ -37,7 +37,6 @@ func isValidEmail(e string) bool {
 	_, err := mail.ParseAddress(e)
 	return err == nil
 }
-
 
 // RegisterHandler handles user registration
 //
@@ -81,7 +80,8 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 
 	email := strings.ToLower(req.Email)
 
-	count, err := db.CountIn("users", bson.M{"email": email})
+	// Use db.CountInCached to check if the email exists
+	count, err := db.CountInCached("users", bson.M{"email": email})
 	if err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
@@ -107,11 +107,11 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 		CreatedAt:     time.Now(),
 	}
 
-	if _, err := db.InsertOneInto("users", user); err != nil {
+	// Use db.InsertOneInto to insert the new user, and invalidate cache.
+	if _, err := db.InsertOneInto("users", user, bson.M{"email": email}); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
 
 	respond.Created(w, "Register_Success")
 }
-

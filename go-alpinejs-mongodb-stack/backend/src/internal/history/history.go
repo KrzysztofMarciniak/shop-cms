@@ -1,13 +1,12 @@
 package history
 
 import (
-	"context"
 	"net/http"
-	"os"
 	"strconv"
 	"time"
 
 	"backend/src/internal/db"
+	"backend/src/internal/middleware"
 	"backend/src/internal/models"
 	"backend/src/internal/respond"
 	"go.mongodb.org/mongo-driver/bson"
@@ -35,89 +34,48 @@ func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 		respond.MethodNotAllowedWithText(w)
 		return
 	}
-
-	// Get session_token from cookie
-	cookie, err := r.Cookie("session_token")
-	if err != nil || cookie.Value == "" {
-		respond.UnauthorizedWithText(w)
-		return
-	}
-	token := cookie.Value
-
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-
-	// Check session validity
-	sessionsCol := db.MongoClient.Database(os.Getenv("DB_NAME")).Collection("sessions")
-
-	var session models.Session
-	err = sessionsCol.FindOne(ctx, bson.M{
-		"token":     token,
-		"valid":     true,
-		"expiresAt": bson.M{"$gt": time.Now()},
-	}).Decode(&session)
-	if err != nil {
-		respond.UnauthorizedWithText(w)
-		return
-	}
-
-	userID := session.UserID
-
 	afterStr := r.URL.Query().Get("after")
-	limitStr := r.URL.Query().Get("limit")
-
 	limit := int64(20)
-	if limitStr != "" {
-		if l, err := strconv.ParseInt(limitStr, 10, 64); err == nil && l > 0 && l <= 100 {
+	if s := r.URL.Query().Get("limit"); s != "" {
+		if l, err := strconv.ParseInt(s, 10, 64); err == nil && l > 0 && l <= 100 {
 			limit = l
 		}
 	}
-
-	filter := bson.M{"userId": userID}
-
+	user := middleware.GetCurrentUser(r.Context())
+	filter := bson.M{"userId": user.ID}
 	if afterStr != "" {
-		afterTime, err := time.Parse(time.RFC3339, afterStr)
+		t, err := time.Parse(time.RFC3339, afterStr)
 		if err != nil {
 			respond.InvalidAfterParam(w)
 			return
 		}
-		filter["timestamp"] = bson.M{"$gt": afterTime}
+		filter["timestamp"] = bson.M{"$gt": t}
 	}
 
-	loginAttemptsCol := db.MongoClient.Database(os.Getenv("DB_NAME")).Collection("logins")
-
 	opts := options.Find().
-		SetSort(bson.D{{Key: "timestamp", Value: -1}}). // newest first
+		SetSort(bson.D{{Key: "timestamp", Value: -1}}).
 		SetLimit(limit)
 
-	cursor, err := loginAttemptsCol.Find(ctx, filter, opts)
+	// Use FindManyDecodedIn to get the LoginAttempts
+	attempts, err := db.FindManyDecodedIn[models.LoginAttempt]("logins", filter, opts)
 	if err != nil {
 		respond.ServerErrorWithText(w)
 		return
 	}
-	defer cursor.Close(ctx)
 
-	var rawAttempts []models.LoginAttempt
-	var attempts []models.PublicLoginAttempt
-
-	if err := cursor.All(ctx, &rawAttempts); err != nil {
-		respond.ServerErrorWithText(w)
-		return
-	}
-
-	for _, a := range rawAttempts {
-		attempts = append(attempts, models.PublicLoginAttempt{
+	records := make([]models.PublicLoginAttempt, len(attempts))
+	for i, a := range attempts {
+		records[i] = models.PublicLoginAttempt{
 			ID:        a.ID,
 			Success:   a.Success,
 			IP:        a.IP,
 			UserAgent: a.UserAgent,
 			Timestamp: a.Timestamp,
-		})
-	}
-	resp := map[string]interface{}{
-		"lang_code": "LoginHistory_Success",
-		"records":   attempts,
+		}
 	}
 
-	respond.JSON(w, http.StatusOK, resp)
+	respond.JSON(w, http.StatusOK, map[string]interface{}{
+		"lang_code": "LoginHistory_Success",
+		"records":   records,
+	})
 }

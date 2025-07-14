@@ -1,7 +1,6 @@
 package session
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"strconv"
@@ -9,6 +8,7 @@ import (
 	"time"
 
 	"backend/src/internal/db"
+	"backend/src/internal/middleware"
 	"backend/src/internal/models"
 	"backend/src/internal/respond"
 
@@ -17,41 +17,35 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-// SessionStatus returns 200 if session_token exists and is non-empty
 func SessionStatus(w http.ResponseWriter, r *http.Request) {
-	cookie, err := r.Cookie("session_token")
-	if err != nil || strings.TrimSpace(cookie.Value) == "" {
-		respond.Unauthorized(w, "Generic_Error_Unauthorized")
-		return
-	}
 	respond.OK(w, "SessionStatus_Success")
 }
 
-// ListSessionsHandler returns current user’s sessions with pagination support
+// ListSessionsHandler handles listing user sessions
+//
+// @Summary      List user sessions
+// @Description  Lists all sessions for the current user
+// @Tags         session
+// @Accept       json
+// @Produce      json
+// @Success      200      {object}  map[string]interface{}  "Response with session list"
+// @Failure      401      {object}  map[string]string  "Generic_Error_Unauthorized"
+// @Failure      405      {object}  map[string]string  "Generic_MethodNotAllowed"
+// @Failure      500      {object}  map[string]string  "Generic_Error_Server"
+// @Router       /sessions [get]
 func ListSessionsHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		respond.MethodNotAllowed(w, "Generic_MethodNotAllowed")
 		return
 	}
+
+	user := middleware.GetCurrentUser(r.Context())
 	cookie, err := r.Cookie("session_token")
-	if err != nil || strings.TrimSpace(cookie.Value) == "" {
-		respond.Unauthorized(w, "Generic_Error_Unauthorized")
-		return
+	var currentToken string
+	if err == nil && cookie != nil && cookie.Value != "" {
+		currentToken = cookie.Value
 	}
 
-	var session models.Session
-	err = db.FindOneIn("sessions", bson.M{
-		"token":     cookie.Value,
-		"valid":     true,
-		"expiresAt": bson.M{"$gt": time.Now()},
-	}).Decode(&session)
-
-	if err != nil {
-		respond.Unauthorized(w, "Generic_Error_Unauthorized")
-		return
-	}
-
-	userID := session.UserID
 	afterStr := r.URL.Query().Get("after")
 	limit := int64(20)
 	if s := r.URL.Query().Get("limit"); s != "" {
@@ -60,26 +54,22 @@ func ListSessionsHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	filter := bson.M{"userId": userID}
+	filter := bson.M{"userId": user.ID}
 	if afterStr != "" {
-		if t, err := time.Parse(time.RFC3339, afterStr); err == nil {
-			filter["issuedAt"] = bson.M{"$gt": t}
-		} else {
+		t, err := time.Parse(time.RFC3339, afterStr)
+		if err != nil {
 			respond.BadRequest(w, "Generic_Error_InvalidAfterParam")
 			return
 		}
+		filter["issuedAt"] = bson.M{"$gt": t}
 	}
 
-	opts := options.Find().SetSort(bson.D{{Key: "issuedAt", Value: -1}}).SetLimit(limit)
-	cur, err := db.FindManyIn("sessions", filter, opts)
+	opts := options.Find().
+		SetSort(bson.D{{Key: "issuedAt", Value: -1}}).
+		SetLimit(limit)
+
+	sessions, err := db.FindManyDecodedIn[models.Session]("sessions", filter, opts)
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
-		return
-	}
-	defer cur.Close(context.Background())
-
-	var all []models.Session
-	if err := cur.All(context.Background(), &all); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
@@ -89,15 +79,15 @@ func ListSessionsHandler(w http.ResponseWriter, r *http.Request) {
 		IssuedAt  time.Time          `json:"issuedAt"`
 		ExpiresAt time.Time          `json:"expiresAt"`
 		Valid     bool               `json:"valid"`
-		IsCurrent     bool               `json:"isCurrent"`
+		IsCurrent bool               `json:"isCurrent"`
 	}
 
-	currentToken := cookie.Value
-
-	out := make([]sessionPublic, len(all))
-	for i, s := range all {
+	out := make([]sessionPublic, len(sessions))
+	for i, s := range sessions {
 		out[i] = sessionPublic{
-			ID: s.ID, IssuedAt: s.IssuedAt, ExpiresAt: s.ExpiresAt,
+			ID:        s.ID,
+			IssuedAt:  s.IssuedAt,
+			ExpiresAt: s.ExpiresAt,
 			Valid:     s.Valid,
 			IsCurrent: s.Token == currentToken,
 		}
@@ -109,18 +99,32 @@ func ListSessionsHandler(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// revokeRequest holds IDs for revoking sessions
 type revokeRequest struct {
 	IDs []string `json:"ids"`
 }
 
-// RevokeSessionHandler revokes one or more sessions by their IDs
+// RevokeSessionHandler revokes one or more sessions
+//
+// @Summary      Revoke session(s)
+// @Description  Invalidates one or more user sessions by ID
+// @Tags         session
+// @Accept       json
+// @Produce      json
+// @Param        payload  body      revokeRequest  true  "Session IDs to revoke"
+// @Success      200      {object}  map[string]string  "SessionRevoke_Success"
+// @Failure      400      {object}  map[string]string  "Generic_Error_InvalidID, Generic_Error_MissingIDs, Generic_Error_InvalidJSON"
+// @Failure      401      {object}  map[string]string  "Generic_Error_Unauthorized"
+// @Failure      405      {object}  map[string]string  "Generic_MethodNotAllowed"
+// @Failure      500      {object}  map[string]string  "Generic_Error_Server"
+// @Router       /session/revoke [post]
 func RevokeSessionHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		respond.MethodNotAllowed(w, "Generic_MethodNotAllowed")
 		return
 	}
 
+	// Get current user from context using middleware
+	user := middleware.GetCurrentUser(r.Context())
 	var req revokeRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		respond.BadRequest(w, "Generic_Error_InvalidJSON")
@@ -149,32 +153,14 @@ func RevokeSessionHandler(w http.ResponseWriter, r *http.Request) {
 		respond.BadRequest(w, "Generic_Error_MissingIDs")
 		return
 	}
-	cookie, err := r.Cookie("session_token")
-	if err != nil || strings.TrimSpace(cookie.Value) == "" {
-		respond.Unauthorized(w, "Generic_Error_Unauthorized")
-		return
-	}
-
-	var session models.Session
-	err = db.FindOneIn("sessions", bson.M{
-		"token":     cookie.Value,
-		"valid":     true,
-		"expiresAt": bson.M{"$gt": time.Now()},
-	}).Decode(&session)
-
-	if err != nil {
-		respond.Unauthorized(w, "Generic_Error_Unauthorized")
-		return
-	}
-
-	userID := session.UserID
 
 	filter := bson.M{
 		"_id":    bson.M{"$in": objectIDs},
-		"userId": userID,
+		"userId": user.ID, // Use user.ID directly
 	}
 	update := bson.M{"$set": bson.M{"valid": false}}
 
+	// Use UpdateManyIn to update the sessions and invalidate the cache.
 	if _, err := db.UpdateManyIn("sessions", filter, update); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return

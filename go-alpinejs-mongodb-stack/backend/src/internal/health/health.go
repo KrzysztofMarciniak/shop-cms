@@ -2,8 +2,8 @@ package health
 
 import (
 	"backend/src/internal/messages"
-	"net/http"
 	"encoding/json"
+	"net/http"
 )
 
 // HealthResponse represents the JSON response from /health endpoint

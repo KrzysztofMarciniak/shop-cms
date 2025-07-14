@@ -1,0 +1,206 @@
+package user
+
+import (
+	"backend/src/internal/db"
+	"backend/src/internal/middleware"
+	"backend/src/internal/models"
+	"backend/src/internal/respond"
+	"encoding/json"
+	"fmt"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo/options"
+	"golang.org/x/crypto/bcrypt"
+	"net/http"
+	"strings"
+	"time"
+)
+
+type UpdateUserRequest struct {
+	FirstName *string `json:"firstName,omitempty"`
+	Surname   *string `json:"surname,omitempty"`
+	Email     *string `json:"email,omitempty"`
+}
+
+type PasswordUpdateRequest struct {
+	Password    string `json:"password"`
+	NewPassword string `json:"newPassword"`
+}
+
+// UpdateUserHandler updates basic user info: name, surname, email.
+func UpdateUserHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		return
+	}
+	user := middleware.GetCurrentUser(r.Context())
+	var req UpdateUserRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
+		return
+	}
+	updateUserFields(w, user.ID, req)
+}
+
+// UpdateUserPasswordHandler changes the user's password.
+func UpdateUserPasswordHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		return
+	}
+	user := middleware.GetCurrentUser(r.Context())
+	var req PasswordUpdateRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
+		return
+	}
+	updateUserPassword(w, user.ID, req.Password, req.NewPassword)
+}
+
+func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req UpdateUserRequest) {
+	user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	if req.FirstName != nil {
+		if len(*req.FirstName) < 1 {
+			respond.BadRequest(w, "Update_Error_InvalidFirstName")
+			return
+		}
+		if err := updateField("users", userID, "firstName", user.FirstName, *req.FirstName); err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+	}
+
+	if req.Surname != nil {
+		if len(*req.Surname) < 1 {
+			respond.BadRequest(w, "Update_Error_InvalidSurname")
+			return
+		}
+		if err := updateField("users", userID, "surname", user.Surname, *req.Surname); err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+	}
+
+	if req.Email != nil {
+		email := strings.ToLower(*req.Email)
+		count, err := db.CountInCached("users", bson.M{"email": email, "_id": bson.M{"$ne": userID}})
+		if err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+		if count > 0 {
+			respond.Conflict(w, "Register_Error_EmailTaken")
+			return
+		}
+		if err := updateField("users", userID, "email", user.Email, email); err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+	}
+
+	respond.OK(w, "Update_Success")
+}
+
+func updateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, current, new string) {
+	if len(new) < 8 {
+		respond.BadRequest(w, "Register_Error_WeakPassword")
+		return
+	}
+
+	user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(current)); err != nil {
+		respond.Unauthorized(w, "Update_Error_InvalidCurrentPassword")
+		return
+	}
+
+	hash, err := bcrypt.GenerateFromPassword([]byte(new), bcrypt.DefaultCost)
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	if err := updateField("users", userID, "passwordHash", "*******", "*******"); err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	if _, err := db.UpdateOneIn("users", bson.M{"_id": userID}, bson.M{"$set": bson.M{"passwordHash": string(hash)}}); err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	respond.OK(w, "Update_Success")
+}
+
+func updateField(col string, userID primitive.ObjectID, field string, oldValue, newValue interface{}) error {
+    // always log password changes, even if masked values look the same
+    if oldValue == newValue || fmt.Sprintf("%v", oldValue) == fmt.Sprintf("%v", newValue) {
+        if field != "passwordHash" {
+            return nil
+        }
+    }
+
+    history := models.UserChangeHistory{
+        UserID:    userID,
+        Field:     field,
+        OldValue:  oldValue,
+        NewValue:  newValue,
+        ChangedAt: time.Now(),
+        ChangedBy: "user",
+    }
+    if _, err := db.InsertOneInto("user_change_history", history, nil); err != nil {
+        return err
+    }
+    _, err := db.UpdateOneIn(col, bson.M{"_id": userID}, bson.M{"$set": bson.M{field: newValue}})
+    return err
+}
+
+
+// etCurrentUserHandler returns the current logged-in user's public info.
+func GetCurrentUserHandler(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetCurrentUser(r.Context())
+	publicUser := struct {
+		ID            primitive.ObjectID `json:"id"`
+		FirstName     string             `json:"firstName"`
+		Surname       string             `json:"surname"`
+		Email         string             `json:"email"`
+		EmailVerified bool               `json:"emailVerified"`
+		CreatedAt     time.Time          `json:"createdAt"`
+	}{
+		ID:            user.ID,
+		FirstName:     user.FirstName,
+		Surname:       user.Surname,
+		Email:         user.Email,
+		EmailVerified: user.EmailVerified,
+		CreatedAt:     user.CreatedAt,
+	}
+
+	respond.JSON(w, http.StatusOK, publicUser)
+}
+func GetCurrentUserHistoryChangeHandler(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetCurrentUser(r.Context())
+	cutoff := time.Now().AddDate(0, 0, -30)
+	filter := bson.M{
+		"userID":    user.ID,
+		"changedAt": bson.M{"$gte": cutoff},
+	}
+	opts := options.Find().
+		SetSort(bson.D{{Key: "changedAt", Value: -1}}).
+		SetLimit(100)
+	history, err := db.FindManyDecodedIn[models.UserChangeHistory]("user_change_history", filter, opts)
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+	respond.JSON(w, http.StatusOK, history)
+}

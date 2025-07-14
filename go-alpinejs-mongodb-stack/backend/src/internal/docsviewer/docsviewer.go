@@ -29,11 +29,11 @@ var (
 func buildHTML() string {
 	raw := docs.SwaggerInfo.ReadDoc()
 	var parsed struct {
-		Paths       map[string]map[string]struct {
-			Summary     string                   `json:"summary"`
-			Description string                   `json:"description"`
-			Tags        []string                 `json:"tags"`
-			Produces    []string                 `json:"produces"`
+		Paths map[string]map[string]struct {
+			Summary     string   `json:"summary"`
+			Description string   `json:"description"`
+			Tags        []string `json:"tags"`
+			Produces    []string `json:"produces"`
 			Responses   map[string]struct {
 				Description string                 `json:"description"`
 				Schema      map[string]interface{} `json:"schema"`

@@ -1,0 +1,261 @@
+{{> head }} {{> header }}
+
+<main
+        class="flex max-w-4xl mx-auto mt-8 bg-white rounded-lg shadow-lg overflow-hidden"
+        x-data="profileApp()"
+        x-init="init()"
+>
+        <!-- Sidebar Menu -->
+        <aside class="w-1/4 bg-gray-100 p-4">
+                <nav class="space-y-2">
+                        <button
+                                @click="activeTab = 'view'"
+                                :class="activeTab==='view' ? 'bg-blue-600 text-white' : 'text-gray-700'"
+                                class="w-full text-left px-3 py-2 rounded"
+                        >
+                                View Profile
+                        </button>
+                        <button
+                                @click="activeTab = 'edit'"
+                                :class="activeTab==='edit' ? 'bg-blue-600 text-white' : 'text-gray-700'"
+                                class="w-full text-left px-3 py-2 rounded"
+                        >
+                                Edit Profile
+                        </button>
+                        <button
+                                @click="activeTab = 'password'"
+                                :class="activeTab==='password' ? 'bg-blue-600 text-white' : 'text-gray-700'"
+                                class="w-full text-left px-3 py-2 rounded"
+                        >
+                                Change Password
+                        </button>
+                        <button
+                                @click="activeTab = 'history'; loadHistory()"
+                                :class="activeTab==='history' ? 'bg-blue-600 text-white' : 'text-gray-700'"
+                                class="w-full text-left px-3 py-2 rounded"
+                        >
+                                Change History
+                        </button>
+                </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="flex-1 p-6">
+                <div x-show="activeTab === 'view'" x-cloak>
+                        <h2 class="text-2xl font-semibold mb-4">Your Profile</h2>
+                        <p><strong>First Name:</strong> <span x-text="profile.firstName"></span></p>
+                        <p><strong>Surname:</strong> <span x-text="profile.surname"></span></p>
+                        <p><strong>Email:</strong> <span x-text="profile.email"></span></p>
+                        <p>
+                                <strong>Joined:</strong>
+                                <span x-text="new Date(profile.createdAt).toLocaleDateString()"></span>
+                        </p>
+                </div>
+
+                <div x-show="activeTab === 'edit'" x-cloak>
+                        <h2 class="text-2xl font-semibold mb-4">Edit Profile</h2>
+                        <form @submit.prevent="updateProfile" class="space-y-4">
+                                <div>
+                                        <label class="block text-sm font-medium text-gray-700">First Name</label>
+                                        <input
+                                                type="text"
+                                                x-model="update.firstName"
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
+                                        />
+                                </div>
+                                <div>
+                                        <label class="block text-sm font-medium text-gray-700">Surname</label>
+                                        <input
+                                                type="text"
+                                                x-model="update.surname"
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
+                                        />
+                                </div>
+                                <div>
+                                        <label class="block text-sm font-medium text-gray-700">Email</label>
+                                        <input
+                                                type="email"
+                                                x-model="update.email"
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
+                                        />
+                                </div>
+                                <button
+                                        type="submit"
+                                        :disabled="loading"
+                                        class="px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+                                >
+                                        Save Changes
+                                </button>
+                        </form>
+                </div>
+
+                <div x-show="activeTab === 'password'" x-cloak>
+                        <h2 class="text-2xl font-semibold mb-4">Change Password</h2>
+                        <form @submit.prevent="updatePassword" class="space-y-4">
+                                <div>
+                                        <label class="block text-sm font-medium text-gray-700">Current Password</label>
+                                        <input
+                                                type="password"
+                                                x-model="password.current"
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
+                                        />
+                                </div>
+                                <div>
+                                        <label class="block text-sm font-medium text-gray-700">New Password</label>
+                                        <input
+                                                type="password"
+                                                x-model="password.new"
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
+                                        />
+                                </div>
+                                <button
+                                        type="submit"
+                                        :disabled="passLoading"
+                                        class="px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+                                >
+                                        Change Password
+                                </button>
+                        </form>
+                </div>
+
+                <div x-show="activeTab === 'history'" x-cloak>
+                        <h2 class="text-2xl font-semibold mb-4">Profile Change History</h2>
+                        <template x-if="history.length === 0">
+                                <p>No changes found in last 30 days.</p>
+                        </template>
+                        <ul>
+                                <template x-for="entry in history" :key="entry.changedAt">
+                                        <li class="mb-2 border-b pb-2">
+                                                <strong x-text="entry.field"></strong>:
+                                                <span><s x-text="entry.oldValue"></s> → </span>
+                                                <span x-text="entry.newValue"></span>
+                                                <br />
+                                                <small x-text="new Date(entry.changedAt).toLocaleString()"></small>
+                                        </li>
+                                </template>
+                        </ul>
+                </div>
+
+                <p
+                        x-show="successMessage"
+                        x-text="successMessage"
+                        class="mt-4 p-3 bg-green-100 text-green-800 rounded"
+                        x-cloak
+                ></p>
+                <p
+                        x-show="errorMessage"
+                        x-text="errorMessage"
+                        class="mt-4 p-3 bg-red-100 text-red-800 rounded"
+                        x-cloak
+                ></p>
+        </section>
+</main>
+
+<script>
+        function profileApp() {
+                return {
+                        activeTab: 'view',
+                        profile: {},
+                        update: { firstName: '', surname: '', email: '' },
+                        password: { current: '', new: '' },
+                        history: [],
+                        loading: false,
+                        passLoading: false,
+                        successMessage: '',
+                        errorMessage: '',
+
+                        async init() {
+                                try {
+                                        let res = await fetch('/api/profile');
+                                        if (!res.ok) throw new Error('fetch failed');
+                                        let data = await res.json();
+                                        this.profile = data;
+                                        this.update = {
+                                                firstName: data.firstName,
+                                                surname: data.surname,
+                                                email: data.email,
+                                        };
+                                } catch {
+                                        this.errorMessage = 'Could not load profile.';
+                                }
+                        },
+
+                        async updateProfile() {
+                                this.loading = true;
+                                this.clearMessages();
+                                try {
+                                        let res = await fetch('/api/profile/update/general', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                body: JSON.stringify(this.update),
+                                        });
+                                        let data = await res.json();
+                                        if (res.ok) {
+                                                this.successMessage = data.message || 'Saved.';
+                                                this.init();
+                                        } else {
+                                                this.errorMessage = data.error || 'Error.';
+                                        }
+                                } catch {
+                                        this.errorMessage = 'Server error.';
+                                }
+                                this.loading = false;
+                        },
+
+                        async updatePassword() {
+                                this.passLoading = true;
+                                this.clearMessages();
+                                try {
+                                        let res = await fetch('/api/profile/update/password', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                body: JSON.stringify({
+                                                        password: this.password.current,
+                                                        newPassword: this.password.new,
+                                                }),
+                                        });
+                                        let data = await res.json();
+                                        if (res.ok) {
+                                                this.successMessage = data.message || 'Password changed.';
+                                                this.password.current = '';
+                                                this.password.new = '';
+                                        } else {
+                                                this.errorMessage = data.error || 'Error.';
+                                        }
+                                } catch {
+                                        this.errorMessage = 'Server error.';
+                                }
+                                this.passLoading = false;
+                        },
+
+                        async loadHistory() {
+                                this.clearMessages();
+                                try {
+                                        let res = await fetch('/api/profile/update/history');
+                                        if (!res.ok) throw new Error('failed');
+                                        let data = await res.json();
+                                        this.history = data.map((e) => ({
+                                                field: e.Field,
+                                                oldValue: e.OldValue,
+                                                newValue: e.NewValue,
+                                                changedAt: e.ChangedAt,
+                                                changedBy: e.ChangedBy,
+                                        }));
+                                } catch {
+                                        this.errorMessage = 'Could not load history.';
+                                }
+                        },
+
+                        clearMessages() {
+                                this.successMessage = '';
+                                this.errorMessage = '';
+                        },
+                };
+        }
+
+        document.addEventListener('alpine:init', () => {
+                Alpine.data('profileApp', profileApp);
+        });
+</script>
+
+{{> footer }}

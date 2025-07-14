@@ -1,9 +1,10 @@
-package respond 
+package respond
 
 import (
-	"net/http"
 	"encoding/json"
+	"net/http"
 )
+
 func Respond(w http.ResponseWriter, status int, langCode string) {
 	w.WriteHeader(status)
 	json.NewEncoder(w).Encode(map[string]string{
@@ -27,7 +28,7 @@ func Created(w http.ResponseWriter, langCode string) {
 func BadRequest(w http.ResponseWriter, langCode string) {
 	Respond(w, http.StatusBadRequest, langCode)
 }
-func InvalidAfterParam(w http.ResponseWriter){
+func InvalidAfterParam(w http.ResponseWriter) {
 	BadRequest(w, "Generic_Error_InvalidAfterParam")
 }
 
@@ -35,7 +36,7 @@ func Unauthorized(w http.ResponseWriter, langCode string) {
 	Respond(w, http.StatusUnauthorized, langCode)
 }
 
-func UnauthorizedWithText(w http.ResponseWriter){
+func UnauthorizedWithText(w http.ResponseWriter) {
 	Unauthorized(w, "Generic_Error_Unauthorized")
 }
 
@@ -55,6 +56,6 @@ func ServerError(w http.ResponseWriter, langCode string) {
 	Respond(w, http.StatusInternalServerError, langCode)
 }
 
-func ServerErrorWithText(w http.ResponseWriter){
+func ServerErrorWithText(w http.ResponseWriter) {
 	ServerError(w, "Generic_Error_Server")
 }
