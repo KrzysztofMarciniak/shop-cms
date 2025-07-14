@@ -48,7 +48,7 @@
                 @click.away='close'
                 @mouseenter='disablePageScroll'
                 @mouseleave='enablePageScroll'
-                class='absolute top-full left-4 w-80 bg-gray-800 rounded-lg shadow-xl mt-2 p-6 space-y-4 max-h-96 md:max-h-80 lg:max-h-none overflow-y-auto lg:overflow-visible scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-700'
+                class='absolute top-full left-4 w-80 bg-gray-800 rounded-lg shadow-xl mt-2 p-6 space-y-4 max-h-96 md:max-h-80 lg:max-h-96 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-700'
         >
                 <!-- Basic Navigation Links -->
                 <a href='/' @click='close' class='menu-link flex items-center'>
@@ -72,11 +72,11 @@
                         Contact
                 </a>
                 
-                <a href='/history' @click='close' class='menu-link flex items-center'>
+                <a href='/profile' @click='close' class='menu-link flex items-center'>
                         <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
-                                <path stroke-linecap='round' stroke-linejoin='round' d='M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z' />
+                                <path stroke-linecap='round' stroke-linejoin='round' d='M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z' />
                         </svg>
-                        <span x-text="window.Lang.t('Menu_History')">History</span>
+                        <span x-text="window.Lang.t('Menu_Profile')">Profile</span>
                 </a>
 
                 <!-- Authentication Section -->
