@@ -80,6 +80,7 @@
   "SessionList_Revoked_Message": "Selected sessions were revoked.",
   "_comment": "User update",
   "UserUpdate_Success": "User details updated successfully.",
+  "UserUpdate_Error_CouldNotLoadProfile": "Could not load profile.",
   "UserUpdate_Error_InvalidFirstName": "Invalid first name.",
   "UserUpdate_Error_InvalidSurname": "Invalid surname.",
   "UserUpdate_Error_InvalidCurrentPassword": "Incorrect current password.",

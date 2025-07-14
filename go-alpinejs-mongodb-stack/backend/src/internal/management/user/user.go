@@ -66,7 +66,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 
 	if req.FirstName != nil {
 		if len(*req.FirstName) < 1 {
-			respond.BadRequest(w, "Update_Error_InvalidFirstName")
+			respond.BadRequest(w, "UserUpdate_Error_InvalidFirstName")
 			return
 		}
 		if err := updateField("users", userID, "firstName", user.FirstName, *req.FirstName); err != nil {
@@ -77,7 +77,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 
 	if req.Surname != nil {
 		if len(*req.Surname) < 1 {
-			respond.BadRequest(w, "Update_Error_InvalidSurname")
+			respond.BadRequest(w, "UserUpdate_Error_InvalidSurname")
 			return
 		}
 		if err := updateField("users", userID, "surname", user.Surname, *req.Surname); err != nil {
@@ -103,7 +103,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 		}
 	}
 
-	respond.OK(w, "Update_Success")
+	respond.OK(w, "UserUpdate_Success")
 }
 
 func updateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, current, new string) {
@@ -119,7 +119,7 @@ func updateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, curren
 	}
 
 	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(current)); err != nil {
-		respond.Unauthorized(w, "Update_Error_InvalidCurrentPassword")
+		respond.Unauthorized(w, "UserUpdate_Error_InvalidCurrentPassword")
 		return
 	}
 
@@ -139,7 +139,7 @@ func updateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, curren
 		return
 	}
 
-	respond.OK(w, "Update_Success")
+	respond.OK(w, "UserUpdate_Success")
 }
 
 func updateField(col string, userID primitive.ObjectID, field string, oldValue, newValue interface{}) error {
