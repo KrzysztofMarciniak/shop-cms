@@ -32,7 +32,7 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/session", session.SessionStatus)
 	protected.HandleFunc("/sessions/list", session.ListSessionsHandler)
 	protected.HandleFunc("/sessions/revoke", session.RevokeSessionHandler)
-	protected.HandleFunc("/history",history.LoginHistoryHandler)
+	protected.HandleFunc("/history", history.LoginHistoryHandler)
 	protected.HandleFunc("/profile/update/general", user.UpdateUserHandler)
 	protected.HandleFunc("/profile/update/password", user.UpdateUserPasswordHandler)
 	protected.HandleFunc("/profile/update/history", user.GetCurrentUserHistoryChangeHandler)

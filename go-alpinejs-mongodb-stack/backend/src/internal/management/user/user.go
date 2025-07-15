@@ -34,6 +34,10 @@ func UpdateUserHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	user := middleware.GetCurrentUser(r.Context())
+	if !middleware.UserHasPermission(r.Context(), "user:edit:self") {
+		respond.UnauthorizedWithText(w)
+		return
+	}
 	var req UpdateUserRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		respond.BadRequest(w, "Generic_Error_InvalidJSON")
@@ -143,30 +147,29 @@ func updateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, curren
 }
 
 func updateField(col string, userID primitive.ObjectID, field string, oldValue, newValue interface{}) error {
-    // always log password changes, even if masked values look the same
-    if oldValue == newValue || fmt.Sprintf("%v", oldValue) == fmt.Sprintf("%v", newValue) {
-        if field != "passwordHash" {
-            return nil
-        }
-    }
+	// always log password changes, even if masked values look the same
+	if oldValue == newValue || fmt.Sprintf("%v", oldValue) == fmt.Sprintf("%v", newValue) {
+		if field != "passwordHash" {
+			return nil
+		}
+	}
 
-    history := models.UserChangeHistory{
-        UserID:    userID,
-        Field:     field,
-        OldValue:  oldValue,
-        NewValue:  newValue,
-        ChangedAt: time.Now(),
-        ChangedBy: "user",
-    }
-    if _, err := db.InsertOneInto("user_change_history", history, nil); err != nil {
-        return err
-    }
-    _, err := db.UpdateOneIn(col, bson.M{"_id": userID}, bson.M{"$set": bson.M{field: newValue}})
-    return err
+	history := models.UserChangeHistory{
+		UserID:    userID,
+		Field:     field,
+		OldValue:  oldValue,
+		NewValue:  newValue,
+		ChangedAt: time.Now(),
+		ChangedBy: "user",
+	}
+	if _, err := db.InsertOneInto("user_change_history", history, nil); err != nil {
+		return err
+	}
+	_, err := db.UpdateOneIn(col, bson.M{"_id": userID}, bson.M{"$set": bson.M{field: newValue}})
+	return err
 }
 
-
-// etCurrentUserHandler returns the current logged-in user's public info.
+// GetCurrentUserHandler returns the current logged-in user's public info.
 func GetCurrentUserHandler(w http.ResponseWriter, r *http.Request) {
 	user := middleware.GetCurrentUser(r.Context())
 	publicUser := struct {
@@ -176,6 +179,7 @@ func GetCurrentUserHandler(w http.ResponseWriter, r *http.Request) {
 		Email         string             `json:"email"`
 		EmailVerified bool               `json:"emailVerified"`
 		CreatedAt     time.Time          `json:"createdAt"`
+	Roles         []string           `bson:"roles"` // e.g. ["admin", "verified_email"]
 	}{
 		ID:            user.ID,
 		FirstName:     user.FirstName,
@@ -183,6 +187,7 @@ func GetCurrentUserHandler(w http.ResponseWriter, r *http.Request) {
 		Email:         user.Email,
 		EmailVerified: user.EmailVerified,
 		CreatedAt:     user.CreatedAt,
+		Roles:         user.Roles,
 	}
 
 	respond.JSON(w, http.StatusOK, publicUser)

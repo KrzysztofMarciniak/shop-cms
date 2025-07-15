@@ -16,6 +16,7 @@ type User struct {
 	PasswordHash  string             `bson:"passwordHash"`
 	EmailVerified bool               `bson:"emailVerified"`
 	CreatedAt     time.Time          `bson:"createdAt"`
+	Roles         []string           `bson:"roles"` // e.g. ["admin", "verified_email"]
 }
 
 // UserChangeHistory represents a history record for a user

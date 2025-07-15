@@ -24,3 +24,6 @@ jobs:
       - name: Run tests
         working-directory: go-alpinejs-mongodb-stack/backend/src
         run: go test ./... -v
+      - name: internal test
+        working-directory: go-alpinejs-mongodb-stack/backend/
+        run: chmod +x test_go_code.sh; ./test_go_code.sh

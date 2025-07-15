@@ -66,3 +66,21 @@ func UserContext(next http.Handler) http.Handler {
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }
+func UserHasPermission(ctx context.Context, perm string) bool {
+	user := GetCurrentUser(ctx)
+	if user == nil {
+		return false
+	}
+	roles, err := db.FindManyDecodedIn[models.Role]("roles", bson.M{"name": bson.M{"$in": user.Roles}})
+	if err != nil {
+		return false
+	}
+	for _, role := range roles {
+		for _, p := range role.Permissions {
+			if p == perm {
+				return true
+			}
+		}
+	}
+	return false
+}

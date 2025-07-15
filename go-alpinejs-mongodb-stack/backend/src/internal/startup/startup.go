@@ -21,6 +21,7 @@ func ExecuteStartup() {
 		gobRegister,
 		cacheENV,
 		connectDB,
+		insertPredefinedRoles,
 		initRistrettoCache,
 		mongoDBEmailUniqueIndex,
 		createAdminAccount,
@@ -144,6 +145,7 @@ func createAdminAccount() {
 		PasswordHash:  string(hash),
 		EmailVerified: true,
 		CreatedAt:     time.Now(),
+		Roles:         []string{"admin"},
 	}
 
 	_, err = coll.InsertOne(ctx, admin)
@@ -152,4 +154,37 @@ func createAdminAccount() {
 	}
 
 	log.Println("Admin account created.")
+}
+
+// generates Role{Name, Permissions[]} from AllPermissions
+func roleMapFromPermissions() map[string]*models.Role {
+	roleMap := map[string]*models.Role{}
+
+	for _, perm := range models.AllPermissions {
+		for _, role := range perm.Roles {
+			if _, ok := roleMap[role]; !ok {
+				roleMap[role] = &models.Role{Name: role}
+			}
+			roleMap[role].Permissions = append(roleMap[role].Permissions, perm.Name)
+		}
+	}
+	return roleMap
+}
+
+func insertPredefinedRoles() {
+	rolesColl := Cfg.Client.Database(Cfg.DBName).Collection("roles")
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	for _, role := range roleMapFromPermissions() {
+		filter := bson.M{"name": role.Name}
+		update := bson.M{"$set": role}
+		opts := options.Update().SetUpsert(true)
+		_, err := rolesColl.UpdateOne(ctx, filter, update, opts)
+		if err != nil {
+			log.Printf("Failed to upsert role %s: %v", role.Name, err)
+		} else {
+			log.Printf("Inserted/updated role: %s", role.Name)
+		}
+	}
 }
