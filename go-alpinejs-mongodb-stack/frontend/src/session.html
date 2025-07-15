@@ -94,7 +94,7 @@
                                                                                                                 <template x-if="rec.isCurrent">
                                                                                                                         <span class="flex items-center">
                                                                                                                                 <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                                                                                                        <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                                                                                                                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                                                                                                                                 </svg>
                                                                                                                                 <span x-text="window.Lang.t(rec.valid ? 'SessionList_Current_Valid' : 'SessionList_Current_Invalid')"></span>
                                                                                                                         </span>
@@ -104,10 +104,6 @@
                                                                                                                 </template>
                                                                                                         </div>
                                                                                                 </div>
-                                                                                                <div class="text-sm font-medium text-gray-900">
-                                                                                                        <span class="text-gray-500">Issued:</span>
-                                                                                                        <span x-text="formatDate(rec.issuedAt)"></span>
-                                                                                                </div>
                                                                                         </div>
                                                                                         <div class="flex items-center space-x-2">
                                                                                                 <template x-if="rec.isCurrent">
@@ -115,7 +111,7 @@
                                                                                                                 @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload())"
                                                                                                                 class="px-3 py-1 text-xs font-medium text-blue-600 bg-blue-100 rounded-full hover:bg-blue-200 transition-colors"
                                                                                                         >
-                                                                                                                Logout
+                                                                                                                 logout
                                                                                                         </button>
                                                                                                 </template>
                                                                                                 <template x-if="rec.valid && !rec.isCurrent">
@@ -128,10 +124,14 @@
                                                                                                 </template>
                                                                                         </div>
                                                                                 </div>
-                                                                                <div class="text-sm text-gray-600">
-                                                                                        <div class="flex items-center justify-between">
+                                                                                <div class="text-sm text-gray-600 space-y-1">
+                                                                                        <div class="flex items-center">
+                                                                                                <span class="font-medium">Issued:</span>
+                                                                                                <span x-text="formatDate(rec.issuedAt)" class="ml-2"></span>
+                                                                                        </div>
+                                                                                        <div class="flex items-center">
                                                                                                 <span class="font-medium">Expires:</span>
-                                                                                                <span x-text="formatDate(rec.expiresAt)"></span>
+                                                                                                <span x-text="formatDate(rec.expiresAt)" class="ml-2"></span>
                                                                                         </div>
                                                                                 </div>
                                                                         </div>
