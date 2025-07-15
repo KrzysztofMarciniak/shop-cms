@@ -1,0 +1,55 @@
+/* Custom Color Classes */
+/* Standardized color palette for the application */
+
+/* Primary Blue - Hero sections and primary backgrounds */
+.bg-primary-blue {
+    background-color: #578FCA;
+}
+
+/* Light Cream - Product cards and content sections */
+.bg-cream {
+    background-color: #F5F0CD;
+}
+
+/* Bright Blue - Main container backgrounds */
+.bg-bright-blue {
+    background-color: #3770F5;
+}
+
+/* Dark Teal - Left border accents */
+.border-l-teal {
+    border-left-color: #366E75;
+}
+
+/* Additional utility classes for consistency */
+.text-primary-blue {
+    color: #578FCA;
+}
+
+.text-cream {
+    color: #F5F0CD;
+}
+
+.text-bright-blue {
+    color: #3770F5;
+}
+
+.text-teal {
+    color: #366E75;
+}
+
+.border-primary-blue {
+    border-color: #578FCA;
+}
+
+.border-cream {
+    border-color: #F5F0CD;
+}
+
+.border-bright-blue {
+    border-color: #3770F5;
+}
+
+.border-teal {
+    border-color: #366E75;
+}
