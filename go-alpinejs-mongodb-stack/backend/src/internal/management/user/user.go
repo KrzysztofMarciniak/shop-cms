@@ -20,11 +20,33 @@ type PasswordUpdateRequest struct {
 	Password    string `json:"password"`
 	NewPassword string `json:"newPassword"`
 }
+type AdminPasswordUpdateRequest struct {
+	NewPassword string `json:"newPassword"`
+}
+
+// UpdateUserPasswordHandler changes the user's password.
+func AdminUpdateUserPasswordHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		respond.MethodNotAllowedWithText(w)
+		return
+	}
+	user := middleware.GetCurrentUser(r.Context())
+	if !middleware.UserHasPermission(r.Context(), "user:password:reset") {
+		respond.UnauthorizedWithText(w)
+		return
+	}
+	var req AdminPasswordUpdateRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
+		return
+	}
+	forceUpdateUserPassword(w, user.ID, req.NewPassword)
+}
 
 // UpdateUserPasswordHandler changes the user's password.
 func UpdateUserPasswordHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		respond.MethodNotAllowedWithText(w)
 		return
 	}
 	user := middleware.GetCurrentUser(r.Context())
@@ -33,32 +55,31 @@ func UpdateUserPasswordHandler(w http.ResponseWriter, r *http.Request) {
 		respond.BadRequest(w, "Generic_Error_InvalidJSON")
 		return
 	}
-	updateUserPassword(w, user.ID, req.Password, req.NewPassword)
+	changeUserPasswordWithCheck(w, user.ID, req.Password, req.NewPassword)
 }
-
-func updateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, current, new string) {
-	if len(new) < 8 {
-		respond.BadRequest(w, "Register_Error_WeakPassword")
-		return
-	}
-
+func changeUserPasswordWithCheck(w http.ResponseWriter, userID primitive.ObjectID, current, new string) {
 	user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
-
 	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(current)); err != nil {
 		respond.Unauthorized(w, "UserUpdate_Error_InvalidCurrentPassword")
 		return
 	}
+	forceUpdateUserPassword(w, userID, new)
+}
 
-	newHash, err := bcrypt.GenerateFromPassword([]byte(new), bcrypt.DefaultCost)
-	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+func forceUpdateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, new string) {
+	if len(new) < 8 {
+		respond.BadRequest(w, "Register_Error_WeakPassword")
 		return
 	}
-
+	newHash, err := bcrypt.GenerateFromPassword([]byte(new), bcrypt.DefaultCost)
+	if err != nil {
+		respond.ServerErrorWithText(w)
+		return
+	}
 	if err := updateField(
 		"users",
 		userID,
@@ -67,19 +88,17 @@ func updateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, curren
 		"*******",
 		userID.Hex(),
 	); err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
-
 	if _, err := db.UpdateOneIn(
 		"users",
 		bson.M{"_id": userID},
 		bson.M{"$set": bson.M{"passwordHash": string(newHash)}},
 	); err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
-
 	respond.OK(w, "UserUpdate_Success")
 }
 
@@ -118,14 +137,14 @@ func GetCurrentUserHistoryChangeHandler(w http.ResponseWriter, r *http.Request) 
 		SetLimit(100)
 	history, err := db.FindManyDecodedIn[models.UserChangeHistory]("user_change_history", filter, opts)
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 	respond.JSON(w, http.StatusOK, history)
 }
 func ListUsersHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		respond.MethodNotAllowedWithText(w)
 		return
 	}
 
@@ -155,7 +174,7 @@ func ListUsersHandler(w http.ResponseWriter, r *http.Request) {
 
 	users, err := db.FindManyDecodedIn[models.User]("users", filter, opts)
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 
@@ -179,7 +198,7 @@ func ListUsersHandler(w http.ResponseWriter, r *http.Request) {
 
 func ShowFullProfileUserHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		respond.MethodNotAllowedWithText(w)
 		return
 	}
 
@@ -205,7 +224,7 @@ func ShowFullProfileUserHandler(w http.ResponseWriter, r *http.Request) {
 
 	user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 
@@ -215,7 +234,7 @@ func ShowFullProfileUserHandler(w http.ResponseWriter, r *http.Request) {
 		options.Find().SetSort(bson.D{{Key: "issuedAt", Value: -1}}),
 	)
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 
@@ -271,7 +290,7 @@ type UpdateUserRequest struct {
 
 func UpdateUserHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		respond.MethodNotAllowedWithText(w)
 		return
 	}
 	user := middleware.GetCurrentUser(r.Context())
@@ -290,7 +309,7 @@ func UpdateUserHandler(w http.ResponseWriter, r *http.Request) {
 func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req UpdateUserRequest) {
 	user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 
@@ -300,7 +319,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 			return
 		}
 		if err := updateField("users", userID, "firstName", user.FirstName, *req.FirstName, "user"); err != nil {
-			respond.ServerError(w, "Generic_Error_Server")
+			respond.ServerErrorWithText(w)
 			return
 		}
 	}
@@ -310,7 +329,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 			return
 		}
 		if err := updateField("users", userID, "surname", user.Surname, *req.Surname, "user"); err != nil {
-			respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 			return
 		}
 	}
@@ -318,7 +337,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 		email := strings.ToLower(*req.Email)
 		count, err := db.CountInCached("users", bson.M{"email": email, "_id": bson.M{"$ne": userID}})
 		if err != nil {
-			respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 			return
 		}
 		if count > 0 {
@@ -326,7 +345,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 			return
 		}
 		if err := updateField("users", userID, "email", user.Email, email, "user"); err != nil {
-			respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 			return
 		}
 	}
@@ -355,7 +374,7 @@ func updateField(col string, userID primitive.ObjectID, field string, oldValue, 
 
 func AdminUpdateUserHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		respond.MethodNotAllowedWithText(w)
 		return
 	}
 	if !middleware.UserHasPermission(r.Context(), "user:manage") {
@@ -384,7 +403,7 @@ func AdminUpdateUserHandler(w http.ResponseWriter, r *http.Request) {
 	if req.Roles != nil {
 		user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
 		if err != nil {
-			respond.ServerError(w, "Generic_Error_Server")
+			respond.ServerErrorWithText(w)
 			return
 		}
 		admin := middleware.GetCurrentUser(r.Context())
@@ -393,6 +412,4 @@ func AdminUpdateUserHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-
-	respond.OK(w, "UserUpdate_Success")
 }
