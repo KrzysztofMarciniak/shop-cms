@@ -39,6 +39,7 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/profile", user.GetCurrentUserHandler)
 	protected.HandleFunc("/users", user.ListUsersHandler)
 	protected.HandleFunc("/user", user.ShowFullProfileUserHandler)
+	protected.HandleFunc("/user/update", user.AdminUpdateUserHandler)
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)
 	mux.Handle("/", protectedHandler)
 

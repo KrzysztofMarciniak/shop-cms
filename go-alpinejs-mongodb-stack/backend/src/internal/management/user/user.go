@@ -16,34 +16,9 @@ import (
 	"time"
 )
 
-type UpdateUserRequest struct {
-	FirstName *string `json:"firstName,omitempty"`
-	Surname   *string `json:"surname,omitempty"`
-	Email     *string `json:"email,omitempty"`
-}
-
 type PasswordUpdateRequest struct {
 	Password    string `json:"password"`
 	NewPassword string `json:"newPassword"`
-}
-
-// UpdateUserHandler updates basic user info: name, surname, email.
-func UpdateUserHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
-		return
-	}
-	user := middleware.GetCurrentUser(r.Context())
-	if !middleware.UserHasPermission(r.Context(), "user:edit:self") {
-		respond.UnauthorizedWithText(w)
-		return
-	}
-	var req UpdateUserRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		respond.BadRequest(w, "Generic_Error_InvalidJSON")
-		return
-	}
-	updateUserFields(w, user.ID, req)
 }
 
 // UpdateUserPasswordHandler changes the user's password.
@@ -59,55 +34,6 @@ func UpdateUserPasswordHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	updateUserPassword(w, user.ID, req.Password, req.NewPassword)
-}
-
-func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req UpdateUserRequest) {
-	user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
-	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
-		return
-	}
-
-	if req.FirstName != nil {
-		if len(*req.FirstName) < 1 {
-			respond.BadRequest(w, "UserUpdate_Error_InvalidFirstName")
-			return
-		}
-		if err := updateField("users", userID, "firstName", user.FirstName, *req.FirstName); err != nil {
-			respond.ServerError(w, "Generic_Error_Server")
-			return
-		}
-	}
-
-	if req.Surname != nil {
-		if len(*req.Surname) < 1 {
-			respond.BadRequest(w, "UserUpdate_Error_InvalidSurname")
-			return
-		}
-		if err := updateField("users", userID, "surname", user.Surname, *req.Surname); err != nil {
-			respond.ServerError(w, "Generic_Error_Server")
-			return
-		}
-	}
-
-	if req.Email != nil {
-		email := strings.ToLower(*req.Email)
-		count, err := db.CountInCached("users", bson.M{"email": email, "_id": bson.M{"$ne": userID}})
-		if err != nil {
-			respond.ServerError(w, "Generic_Error_Server")
-			return
-		}
-		if count > 0 {
-			respond.Conflict(w, "Register_Error_EmailTaken")
-			return
-		}
-		if err := updateField("users", userID, "email", user.Email, email); err != nil {
-			respond.ServerError(w, "Generic_Error_Server")
-			return
-		}
-	}
-
-	respond.OK(w, "UserUpdate_Success")
 }
 
 func updateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, current, new string) {
@@ -127,46 +53,34 @@ func updateUserPassword(w http.ResponseWriter, userID primitive.ObjectID, curren
 		return
 	}
 
-	hash, err := bcrypt.GenerateFromPassword([]byte(new), bcrypt.DefaultCost)
+	newHash, err := bcrypt.GenerateFromPassword([]byte(new), bcrypt.DefaultCost)
 	if err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
 
-	if err := updateField("users", userID, "passwordHash", "*******", "*******"); err != nil {
+	if err := updateField(
+		"users",
+		userID,
+		"passwordHash",
+		"*******",
+		"*******",
+		userID.Hex(),
+	); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
 
-	if _, err := db.UpdateOneIn("users", bson.M{"_id": userID}, bson.M{"$set": bson.M{"passwordHash": string(hash)}}); err != nil {
+	if _, err := db.UpdateOneIn(
+		"users",
+		bson.M{"_id": userID},
+		bson.M{"$set": bson.M{"passwordHash": string(newHash)}},
+	); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
 
 	respond.OK(w, "UserUpdate_Success")
-}
-
-func updateField(col string, userID primitive.ObjectID, field string, oldValue, newValue interface{}) error {
-	// always log password changes, even if masked values look the same
-	if oldValue == newValue || fmt.Sprintf("%v", oldValue) == fmt.Sprintf("%v", newValue) {
-		if field != "passwordHash" {
-			return nil
-		}
-	}
-
-	history := models.UserChangeHistory{
-		UserID:    userID,
-		Field:     field,
-		OldValue:  oldValue,
-		NewValue:  newValue,
-		ChangedAt: time.Now(),
-		ChangedBy: "user",
-	}
-	if _, err := db.InsertOneInto("user_change_history", history, nil); err != nil {
-		return err
-	}
-	_, err := db.UpdateOneIn(col, bson.M{"_id": userID}, bson.M{"$set": bson.M{field: newValue}})
-	return err
 }
 
 // GetCurrentUserHandler returns the current logged-in user's public info.
@@ -340,4 +254,145 @@ func ShowFullProfileUserHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	respond.JSON(w, http.StatusOK, resp)
+}
+
+type AdminUpdateUserRequest struct {
+	ID        string    `json:"id"`
+	FirstName *string   `json:"firstName,omitempty"`
+	Surname   *string   `json:"surname,omitempty"`
+	Email     *string   `json:"email,omitempty"`
+	Roles     *[]string `json:"roles,omitempty"`
+}
+type UpdateUserRequest struct {
+	FirstName *string `json:"firstName,omitempty"`
+	Surname   *string `json:"surname,omitempty"`
+	Email     *string `json:"email,omitempty"`
+}
+
+func UpdateUserHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		return
+	}
+	user := middleware.GetCurrentUser(r.Context())
+	if !middleware.UserHasPermission(r.Context(), "user:edit:self") {
+		respond.UnauthorizedWithText(w)
+		return
+	}
+	var req UpdateUserRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
+		return
+	}
+	updateUserFields(w, user.ID, req)
+}
+
+func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req UpdateUserRequest) {
+	user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	if req.FirstName != nil {
+		if len(*req.FirstName) < 1 {
+			respond.BadRequest(w, "UserUpdate_Error_InvalidFirstName")
+			return
+		}
+		if err := updateField("users", userID, "firstName", user.FirstName, *req.FirstName, "user"); err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+	}
+	if req.Surname != nil {
+		if len(*req.Surname) < 1 {
+			respond.BadRequest(w, "UserUpdate_Error_InvalidSurname")
+			return
+		}
+		if err := updateField("users", userID, "surname", user.Surname, *req.Surname, "user"); err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+	}
+	if req.Email != nil {
+		email := strings.ToLower(*req.Email)
+		count, err := db.CountInCached("users", bson.M{"email": email, "_id": bson.M{"$ne": userID}})
+		if err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+		if count > 0 {
+			respond.Conflict(w, "Register_Error_EmailTaken")
+			return
+		}
+		if err := updateField("users", userID, "email", user.Email, email, "user"); err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+	}
+	respond.OK(w, "UserUpdate_Success")
+}
+
+func updateField(col string, userID primitive.ObjectID, field string, oldValue, newValue interface{}, changedBy string) error {
+	if fmt.Sprintf("%v", oldValue) == fmt.Sprintf("%v", newValue) && field != "passwordHash" {
+		return nil
+	}
+
+	history := models.UserChangeHistory{
+		UserID:    userID,
+		Field:     field,
+		OldValue:  oldValue,
+		NewValue:  newValue,
+		ChangedAt: time.Now(),
+		ChangedBy: changedBy,
+	}
+	if _, err := db.InsertOneInto("user_change_history", history, nil); err != nil {
+		return err
+	}
+	_, err := db.UpdateOneIn(col, bson.M{"_id": userID}, bson.M{"$set": bson.M{field: newValue}})
+	return err
+}
+
+func AdminUpdateUserHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		return
+	}
+	if !middleware.UserHasPermission(r.Context(), "user:manage") {
+		respond.UnauthorizedWithText(w)
+		return
+	}
+
+	var req AdminUpdateUserRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
+		return
+	}
+
+	userID, err := primitive.ObjectIDFromHex(req.ID)
+	if err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidID")
+		return
+	}
+
+	updateUserFields(w, userID, UpdateUserRequest{
+		FirstName: req.FirstName,
+		Surname:   req.Surname,
+		Email:     req.Email,
+	})
+
+	if req.Roles != nil {
+		user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
+		if err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+		admin := middleware.GetCurrentUser(r.Context())
+		if err := updateField("users", userID, "roles", user.Roles, *req.Roles, admin.ID.Hex()); err != nil {
+			respond.ServerError(w, "Generic_Error_Server")
+			return
+		}
+	}
+
+	respond.OK(w, "UserUpdate_Success")
 }
