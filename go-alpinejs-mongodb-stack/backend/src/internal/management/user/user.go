@@ -209,3 +209,71 @@ func GetCurrentUserHistoryChangeHandler(w http.ResponseWriter, r *http.Request) 
 	}
 	respond.JSON(w, http.StatusOK, history)
 }
+func ListUsersHandler(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetCurrentUser(r.Context())
+	if user == nil {
+		respond.UnauthorizedWithText(w)
+		return
+	}
+
+	// Check permission: user:view:full OR user:view:basic
+	hasFull := middleware.UserHasPermission(r.Context(), "user:view:full")
+	hasBasic := middleware.UserHasPermission(r.Context(), "user:view:basic")
+
+	if !hasFull && !hasBasic {
+		respond.UnauthorizedWithText(w)
+		return
+	}
+
+	filter := bson.M{}
+	opts := options.Find().SetLimit(100).SetSort(bson.D{{Key: "createdAt", Value: -1}})
+
+	users, err := db.FindManyDecodedIn[models.User]("users", filter, opts)
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	type basicUser struct {
+		ID        primitive.ObjectID `json:"id"`
+		FirstName string             `json:"firstName"`
+		Surname   string             `json:"surname"`
+	}
+
+	type fullUser struct {
+		ID            primitive.ObjectID `json:"id"`
+		FirstName     string             `json:"firstName"`
+		Surname       string             `json:"surname"`
+		Email         string             `json:"email"`
+		EmailVerified bool               `json:"emailVerified"`
+		CreatedAt     time.Time          `json:"createdAt"`
+		Roles         []string           `json:"roles"`
+	}
+
+	var resp interface{}
+	if hasFull {
+		resp = make([]fullUser, len(users))
+		for i, u := range users {
+			resp.([]fullUser)[i] = fullUser{
+				ID:            u.ID,
+				FirstName:     u.FirstName,
+				Surname:       u.Surname,
+				Email:         u.Email,
+				EmailVerified: u.EmailVerified,
+				CreatedAt:     u.CreatedAt,
+				Roles:         u.Roles,
+			}
+		}
+	} else {
+		resp = make([]basicUser, len(users))
+		for i, u := range users {
+			resp.([]basicUser)[i] = basicUser{
+				ID:        u.ID,
+				FirstName: u.FirstName,
+				Surname:   u.Surname,
+			}
+		}
+	}
+
+	respond.JSON(w, http.StatusOK, resp)
+}

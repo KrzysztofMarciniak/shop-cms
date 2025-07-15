@@ -7,15 +7,18 @@ type Permission struct {
 }
 
 var AllPermissions = []Permission{
+	{"roles:manage", "Manage user roles", []string{"admin"}},
+	{"permissions:manage", "Manage permissions", []string{"admin"}},
+
 	{"product:add", "Add products", []string{"admin"}},
 	{"product:edit", "Edit products", []string{"admin"}},
 	{"product:delete", "Delete products", []string{"admin"}},
-	{"product:view", "View products", []string{"admin", "verified_email"}},
 
 	{"review:add", "Add reviews", []string{"admin", "verified_email"}},
 	{"review:edit", "Edit reviews", []string{"admin"}},
 	{"review:delete", "Delete reviews", []string{"admin"}},
-	{"review:view", "View reviews", []string{"admin", "verified_email"}},
+
+	{"image:upload", "Upload an image", []string{"admin", "verified_email"}},
 
 	{"user:view:basic", "View basic user profiles", []string{"admin"}},
 	{"user:view:full", "View full user profiles", []string{"admin"}},
