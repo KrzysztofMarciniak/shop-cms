@@ -18,8 +18,8 @@ import (
 )
 
 type LoginRequest struct {
-	Email    string `json:"email"`
-	Password string `json:"password"`
+	Email      string `json:"email"`
+	Password   string `json:"password"`
 	RememberMe bool   `json:"rememberme"`
 }
 
@@ -31,6 +31,17 @@ func generateToken(n int) (string, error) {
 	}
 	return hex.EncodeToString(b), nil
 }
+func calculateMaxAge(rememberMe bool) int {
+	if rememberMe {
+		return Year
+	}
+	return OneDay
+}
+
+const (
+	OneDay = 24
+	Year   = 365 * 24
+)
 
 // LoginHandler handles user login
 //
@@ -127,10 +138,4 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	})
 
 	respond.OK(w, "Login_Success")
-}
-func calculateMaxAge(rememberMe bool) int {
-	if rememberMe {
-		return 365 * 24  // 365 days
-	}
-	return 24  // 1 day
 }
