@@ -16,12 +16,32 @@ import (
 	"time"
 )
 
+type AdminUpdateUserRequest struct {
+	ID        string    `json:"id"`
+	FirstName *string   `json:"firstName,omitempty"`
+	Surname   *string   `json:"surname,omitempty"`
+	Email     *string   `json:"email,omitempty"`
+	Roles     *[]string `json:"roles,omitempty"`
+}
+type UpdateUserRequest struct {
+	FirstName *string `json:"firstName,omitempty"`
+	Surname   *string `json:"surname,omitempty"`
+	Email     *string `json:"email,omitempty"`
+}
 type PasswordUpdateRequest struct {
 	Password    string `json:"password"`
 	NewPassword string `json:"newPassword"`
 }
 type AdminPasswordUpdateRequest struct {
 	NewPassword string `json:"newPassword"`
+}
+type FetchOneUserRequest struct {
+	ID string `json:"id"`
+}
+type FetchGeneralInfoAboutUser struct {
+	ID        string  `json:"id"`
+	FirstName *string `json:"firstName,omitempty"`
+	Surname   *string `json:"surname,omitempty"`
 }
 
 // UpdateUserPasswordHandler changes the user's password.
@@ -125,6 +145,48 @@ func GetCurrentUserHandler(w http.ResponseWriter, r *http.Request) {
 
 	respond.JSON(w, http.StatusOK, publicUser)
 }
+func FetchUserInfoHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		respond.MethodNotAllowedWithText(w)
+		return
+	}
+
+	if !middleware.UserHasPermission(r.Context(), "user:view:basic") {
+		respond.UnauthorizedWithText(w)
+		return
+	}
+
+	var req FetchOneUserRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
+		return
+	}
+
+	userID, err := primitive.ObjectIDFromHex(req.ID)
+	if err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidID")
+		return
+	}
+
+	user, err := db.FindOneDecodedIn[models.User](
+		"users",
+		bson.M{"_id": userID},
+	)
+
+	if err != nil {
+		respond.ServerErrorWithText(w)
+		return
+	}
+
+	resp := FetchGeneralInfoAboutUser{
+		ID:        user.ID.Hex(),
+		FirstName: &user.FirstName,
+		Surname:   &user.Surname,
+	}
+
+	respond.JSON(w, http.StatusOK, resp)
+}
+
 func GetCurrentUserHistoryChangeHandler(w http.ResponseWriter, r *http.Request) {
 	user := middleware.GetCurrentUser(r.Context())
 	cutoff := time.Now().AddDate(0, 0, -30)
@@ -275,19 +337,6 @@ func ShowFullProfileUserHandler(w http.ResponseWriter, r *http.Request) {
 	respond.JSON(w, http.StatusOK, resp)
 }
 
-type AdminUpdateUserRequest struct {
-	ID        string    `json:"id"`
-	FirstName *string   `json:"firstName,omitempty"`
-	Surname   *string   `json:"surname,omitempty"`
-	Email     *string   `json:"email,omitempty"`
-	Roles     *[]string `json:"roles,omitempty"`
-}
-type UpdateUserRequest struct {
-	FirstName *string `json:"firstName,omitempty"`
-	Surname   *string `json:"surname,omitempty"`
-	Email     *string `json:"email,omitempty"`
-}
-
 func UpdateUserHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		respond.MethodNotAllowedWithText(w)
@@ -329,7 +378,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 			return
 		}
 		if err := updateField("users", userID, "surname", user.Surname, *req.Surname, "user"); err != nil {
-		respond.ServerErrorWithText(w)
+			respond.ServerErrorWithText(w)
 			return
 		}
 	}
@@ -337,7 +386,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 		email := strings.ToLower(*req.Email)
 		count, err := db.CountInCached("users", bson.M{"email": email, "_id": bson.M{"$ne": userID}})
 		if err != nil {
-		respond.ServerErrorWithText(w)
+			respond.ServerErrorWithText(w)
 			return
 		}
 		if count > 0 {
@@ -345,7 +394,7 @@ func updateUserFields(w http.ResponseWriter, userID primitive.ObjectID, req Upda
 			return
 		}
 		if err := updateField("users", userID, "email", user.Email, email, "user"); err != nil {
-		respond.ServerErrorWithText(w)
+			respond.ServerErrorWithText(w)
 			return
 		}
 	}
