@@ -20,6 +20,7 @@ import (
 type LoginRequest struct {
 	Email    string `json:"email"`
 	Password string `json:"password"`
+	RememberMe bool   `json:"rememberme"`
 }
 
 func generateToken(n int) (string, error) {
@@ -59,6 +60,7 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 
 	email := strings.ToLower(strings.TrimSpace(req.Email))
 	password := req.Password
+	rememberMe := req.RememberMe
 
 	attempt := models.LoginAttempt{
 		Email:     email,
@@ -99,13 +101,13 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
 	}
-
+	timeRememberMe := calculateMaxAge(rememberMe)
 	session := models.Session{
 		ID:        primitive.NewObjectID(),
 		UserID:    dbUser.ID,
 		Token:     token,
 		IssuedAt:  time.Now(),
-		ExpiresAt: time.Now().Add(365 * 24 * time.Hour),
+		ExpiresAt: time.Now().Add(time.Duration(timeRememberMe) * time.Hour),
 		Valid:     true,
 	}
 
@@ -118,11 +120,17 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 		Name:     "session_token",
 		Value:    token,
 		Path:     "/",
-		MaxAge:   365 * 24 * 60 * 60,
+		MaxAge:   timeRememberMe * 60 * 60,
 		Secure:   true,
 		HttpOnly: true,
 		SameSite: http.SameSiteStrictMode,
 	})
 
 	respond.OK(w, "Login_Success")
+}
+func calculateMaxAge(rememberMe bool) int {
+	if rememberMe {
+		return 365 * 24  // 365 days
+	}
+	return 24  // 1 day
 }

@@ -2,10 +2,13 @@
 
 <div class="flex-grow">
         <!-- Hero Section -->
-        <section class="py-16 w-full" style="background-color: #578FCA;">
+        <section class="py-16 w-full" style="background-color: #578fca">
                 <div class="max-w-7xl mx-auto px-4">
                         <div class="text-center text-white">
-                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight" x-text="window.Lang.t('Login_Title')">
+                                <h1
+                                        class="text-4xl md:text-5xl font-bold mb-4 tracking-tight"
+                                        x-text="window.Lang.t('Login_Title')"
+                                >
                                         LOGIN
                                 </h1>
                                 <p class="text-xl font-light leading-relaxed opacity-90">
@@ -16,22 +19,29 @@
         </section>
 
         <!-- Main Content -->
-        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 ">
+        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10">
                 <!-- Login Form -->
                 <section class="p-8">
                         <div class="bg-white rounded-lg shadow-md p-8">
                                 <div class="mb-8">
-                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Welcome Back</h2>
+                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">
+                                                Welcome Back
+                                        </h2>
                                         <p class="text-gray-600 mt-2">Sign in to your account to continue</p>
                                 </div>
-                                
+
                                 <form id="loginForm" x-data="loginForm()" @submit.prevent="submit" class="space-y-6">
                                         <!-- Login Credentials -->
                                         <div class="space-y-6">
                                                 <h3 class="text-lg font-semibold text-gray-900">Account Credentials</h3>
                                                 <div class="space-y-4">
                                                         <div class="input-group">
-                                                                <label for="email" class="block text-sm font-semibold text-gray-900 mb-2" x-text="window.Lang.t('Login_Email')">Email Address</label>
+                                                                <label
+                                                                        for="email"
+                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        x-text="window.Lang.t('Login_Email')"
+                                                                        >Email Address</label
+                                                                >
                                                                 <input
                                                                         id="email"
                                                                         name="email"
@@ -42,13 +52,28 @@
                                                                         x-model="email"
                                                                 />
                                                                 <div class="input-icon">
-                                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+                                                                        <svg
+                                                                                class="w-5 h-5"
+                                                                                fill="none"
+                                                                                stroke="currentColor"
+                                                                                viewBox="0 0 24 24"
+                                                                        >
+                                                                                <path
+                                                                                        stroke-linecap="round"
+                                                                                        stroke-linejoin="round"
+                                                                                        stroke-width="2"
+                                                                                        d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
+                                                                                />
                                                                         </svg>
                                                                 </div>
                                                         </div>
                                                         <div class="input-group">
-                                                                <label for="password" class="block text-sm font-semibold text-gray-900 mb-2" x-text="window.Lang.t('Login_Password')">Password</label>
+                                                                <label
+                                                                        for="password"
+                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        x-text="window.Lang.t('Login_Password')"
+                                                                        >Password</label
+                                                                >
                                                                 <input
                                                                         id="password"
                                                                         name="password"
@@ -60,8 +85,18 @@
                                                                         x-model="password"
                                                                 />
                                                                 <div class="input-icon">
-                                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                                                        <svg
+                                                                                class="w-5 h-5"
+                                                                                fill="none"
+                                                                                stroke="currentColor"
+                                                                                viewBox="0 0 24 24"
+                                                                        >
+                                                                                <path
+                                                                                        stroke-linecap="round"
+                                                                                        stroke-linejoin="round"
+                                                                                        stroke-width="2"
+                                                                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                                                                />
                                                                         </svg>
                                                                 </div>
                                                         </div>
@@ -69,27 +104,47 @@
                                         </div>
 
                                         <!-- Additional Options -->
-                                        <div class="bg-gray-50 rounded-lg p-6 border-l-4" style="border-left-color: #366E75;">
+                                        <div
+                                                class="bg-gray-50 rounded-lg p-6 border-l-4"
+                                                style="border-left-color: #366e75"
+                                        >
                                                 <div class="flex items-center justify-between">
                                                         <div class="flex items-center space-x-3">
                                                                 <input
                                                                         type="checkbox"
+                                                                        x-model="rememberme"
                                                                         id="remember"
                                                                         class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
                                                                 />
-                                                                <label for="remember" class="text-sm text-gray-700 cursor-pointer">
+                                                                <label
+                                                                        for="remember"
+                                                                        class="text-sm text-gray-700 cursor-pointer"
+                                                                >
                                                                         Remember me
                                                                 </label>
                                                         </div>
-                                                        <a href="/forgot-password" class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                                                        <a
+                                                                href="/forgot-password"
+                                                                class="text-sm text-blue-600 hover:text-blue-800 font-medium"
+                                                        >
                                                                 Forgot password?
                                                         </a>
                                                 </div>
                                         </div>
 
                                         <!-- Messages -->
-                                        <p x-show="successMessage" x-text="successMessage" class="p-4 bg-green-100 text-green-800 rounded-lg border border-green-200" x-cloak></p>
-                                        <p x-show="errorMessage" x-text="errorMessage" class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200" x-cloak></p>
+                                        <p
+                                                x-show="successMessage"
+                                                x-text="successMessage"
+                                                class="p-4 bg-green-100 text-green-800 rounded-lg border border-green-200"
+                                                x-cloak
+                                        ></p>
+                                        <p
+                                                x-show="errorMessage"
+                                                x-text="errorMessage"
+                                                class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200"
+                                                x-cloak
+                                        ></p>
 
                                         <!-- Submit Button -->
                                         <div class="flex flex-col space-y-4 pt-6">
@@ -99,19 +154,44 @@
                                                         class="w-full px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center justify-center space-x-2"
                                                         :class="{ 'pointer-events-none': loading }"
                                                 >
-                                                        <svg x-show="loading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        <svg
+                                                                x-show="loading"
+                                                                class="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                                                                xmlns="http://www.w3.org/2000/svg"
+                                                                fill="none"
+                                                                viewBox="0 0 24 24"
+                                                        >
+                                                                <circle
+                                                                        class="opacity-25"
+                                                                        cx="12"
+                                                                        cy="12"
+                                                                        r="10"
+                                                                        stroke="currentColor"
+                                                                        stroke-width="4"
+                                                                ></circle>
+                                                                <path
+                                                                        class="opacity-75"
+                                                                        fill="currentColor"
+                                                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                                                />
                                                         </svg>
-                                                        <span x-show="!loading" x-text="window.Lang.t('Login_Button')">SIGN IN</span>
-                                                        <span x-show="loading" x-text="window.Lang.t('Login_ButtonInProgress')">SIGNING IN...</span>
+                                                        <span x-show="!loading" x-text="window.Lang.t('Login_Button')"
+                                                                >SIGN IN</span
+                                                        >
+                                                        <span
+                                                                x-show="loading"
+                                                                x-text="window.Lang.t('Login_ButtonInProgress')"
+                                                                >SIGNING IN...</span
+                                                        >
                                                 </button>
-                                                
-                                                <!-- Register Link -->
+
                                                 <div class="text-center">
                                                         <p class="text-gray-600">
-                                                                Don't have an account? 
-                                                                <a href="/register" class="text-blue-600 hover:text-blue-800 font-medium">
+                                                                Don't have an account?
+                                                                <a
+                                                                        href="/register"
+                                                                        class="text-blue-600 hover:text-blue-800 font-medium"
+                                                                >
                                                                         Create one here
                                                                 </a>
                                                         </p>
@@ -124,91 +204,77 @@
 </div>
 
 <style>
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 30px #f9fafb inset !important;
-    -webkit-text-fill-color: #111827 !important;
-    transition: background-color 5000s ease-in-out 0s !important;
-    -webkit-transition: background-color 5000s ease-in-out 0s !important;
-    transition-delay: 0s !important;
-}
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+                -webkit-box-shadow: 0 0 0 30px #f9fafb inset !important;
+                -webkit-text-fill-color: #111827 !important;
+                transition: background-color 5000s ease-in-out 0s !important;
+                -webkit-transition: background-color 5000s ease-in-out 0s !important;
+                transition-delay: 0s !important;
+        }
 
-.input-group {
-    position: relative;
-}
+        .input-group {
+                position: relative;
+        }
 
-.input-group input {
-    transition: all 0.3s ease;
-    transform: translateY(0);
-}
+        .input-group input {
+                transition: all 0.3s ease;
+                transform: translateY(0);
+        }
 
-.input-group input:focus {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px -8px rgba(59, 130, 246, 0.15);
-    background-color: #ffffff !important;
-}
+        .input-group input:focus {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px -8px rgba(59, 130, 246, 0.15);
+                background-color: #ffffff !important;
+        }
 
-.input-group input:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px -4px rgba(107, 114, 128, 0.1);
-}
+        .input-group input:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px -4px rgba(107, 114, 128, 0.1);
+        }
 
-input::placeholder {
-    color: #9CA3AF !important;
-    opacity: 1 !important;
-    transition: all 0.3s ease !important;
-}
+        input::placeholder {
+                color: #9ca3af !important;
+                opacity: 1 !important;
+                transition: all 0.3s ease !important;
+        }
 
-input:focus::placeholder {
-    color: #6B7280 !important;
-    transform: translateY(-1px);
-    font-size: 0.9em;
-}
+        input:focus::placeholder {
+                color: #6b7280 !important;
+                transform: translateY(-1px);
+                font-size: 0.9em;
+        }
 
-input[type="email"]::placeholder,
-input[type="password"]::placeholder {
-    color: #9CA3AF !important;
-    opacity: 1 !important;
-    font-weight: 400;
-    transition: all 0.3s ease !important;
-}
+        .input-icon {
+                position: absolute;
+                right: 0.75rem;
+                top: 0;
+                bottom: 0;
+                width: 2rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+                color: #9ca3af;
+                pointer-events: none;
+        }
 
-input[type="email"]:focus::placeholder,
-input[type="password"]:focus::placeholder {
-    color: #6B7280 !important;
-    transform: translateY(-1px);
-    font-size: 0.9em;
-}
-
-.input-icon {
-    position: absolute;
-    right: 0.75rem;
-    top: 0;
-    bottom: 0;
-    width: 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-    color: #9CA3AF;
-    pointer-events: none;
-}
-
-.input-group:focus-within .input-icon {
-    color: #3B82F6;
-    transform: scale(1.1);
-}
+        .input-group:focus-within .input-icon {
+                color: #3b82f6;
+                transform: scale(1.1);
+        }
 </style>
 
 <script>
         function loginForm() {
-                const handler = window.useFormHandler('/api/login', 'POST', ['email', 'password']);
+                const handler = window.useFormHandler('/api/login', 'POST', ['email', 'password', 'rememberme']);
 
                 return {
                         email: '',
                         password: '',
+                        rememberme: false,
                         errorMessage: '',
                         successMessage: '',
                         loading: false,
@@ -228,6 +294,7 @@ input[type="password"]:focus::placeholder {
                                         await handler.handle({
                                                 email: this.email.trim().toLowerCase(),
                                                 password: this.password,
+                                                rememberme: this.rememberme,
                                         });
 
                                         this.errorMessage = handler.errorMessage;
