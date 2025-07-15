@@ -371,7 +371,7 @@
                                 'email',
                                 'roles',
                         ]),
-
+                        getGeneralInfoHandler: window.useFormHandler('/api/user/general', 'POST', ['id']),
                         passwordUpdateHandler: window.useFormHandler('/api/user/update/password', 'POST', [
                                 'id',
                                 'newPassword',
@@ -400,6 +400,20 @@
                                                 roles: p.roles,
                                         });
                                         this.errorMessage = '';
+
+                                        // Fetch general info after update
+                                        const response = await this.getGeneralInfoHandler.handle({ id: p.id });
+
+                                        // Update the main user list
+                                        const userIndex = this.users.findIndex((user) => user.id === p.id);
+                                        if (userIndex !== -1) {
+                                                this.users[userIndex].firstName = response.firstName;
+                                                this.users[userIndex].surname = response.surname;
+                                                //Consider updating other directly viewable properties too
+                                        }
+
+                                        // Refetch the full profile.
+                                        this.loadFullProfile(p.id);
                                 } catch (_) {
                                         this.errorMessage = window.Lang.t('Generic_Error_Server');
                                 }

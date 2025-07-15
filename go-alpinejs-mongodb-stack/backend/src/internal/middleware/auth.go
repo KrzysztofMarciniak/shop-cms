@@ -84,3 +84,15 @@ func UserHasPermission(ctx context.Context, perm string) bool {
 	}
 	return false
 }
+func UserHasRole(ctx context.Context, roleName string) bool {
+	user := GetCurrentUser(ctx)
+	if user == nil {
+		return false
+	}
+	for _, r := range user.Roles {
+		if r == roleName {
+			return true
+		}
+	}
+	return false
+}

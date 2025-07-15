@@ -83,8 +83,28 @@
                         </svg>
                         Contact
                 </a>
+                <a href='/admin/dashboard' @click='close' x-show='AmIAdmin' class='menu-link flex items-center'>
+                        <svg
+                                data-slot='icon'
+                                aria-hidden='true'
+                                fill='none'
+                                stroke-width='1.5'
+                                stroke='currentColor'
+                                viewBox='0 0 24 24'
+                                xmlns='http://www.w3.org/2000/svg'
+                                class='menu-icon'
+                        >
+                                <path
+                                        d='M4.745 3A23.933 23.933 0 0 0 3 12c0 3.183.62 6.22 1.745 9M19.5 3c.967 2.78 1.5 5.817 1.5 9s-.533 6.22-1.5 9M8.25 8.885l1.444-.89a.75.75 0 0 1 1.105.402l2.402 7.206a.75.75 0 0 0 1.104.401l1.445-.889m-8.25.75.213.09a1.687 1.687 0 0 0 2.062-.617l4.45-6.676a1.688 1.688 0 0 1 2.062-.618l.213.09'
+                                        stroke-linecap='round'
+                                        stroke-linejoin='round'
+                                ></path>
+                        </svg>
+                        Admin Dashboard
+                </a>
 
-                <a href='/profile' @click='close' class='menu-link flex items-center'>
+                <a href='/profile' x-show='isLoggedIn' @click='close' class='menu-link flex items-center'>
+
                         <svg class='menu-icon' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
                                 <path
                                         stroke-linecap='round'
@@ -289,14 +309,17 @@
                 </div>
         </div>
 </nav>
-
 <script>
         function navbar() { return { openSecurity: false, open: false, openLang: false, status: "loading", isLoggedIn:
-        false, get statusLabel() { return { ok: "Healthy", error: "Unhealthy", loading: "Loading..." }[this.status]; },
-        toggle() { this.open = !this.open; }, close() { this.open = false; this.openLang = false;
-        this.enablePageScroll(); }, disablePageScroll() { document.body.style.overflow = 'hidden'; }, enablePageScroll()
-        { document.body.style.overflow = 'auto'; }, async init() { try { const health = await fetch("/api/health");
-        this.status = health.ok ? "ok" : "error"; const session = await fetch("/api/session"); this.isLoggedIn =
-        session.ok; } catch { this.status = "error"; } }, setLang(lang) { document.cookie = `lang=${lang}; path=/;
-        max-age=31536000; SameSite=Lax`; location.reload(); }, }; }
+        false, AmIAdmin: false, get statusLabel() { return { ok: "Healthy", error: "Unhealthy", loading: "Loading..."
+        }[this.status]; }, toggle() { this.open = !this.open; }, close() { this.open = false; this.openLang = false;
+        this.enablePageScroll(); }, disablePageScroll() { document.body.style.overflow = "hidden"; }, enablePageScroll()
+        { document.body.style.overflow = "auto"; }, async checkAdmin() { try { const res = await fetch("/api/role", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: "admin" }), });
+        this.AmIAdmin = res.ok; } catch { this.AmIAdmin = false; } }, async init() { try { const health = await
+        fetch("/api/health"); this.status = health.ok ? "ok" : "error"; const session = await fetch("/api/session");
+        this.isLoggedIn = session.ok; if (this.isLoggedIn) { await this.checkAdmin(); } } catch { this.status = "error";
+        } }, setLang(lang) { document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
+        location.reload(); }, }; }
+
 </script>

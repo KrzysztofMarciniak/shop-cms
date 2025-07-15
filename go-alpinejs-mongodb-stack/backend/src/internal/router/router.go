@@ -29,6 +29,7 @@ func SetupRoutes() http.Handler {
 
 	// Protected subrouter
 	protected := http.NewServeMux()
+	protected.HandleFunc("/role", session.RoleCheckHandler)
 	protected.HandleFunc("/session", session.SessionStatus)
 	protected.HandleFunc("/sessions/list", session.ListSessionsHandler)
 	protected.HandleFunc("/sessions/revoke", session.RevokeSessionHandler)
@@ -40,6 +41,7 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/users", user.ListUsersHandler)
 	protected.HandleFunc("/user", user.ShowFullProfileUserHandler)
 	protected.HandleFunc("/user/general", user.FetchUserInfoHandler)
+	protected.HandleFunc("/user/roles", user.FetchUserInfoHandler)
 	protected.HandleFunc("/user/update/general", user.AdminUpdateUserHandler)
 	protected.HandleFunc("/user/update/password", user.AdminUpdateUserPasswordHandler)
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)
