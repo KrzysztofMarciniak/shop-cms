@@ -215,9 +215,7 @@ func ListUsersHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	hasFull := middleware.UserHasPermission(r.Context(), "user:view:full")
-	hasBasic := middleware.UserHasPermission(r.Context(), "user:view:basic")
-	if !hasFull && !hasBasic {
+	if !middleware.UserHasPermission(r.Context(), "user:view:basic") {
 		respond.UnauthorizedWithText(w)
 		return
 	}
@@ -253,39 +251,93 @@ func ListUsersHandler(w http.ResponseWriter, r *http.Request) {
 		Surname   string             `json:"surname"`
 	}
 
-	type fullUser struct {
-		ID            primitive.ObjectID `json:"id"`
-		FirstName     string             `json:"firstName"`
-		Surname       string             `json:"surname"`
-		Email         string             `json:"email"`
-		EmailVerified bool               `json:"emailVerified"`
-		CreatedAt     time.Time          `json:"createdAt"`
-		Roles         []string           `json:"roles"`
+	resp := make([]basicUser, len(users))
+	for i, u := range users {
+		resp[i] = basicUser{
+			ID:        u.ID,
+			FirstName: u.FirstName,
+			Surname:   u.Surname,
+		}
 	}
 
-	var resp interface{}
-	if hasFull {
-		resp = make([]fullUser, len(users))
-		for i, u := range users {
-			resp.([]fullUser)[i] = fullUser{
-				ID:            u.ID,
-				FirstName:     u.FirstName,
-				Surname:       u.Surname,
-				Email:         u.Email,
-				EmailVerified: u.EmailVerified,
-				CreatedAt:     u.CreatedAt,
-				Roles:         u.Roles,
-			}
-		}
-	} else {
-		resp = make([]basicUser, len(users))
-		for i, u := range users {
-			resp.([]basicUser)[i] = basicUser{
-				ID:        u.ID,
-				FirstName: u.FirstName,
-				Surname:   u.Surname,
-			}
-		}
+	respond.JSON(w, http.StatusOK, resp)
+}
+
+func ShowFullProfileUserHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
+		return
 	}
+
+	if !middleware.UserHasPermission(r.Context(), "user:view:full") {
+		respond.UnauthorizedWithText(w)
+		return
+	}
+
+	type Req struct {
+		ID string `json:"id"`
+	}
+	var req Req
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
+		return
+	}
+
+	userID, err := primitive.ObjectIDFromHex(req.ID)
+	if err != nil {
+		respond.BadRequest(w, "Generic_Error_InvalidID")
+		return
+	}
+
+	user, err := db.FindOneDecodedIn[models.User]("users", bson.M{"_id": userID})
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	sessions, err := db.FindManyDecodedIn[models.Session](
+		"sessions",
+		bson.M{"userId": userID},
+		options.Find().SetSort(bson.D{{Key: "issuedAt", Value: -1}}),
+	)
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	loginAttempts, err := db.FindManyDecodedIn[models.LoginAttempt](
+		"logins",
+		bson.M{"userId": userID},
+		options.Find().SetSort(bson.D{{Key: "timestamp", Value: -1}}).SetLimit(100),
+	)
+	if err != nil {
+		respond.ServerError(w, "Generic_Error_Server")
+		return
+	}
+
+	type fullUser struct {
+		ID            primitive.ObjectID    `json:"id"`
+		FirstName     string                `json:"firstName"`
+		Surname       string                `json:"surname"`
+		Email         string                `json:"email"`
+		EmailVerified bool                  `json:"emailVerified"`
+		CreatedAt     time.Time             `json:"createdAt"`
+		Roles         []string              `json:"roles"`
+		Sessions      []models.Session      `json:"sessions,omitempty"`
+		LoginAttempts []models.LoginAttempt `json:"loginAttempts,omitempty"`
+	}
+
+	resp := fullUser{
+		ID:            user.ID,
+		FirstName:     user.FirstName,
+		Surname:       user.Surname,
+		Email:         user.Email,
+		EmailVerified: user.EmailVerified,
+		CreatedAt:     user.CreatedAt,
+		Roles:         user.Roles,
+		Sessions:      sessions,
+		LoginAttempts: loginAttempts,
+	}
+
 	respond.JSON(w, http.StatusOK, resp)
 }

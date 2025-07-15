@@ -44,7 +44,8 @@
                                         <template x-for="u in users" :key="u.id">
                                                 <tr>
                                                         <td
-                                                                class="border border-gray-300 px-3 py-1 text-xs font-mono"
+                                                                class="border border-gray-300 px-3 py-1 text-xs font-mono cursor-pointer text-blue-600 underline"
+                                                                @click="loadFullProfile(u.id)"
                                                                 x-text="u.id"
                                                         ></td>
                                                         <td
@@ -87,6 +88,194 @@
                                         <span x-text="window.Lang.t('Pagination_Next')"></span>
                                 </button>
                         </div>
+
+                        <!-- Full profile modal -->
+                        <template x-if="fullProfile">
+                                <div
+                                        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4"
+                                        @click.self="fullProfile = null"
+                                >
+                                        <div class="bg-white rounded p-6 max-w-3xl w-full max-h-[80vh] overflow-auto">
+                                                <h2
+                                                        class="text-2xl font-bold mb-4"
+                                                        x-text="fullProfile.firstName + ' ' + fullProfile.surname"
+                                                ></h2>
+                                                <p><strong>ID:</strong> <span x-text="fullProfile.id"></span></p>
+                                                <p><strong>Email:</strong> <span x-text="fullProfile.email"></span></p>
+                                                <p>
+                                                        <strong>Email Verified:</strong>
+                                                        <span x-text="fullProfile.emailVerified ? 'Yes' : 'No'"></span>
+                                                </p>
+                                                <p>
+                                                        <strong>Created At:</strong>
+                                                        <span x-text="formatDate(fullProfile.createdAt)"></span>
+                                                </p>
+                                                <p>
+                                                        <strong>Roles:</strong>
+                                                        <span
+                                                                x-text="fullProfile.roles ? fullProfile.roles.join(', ') : ''"
+                                                        ></span>
+                                                </p>
+
+                                                <section class="mt-6">
+                                                        <h3 class="text-xl font-semibold mb-2">Sessions</h3>
+                                                        <template
+                                                                x-if="fullProfile.sessions && fullProfile.sessions.length"
+                                                        >
+                                                                <table
+                                                                        class="w-full border-collapse border border-gray-300 mb-4"
+                                                                >
+                                                                        <thead>
+                                                                                <tr class="bg-gray-100">
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                ID
+                                                                                        </th>
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                Token
+                                                                                        </th>
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                Issued At
+                                                                                        </th>
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                Expires At
+                                                                                        </th>
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                Valid
+                                                                                        </th>
+                                                                                </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                                <template
+                                                                                        x-for="s in fullProfile.sessions"
+                                                                                        :key="s.id"
+                                                                                >
+                                                                                        <tr>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1 text-xs font-mono"
+                                                                                                        x-text="s.id"
+                                                                                                ></td>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1 text-xs font-mono truncate max-w-xs"
+                                                                                                        x-text="s.token"
+                                                                                                ></td>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1"
+                                                                                                        x-text="formatDate(s.issuedAt)"
+                                                                                                ></td>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1"
+                                                                                                        x-text="formatDate(s.expiresAt)"
+                                                                                                ></td>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1"
+                                                                                                        x-text="s.valid ? 'Yes' : 'No'"
+                                                                                                ></td>
+                                                                                        </tr>
+                                                                                </template>
+                                                                        </tbody>
+                                                                </table>
+                                                        </template>
+                                                        <template
+                                                                x-if="!fullProfile.sessions || fullProfile.sessions.length === 0"
+                                                        >
+                                                                <p>No sessions available.</p>
+                                                        </template>
+                                                </section>
+
+                                                <section>
+                                                        <h3 class="text-xl font-semibold mb-2">Login Attempts</h3>
+                                                        <template
+                                                                x-if="fullProfile.loginAttempts && fullProfile.loginAttempts.length"
+                                                        >
+                                                                <table
+                                                                        class="w-full border-collapse border border-gray-300"
+                                                                >
+                                                                        <thead>
+                                                                                <tr class="bg-gray-100">
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                ID
+                                                                                        </th>
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                Success
+                                                                                        </th>
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                IP
+                                                                                        </th>
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                User Agent
+                                                                                        </th>
+                                                                                        <th
+                                                                                                class="border border-gray-300 px-2 py-1"
+                                                                                        >
+                                                                                                Timestamp
+                                                                                        </th>
+                                                                                </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                                <template
+                                                                                        x-for="la in fullProfile.loginAttempts"
+                                                                                        :key="la.id"
+                                                                                >
+                                                                                        <tr>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1 text-xs font-mono"
+                                                                                                        x-text="la.id"
+                                                                                                ></td>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1"
+                                                                                                        x-text="la.success ? 'Yes' : 'No'"
+                                                                                                ></td>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1"
+                                                                                                        x-text="la.ip"
+                                                                                                ></td>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1 truncate max-w-xs"
+                                                                                                        x-text="la.userAgent"
+                                                                                                ></td>
+                                                                                                <td
+                                                                                                        class="border border-gray-300 px-2 py-1"
+                                                                                                        x-text="formatDate(la.timestamp)"
+                                                                                                ></td>
+                                                                                        </tr>
+                                                                                </template>
+                                                                        </tbody>
+                                                                </table>
+                                                        </template>
+                                                        <template
+                                                                x-if="!fullProfile.loginAttempts || fullProfile.loginAttempts.length === 0"
+                                                        >
+                                                                <p>No login attempts available.</p>
+                                                        </template>
+                                                </section>
+
+                                                <button
+                                                        @click="fullProfile = null"
+                                                        class="mt-4 bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
+                                                >
+                                                        Close
+                                                </button>
+                                        </div>
+                                </div>
+                        </template>
                 </div>
         </section>
 </main>
@@ -100,8 +289,10 @@
                         hasFull: false,
                         loading: false,
                         errorMessage: '',
+                        fullProfile: null,
 
                         formHandler: window.useFormHandler('/api/users', 'POST', ['page']),
+                        fullProfileHandler: window.useFormHandler('/api/user', 'POST', ['id']),
 
                         async fetchUsers() {
                                 this.loading = true;
@@ -112,6 +303,46 @@
                                         this.hasFull = this.users.length > 0 && 'email' in this.users[0];
                                 } catch (e) {
                                         this.users = [];
+                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
+                                } finally {
+                                        this.loading = false;
+                                }
+                        },
+
+                        async loadFullProfile(id) {
+                                this.loading = true;
+                                this.errorMessage = '';
+                                try {
+                                        const data = await this.fullProfileHandler.handle({ id });
+
+                                        // Normalize keys for sessions and loginAttempts
+                                        if (data.sessions) {
+                                                data.sessions = data.sessions.map((s) => ({
+                                                        id: s.ID,
+                                                        userId: s.UserID,
+                                                        token: s.Token,
+                                                        issuedAt: s.IssuedAt,
+                                                        expiresAt: s.ExpiresAt,
+                                                        valid: s.Valid,
+                                                }));
+                                        }
+
+                                        if (data.loginAttempts) {
+                                                data.loginAttempts = data.loginAttempts.map((la) => ({
+                                                        id: la.ID,
+                                                        userId: la.UserID,
+                                                        email: la.Email,
+                                                        success: la.Success,
+                                                        ip: la.IP,
+                                                        userAgent: la.UserAgent,
+                                                        timestamp: la.Timestamp,
+                                                }));
+                                        }
+
+                                        this.fullProfile = data;
+                                } catch (e) {
+                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
+                                        this.fullProfile = null;
                                 } finally {
                                         this.loading = false;
                                 }
@@ -121,6 +352,10 @@
                                 if (newPage < 1) return;
                                 this.page = newPage;
                                 this.fetchUsers();
+                        },
+
+                        formatDate(ts) {
+                                return ts ? new Date(ts).toLocaleString('en-GB', { hour12: false }) : '';
                         },
 
                         init() {

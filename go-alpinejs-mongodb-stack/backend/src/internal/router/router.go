@@ -38,6 +38,7 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/profile/update/history", user.GetCurrentUserHistoryChangeHandler)
 	protected.HandleFunc("/profile", user.GetCurrentUserHandler)
 	protected.HandleFunc("/users", user.ListUsersHandler)
+	protected.HandleFunc("/user", user.ShowFullProfileUserHandler)
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)
 	mux.Handle("/", protectedHandler)
 
