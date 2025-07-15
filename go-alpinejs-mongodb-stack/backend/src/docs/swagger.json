@@ -470,6 +470,9 @@
                 },
                 "password": {
                     "type": "string"
+                },
+                "rememberme": {
+                    "type": "boolean"
                 }
             }
         },

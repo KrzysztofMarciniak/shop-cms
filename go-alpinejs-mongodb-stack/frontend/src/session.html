@@ -1,108 +1,149 @@
 {{> head }} {{> header }}
 
-<main class="max-w-md mx-auto py-8 px-4 bg-white shadow-md rounded mt-6" x-data="sessionManager()">
-        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang.t('SessionList_Title')"></h1>
-
-        <form @submit.prevent="submit" class="space-y-4">
-                <div>
-                        <label
-                                for="after"
-                                class="block font-medium"
-                                x-text="window.Lang.t('SessionList_After')"
-                        ></label>
-                        <input
-                                type="datetime-local"
-                                id="after"
-                                name="after"
-                                x-model="after"
-                                :max="maxDate"
-                                class="border rounded px-3 py-2 w-full"
-                        />
+<div class="flex-grow">
+        <!-- Hero Section -->
+        <section class="py-16 w-full" style="background-color: #578FCA;">
+                <div class="max-w-7xl mx-auto px-4">
+                        <div class="text-center text-white">
+                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight" x-text="window.Lang.t('SessionList_Title')">
+                                        SESSION MANAGEMENT
+                                </h1>
+                                <p class="text-xl font-light leading-relaxed opacity-90">
+                                        Manage your active sessions and security settings
+                                </p>
+                        </div>
                 </div>
+        </section>
 
-                <div>
-                        <label
-                                for="limit"
-                                class="block font-medium"
-                                x-text="window.Lang.t('SessionList_Limit')"
-                        ></label>
-                        <input
-                                type="number"
-                                id="limit"
-                                name="limit"
-                                min="1"
-                                max="100"
-                                x-model.number="limit"
-                                class="border rounded px-3 py-2 w-20"
-                        />
-                </div>
+        <!-- Main Content -->
+        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10" style="background-color: #3770F5;">
+                <!-- Session Management -->
+                <section class="p-8" x-data="sessionManager()">
+                        <div class="bg-white rounded-lg shadow-md p-8">
+                                <div class="mb-8">
+                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Active Sessions</h2>
+                                        <p class="text-gray-600 mt-2">View and manage your active login sessions</p>
+                                </div>
 
-                <p x-show="successMessage" class="success-message" x-text="window.Lang.t(successMessage)"></p>
-                <p x-show="errorMessage" class="error-message" x-text="window.Lang.t(errorMessage)"></p>
-
-                <button
-                        type="submit"
-                        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-                        :disabled="loading"
-                        :class="{ 'pointer-events-none': loading }"
-                >
-                        <span x-show="!loading" x-text="window.Lang.t('SessionList_Load_Button')"></span>
-                        <span x-show="loading" x-text="window.Lang.t('Generic_Load_ButtonInProgress')"></span>
-                </button>
-        </form>
-
-        <template x-if="records.length">
-                <section class="mt-6">
-                        <ul class="divide-y">
-                                <template x-for="rec in records" :key="rec.id">
-                                        <li class="py-2">
-                                                <div class="flex justify-between items-center">
+                                <form @submit.prevent="submit" class="space-y-6">
+                                        <!-- Search Parameters -->
+                                        <div class="space-y-6">
+                                                <h3 class="text-lg font-semibold text-gray-900">Search Parameters</h3>
+                                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                         <div>
-                                                                <strong
-                                                                        :class="rec.valid ? 'text-green-700' : 'text-red-700'"
-                                                                >
-                                                                        <template x-if="rec.isCurrent">
-                                                                                <a
-                                                                                        @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload())"
-                                                                                        class="underline cursor-pointer"
-                                                                                        style="transition: color 0.2s"
-                                                                                        @mouseenter="event.target.style.color = 'blue'"
-                                                                                        @mouseleave="event.target.style.color = ''"
-                                                                                        x-text="window.Lang.t(rec.isCurrent && rec.valid ? 'SessionList_Current_Valid' : 'SessionList_Current_Invalid')"
-                                                                                ></a>
-                                                                        </template>
-                                                                        <template x-if="!rec.isCurrent">
-                                                                                <span
-                                                                                        x-text="rec.valid ? window.Lang.t('SessionList_Valid') : window.Lang.t('SessionList_Invalid')"
-                                                                                ></span>
-                                                                        </template>
-                                                                </strong>
-                                                                <span
-                                                                        class="text-gray-600 ml-2"
-                                                                        x-text="formatDate(rec.issuedAt)"
-                                                                ></span>
+                                                                <label for="after" class="block text-sm font-semibold text-gray-900 mb-2" x-text="window.Lang.t('SessionList_After')">After Date</label>
+                                                                <input
+                                                                        type="datetime-local"
+                                                                        id="after"
+                                                                        name="after"
+                                                                        x-model="after"
+                                                                        :max="maxDate"
+                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                                                />
                                                         </div>
-                                                        <button
-                                                                @click="revokeSession(rec.id)"
-                                                                class="text-red-600 hover:underline text-sm"
-                                                                x-show="rec.valid && !rec.isCurrent"
-                                                        >
-                                                                <span
-                                                                        x-text="window.Lang.t('SessionList_Revoke_Button')"
-                                                                ></span>
-                                                        </button>
+                                                        <div>
+                                                                <label for="limit" class="block text-sm font-semibold text-gray-900 mb-2" x-text="window.Lang.t('SessionList_Limit')">Limit</label>
+                                                                <input
+                                                                        type="number"
+                                                                        id="limit"
+                                                                        name="limit"
+                                                                        min="1"
+                                                                        max="100"
+                                                                        x-model.number="limit"
+                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                                                        placeholder="Number of sessions (1-100)"
+                                                                />
+                                                        </div>
                                                 </div>
-                                                <div class="text-sm text-gray-500">
-                                                        <span
-                                                                x-text="window.Lang.t('SessionList_Expiry') + formatDate(rec.expiresAt)"
-                                                        ></span>
+                                        </div>
+
+                                        <!-- Messages -->
+                                        <p x-show="successMessage" x-text="window.Lang.t(successMessage)" class="p-3 bg-green-100 text-green-800 rounded-lg" x-cloak></p>
+                                        <p x-show="errorMessage" x-text="window.Lang.t(errorMessage)" class="p-3 bg-red-100 text-red-800 rounded-lg" x-cloak></p>
+
+                                        <!-- Submit Button -->
+                                        <div class="flex justify-end pt-6">
+                                                <button
+                                                        type="submit"
+                                                        :disabled="loading"
+                                                        class="px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2"
+                                                        :class="{ 'pointer-events-none': loading }"
+                                                >
+                                                        <svg x-show="loading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                        </svg>
+                                                        <span x-show="!loading" x-text="window.Lang.t('SessionList_Load_Button')">LOAD SESSIONS</span>
+                                                        <span x-show="loading" x-text="window.Lang.t('Generic_Load_ButtonInProgress')">LOADING...</span>
+                                                </button>
+                                        </div>
+                                </form>
+
+                                <!-- Session Results -->
+                                <template x-if="records.length">
+                                        <div class="mt-8">
+                                                <div class="bg-gray-50 rounded-lg p-6 border-l-4" style="border-left-color: #366E75;">
+                                                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Session List</h3>
+                                                        <div class="space-y-4">
+                                                                <template x-for="rec in records" :key="rec.id">
+                                                                        <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                                                                                <div class="flex items-center justify-between mb-3">
+                                                                                        <div class="flex items-center space-x-3">
+                                                                                                <div class="flex-shrink-0">
+                                                                                                        <div :class="rec.valid ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium">
+                                                                                                                <template x-if="rec.isCurrent">
+                                                                                                                        <span class="flex items-center">
+                                                                                                                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                                                                                                        <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                                                                                                                                </svg>
+                                                                                                                                <span x-text="window.Lang.t(rec.valid ? 'SessionList_Current_Valid' : 'SessionList_Current_Invalid')"></span>
+                                                                                                                        </span>
+                                                                                                                </template>
+                                                                                                                <template x-if="!rec.isCurrent">
+                                                                                                                        <span x-text="rec.valid ? window.Lang.t('SessionList_Valid') : window.Lang.t('SessionList_Invalid')"></span>
+                                                                                                                </template>
+                                                                                                        </div>
+                                                                                                </div>
+                                                                                                <div class="text-sm font-medium text-gray-900">
+                                                                                                        <span class="text-gray-500">Issued:</span>
+                                                                                                        <span x-text="formatDate(rec.issuedAt)"></span>
+                                                                                                </div>
+                                                                                        </div>
+                                                                                        <div class="flex items-center space-x-2">
+                                                                                                <template x-if="rec.isCurrent">
+                                                                                                        <button
+                                                                                                                @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload())"
+                                                                                                                class="px-3 py-1 text-xs font-medium text-blue-600 bg-blue-100 rounded-full hover:bg-blue-200 transition-colors"
+                                                                                                        >
+                                                                                                                Logout
+                                                                                                        </button>
+                                                                                                </template>
+                                                                                                <template x-if="rec.valid && !rec.isCurrent">
+                                                                                                        <button
+                                                                                                                @click="revokeSession(rec.id)"
+                                                                                                                class="px-3 py-1 text-xs font-medium text-red-600 bg-red-100 rounded-full hover:bg-red-200 transition-colors"
+                                                                                                        >
+                                                                                                                <span x-text="window.Lang.t('SessionList_Revoke_Button')">Revoke</span>
+                                                                                                        </button>
+                                                                                                </template>
+                                                                                        </div>
+                                                                                </div>
+                                                                                <div class="text-sm text-gray-600">
+                                                                                        <div class="flex items-center justify-between">
+                                                                                                <span class="font-medium">Expires:</span>
+                                                                                                <span x-text="formatDate(rec.expiresAt)"></span>
+                                                                                        </div>
+                                                                                </div>
+                                                                        </div>
+                                                                </template>
+                                                        </div>
                                                 </div>
-                                        </li>
+                                        </div>
                                 </template>
-                        </ul>
+                        </div>
                 </section>
-        </template>
-</main>
+        </main>
+</div>
 
 <script>
         function sessionManager() {

@@ -481,6 +481,9 @@ const docTemplate = `{
                 },
                 "password": {
                     "type": "string"
+                },
+                "rememberme": {
+                    "type": "boolean"
                 }
             }
         },
