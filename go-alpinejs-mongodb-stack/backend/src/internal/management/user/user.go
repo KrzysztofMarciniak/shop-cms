@@ -179,7 +179,7 @@ func GetCurrentUserHandler(w http.ResponseWriter, r *http.Request) {
 		Email         string             `json:"email"`
 		EmailVerified bool               `json:"emailVerified"`
 		CreatedAt     time.Time          `json:"createdAt"`
-	Roles         []string           `bson:"roles"` // e.g. ["admin", "verified_email"]
+		Roles         []string           `bson:"roles"` // e.g. ["admin", "verified_email"]
 	}{
 		ID:            user.ID,
 		FirstName:     user.FirstName,
@@ -210,23 +210,36 @@ func GetCurrentUserHistoryChangeHandler(w http.ResponseWriter, r *http.Request) 
 	respond.JSON(w, http.StatusOK, history)
 }
 func ListUsersHandler(w http.ResponseWriter, r *http.Request) {
-	user := middleware.GetCurrentUser(r.Context())
-	if user == nil {
-		respond.UnauthorizedWithText(w)
+	if r.Method != http.MethodPost {
+		respond.MethodNotAllowed(w, "Generic_Error_MethodNotAllowed")
 		return
 	}
 
-	// Check permission: user:view:full OR user:view:basic
 	hasFull := middleware.UserHasPermission(r.Context(), "user:view:full")
 	hasBasic := middleware.UserHasPermission(r.Context(), "user:view:basic")
-
 	if !hasFull && !hasBasic {
 		respond.UnauthorizedWithText(w)
 		return
 	}
 
+	type PageRequest struct {
+		Page int `json:"page"`
+	}
+
+	page := 1
+	var req PageRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err == nil && req.Page > 0 {
+		page = req.Page
+	}
+
+	limit := int64(50)
+	skip := int64((page - 1) * int(limit))
+
 	filter := bson.M{}
-	opts := options.Find().SetLimit(100).SetSort(bson.D{{Key: "createdAt", Value: -1}})
+	opts := options.Find().
+		SetLimit(limit).
+		SetSkip(skip).
+		SetSort(bson.D{{Key: "createdAt", Value: -1}})
 
 	users, err := db.FindManyDecodedIn[models.User]("users", filter, opts)
 	if err != nil {
@@ -274,6 +287,5 @@ func ListUsersHandler(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-
 	respond.JSON(w, http.StatusOK, resp)
 }

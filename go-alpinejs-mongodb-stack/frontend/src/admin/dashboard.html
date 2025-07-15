@@ -1,0 +1,133 @@
+{{> head }} {{> header }}
+
+<main class="max-w-4xl mx-auto py-8 px-4 bg-white shadow-md rounded mt-6" x-data="adminDashboard()">
+        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang.t('AdminDashboard_Title')"></h1>
+
+        <section>
+                <p x-text="window.Lang.t('AdminDashboard_Welcome')"></p>
+
+                <div class="mt-6">
+                        <h2 class="text-xl font-semibold mb-2" x-text="window.Lang.t('UserList_Title')"></h2>
+
+                        <template x-if="loading">
+                                <p x-text="window.Lang.t('Generic_Loading')"></p>
+                        </template>
+                        <template x-if="errorMessage">
+                                <p class="text-red-600" x-text="errorMessage"></p>
+                        </template>
+
+                        <table class="w-full border-collapse border border-gray-300" x-show="users.length > 0">
+                                <thead>
+                                        <tr class="bg-gray-100">
+                                                <th class="border border-gray-300 px-3 py-1 text-left">ID</th>
+                                                <th
+                                                        class="border border-gray-300 px-3 py-1 text-left"
+                                                        x-text="window.Lang.t('User_FirstName')"
+                                                ></th>
+                                                <th
+                                                        class="border border-gray-300 px-3 py-1 text-left"
+                                                        x-text="window.Lang.t('User_Surname')"
+                                                ></th>
+                                                <th
+                                                        class="border border-gray-300 px-3 py-1 text-left"
+                                                        x-show="hasFull"
+                                                        x-text="window.Lang.t('User_Email')"
+                                                ></th>
+                                                <th
+                                                        class="border border-gray-300 px-3 py-1 text-left"
+                                                        x-show="hasFull"
+                                                        x-text="window.Lang.t('User_Roles')"
+                                                ></th>
+                                        </tr>
+                                </thead>
+                                <tbody>
+                                        <template x-for="u in users" :key="u.id">
+                                                <tr>
+                                                        <td
+                                                                class="border border-gray-300 px-3 py-1 text-xs font-mono"
+                                                                x-text="u.id"
+                                                        ></td>
+                                                        <td
+                                                                class="border border-gray-300 px-3 py-1"
+                                                                x-text="u.firstName"
+                                                        ></td>
+                                                        <td
+                                                                class="border border-gray-300 px-3 py-1"
+                                                                x-text="u.surname"
+                                                        ></td>
+                                                        <td
+                                                                class="border border-gray-300 px-3 py-1"
+                                                                x-show="hasFull"
+                                                                x-text="u.email"
+                                                        ></td>
+                                                        <td
+                                                                class="border border-gray-300 px-3 py-1"
+                                                                x-show="hasFull"
+                                                                x-text="u.roles ? u.roles.join(', ') : ''"
+                                                        ></td>
+                                                </tr>
+                                        </template>
+                                </tbody>
+                        </table>
+
+                        <div class="mt-4 flex justify-between items-center">
+                                <button
+                                        @click="changePage(page - 1)"
+                                        :disabled="page === 1"
+                                        class="px-3 py-1 bg-gray-300 rounded disabled:opacity-50"
+                                >
+                                        <span x-text="window.Lang.t('Pagination_Previous')"></span>
+                                </button>
+                                <span x-text="page"></span>
+                                <button
+                                        @click="changePage(page + 1)"
+                                        :disabled="users.length < limit"
+                                        class="px-3 py-1 bg-gray-300 rounded disabled:opacity-50"
+                                >
+                                        <span x-text="window.Lang.t('Pagination_Next')"></span>
+                                </button>
+                        </div>
+                </div>
+        </section>
+</main>
+
+<script>
+        function adminDashboard() {
+                return {
+                        users: [],
+                        page: 1,
+                        limit: 50,
+                        hasFull: false,
+                        loading: false,
+                        errorMessage: '',
+
+                        formHandler: window.useFormHandler('/api/users', 'POST', ['page']),
+
+                        async fetchUsers() {
+                                this.loading = true;
+                                this.errorMessage = '';
+                                try {
+                                        const data = await this.formHandler.handle({ page: this.page });
+                                        this.users = data;
+                                        this.hasFull = this.users.length > 0 && 'email' in this.users[0];
+                                } catch (e) {
+                                        this.users = [];
+                                } finally {
+                                        this.loading = false;
+                                }
+                        },
+
+                        changePage(newPage) {
+                                if (newPage < 1) return;
+                                this.page = newPage;
+                                this.fetchUsers();
+                        },
+
+                        init() {
+                                this.fetchUsers();
+                        },
+                };
+        }
+</script>
+
+{{> footer }}
