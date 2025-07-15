@@ -16,6 +16,8 @@ definitions:
         type: string
       password:
         type: string
+      rememberme:
+        type: boolean
     type: object
   register.RegisterRequest:
     properties:
