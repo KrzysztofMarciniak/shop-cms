@@ -1,5 +1,4 @@
 package startup
-
 import (
 	"backend/src/internal/models"
 	"context"

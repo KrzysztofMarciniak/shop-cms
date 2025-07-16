@@ -9,6 +9,7 @@ import (
 	"backend/src/internal/login"
 	"backend/src/internal/logout"
 	"backend/src/internal/management/user"
+	"backend/src/internal/management/role"
 	"backend/src/internal/middleware"
 	"backend/src/internal/register"
 	"backend/src/internal/session"
@@ -44,6 +45,8 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/user/roles", user.FetchUserInfoHandler)
 	protected.HandleFunc("/user/update/general", user.AdminUpdateUserHandler)
 	protected.HandleFunc("/user/update/password", user.AdminUpdateUserPasswordHandler)
+
+	protected.HandleFunc("/roles", role.GetAllRoles)
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)
 	mux.Handle("/", protectedHandler)
 

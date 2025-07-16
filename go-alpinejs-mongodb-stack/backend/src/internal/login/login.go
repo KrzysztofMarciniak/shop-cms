@@ -90,11 +90,10 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	dbUser, err := db.FindOneDecodedIn[models.User]("users", bson.M{"email": email})
 	if err != nil {
 		attempt.Success = false
-		db.InsertOneInto("logins", attempt, bson.M{"email": email}) // Added cache invalidation for logins
-		respond.Unauthorized(w, "Login_Error_Failed")
+		db.InsertOneInto("logins", attempt, bson.M{"email": email})
+		respond.ServerError(w, "Generic_Error_Server") // Or a more specific error if appropriate
 		return
 	}
-
 	attempt.UserID = dbUser.ID
 
 	if bcrypt.CompareHashAndPassword([]byte(dbUser.PasswordHash), []byte(password)) != nil {
