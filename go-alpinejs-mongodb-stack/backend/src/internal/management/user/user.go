@@ -306,7 +306,7 @@ func UpdateUserPasswordHandler(w http.ResponseWriter, r *http.Request) {
 // @Failure      401  {object}  map[string]string  "lang_code: Generic_Unauthorized"
 // @Failure      500  {object}  map[string]string  "lang_code: Generic_Error_Server"
 // @Router       /users/me/history [get]
-// 
+//
 func GetCurrentUserHistoryHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		respond.MethodNotAllowedWithText(w)
@@ -328,6 +328,12 @@ func GetCurrentUserHistoryHandler(w http.ResponseWriter, r *http.Request) {
 		respond.ServerErrorWithText(w)
 		return
 	}
+
+	if len(history) == 0 {
+		respond.JSON(w, http.StatusOK, []models.UserChangeHistory{})
+		return
+	}
+
 	respond.JSON(w, http.StatusOK, history)
 }
 
