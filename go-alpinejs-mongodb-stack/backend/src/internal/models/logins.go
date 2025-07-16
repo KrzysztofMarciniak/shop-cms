@@ -15,6 +15,7 @@ type LoginAttempt struct {
 	UserAgent string             `bson:"userAgent,omitempty"`
 	Timestamp time.Time          `bson:"timestamp"`
 }
+
 // truncated version for history.go
 type PublicLoginAttempt struct {
 	ID        primitive.ObjectID `json:"ID"`

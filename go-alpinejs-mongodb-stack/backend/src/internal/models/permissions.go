@@ -2,12 +2,12 @@ package models
 
 type Permission struct {
 	Name        string   `bson:"name"`        // e.g. "product:add"
-	Description string   `bson:"description"` // optional
+	Description string   `bson:"description"` //
 	Roles       []string `bson:"roles"`       // roles this permission belongs to
 }
 
 var AllPermissions = []Permission{
-	{"roles:manage", "Manage user roles", []string{"admin"}},
+	{"roles:manage", "Manage roles", []string{"admin"}},
 	{"permissions:manage", "Manage permissions", []string{"admin"}},
 
 	{"product:add", "Add products", []string{"admin"}},
@@ -22,7 +22,7 @@ var AllPermissions = []Permission{
 
 	{"user:view:basic", "View basic user profiles", []string{"admin"}},
 	{"user:view:full", "View full user profiles", []string{"admin"}},
-	{"user:manage", "Manage user accounts", []string{"admin"}},
+	{"user:manage", "Manage user account", []string{"admin"}},
 	{"user:password:reset", "Reset user passwords", []string{"admin"}},
 	{"user:ban", "Ban users", []string{"admin"}},
 

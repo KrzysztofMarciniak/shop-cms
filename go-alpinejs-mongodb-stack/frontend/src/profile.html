@@ -2,12 +2,10 @@
 
 <div class="flex-grow">
         <!-- Hero Section -->
-        <section class="py-16 w-full" style="background-color: #578FCA;">
-                <div class="max-w-7xl mx-auto px-4">
+        <section class="py-16 w-full bg-blue-500">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center text-white">
-                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-                                        PROFILE
-                                </h1>
+                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">PROFILE</h1>
                                 <p class="text-xl font-light leading-relaxed opacity-90">
                                         Manage your account settings and preferences
                                 </p>
@@ -16,7 +14,11 @@
         </section>
 
         <!-- Main Content -->
-        <main class="max-w-6xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 " x-data="profileApp()" x-init="init()">
+        <main
+                class="max-w-6xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10"
+                x-data="profileApp()"
+                x-init="init()"
+        >
                 <!-- Profile Navigation and Content -->
                 <section class="p-8">
                         <div class="bg-white rounded-lg shadow-md">
@@ -28,8 +30,18 @@
                                                         :class="activeTab === 'view' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                                         class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center space-x-2"
                                                 >
-                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                        <svg
+                                                                class="w-5 h-5"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                viewBox="0 0 24 24"
+                                                        >
+                                                                <path
+                                                                        stroke-linecap="round"
+                                                                        stroke-linejoin="round"
+                                                                        stroke-width="2"
+                                                                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                                                />
                                                         </svg>
                                                         <span>View Profile</span>
                                                 </button>
@@ -38,8 +50,18 @@
                                                         :class="activeTab === 'edit' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                                         class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center space-x-2"
                                                 >
-                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                        <svg
+                                                                class="w-5 h-5"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                viewBox="0 0 24 24"
+                                                        >
+                                                                <path
+                                                                        stroke-linecap="round"
+                                                                        stroke-linejoin="round"
+                                                                        stroke-width="2"
+                                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                                                                />
                                                         </svg>
                                                         <span>Edit Profile</span>
                                                 </button>
@@ -48,8 +70,18 @@
                                                         :class="activeTab === 'password' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                                         class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center space-x-2"
                                                 >
-                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                                        <svg
+                                                                class="w-5 h-5"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                viewBox="0 0 24 24"
+                                                        >
+                                                                <path
+                                                                        stroke-linecap="round"
+                                                                        stroke-linejoin="round"
+                                                                        stroke-width="2"
+                                                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                                                />
                                                         </svg>
                                                         <span>Change Password</span>
                                                 </button>
@@ -58,8 +90,18 @@
                                                         :class="activeTab === 'history' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                                         class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center space-x-2"
                                                 >
-                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                        <svg
+                                                                class="w-5 h-5"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                viewBox="0 0 24 24"
+                                                        >
+                                                                <path
+                                                                        stroke-linecap="round"
+                                                                        stroke-linejoin="round"
+                                                                        stroke-width="2"
+                                                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                                />
                                                         </svg>
                                                         <span>Change History</span>
                                                 </button>
@@ -71,44 +113,104 @@
                                         <!-- View Profile Tab -->
                                         <div x-show="activeTab === 'view'" x-cloak>
                                                 <div class="mb-8">
-                                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Your Profile</h2>
-                                                        <p class="text-gray-600 mt-2">View your account information and details</p>
+                                                        <h2
+                                                                class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4"
+                                                        >
+                                                                Your Profile
+                                                        </h2>
+                                                        <p class="text-gray-600 mt-2">
+                                                                View your account information and details
+                                                        </p>
                                                 </div>
-                                                
+
                                                 <div class="space-y-8">
                                                         <!-- Profile Header -->
-                                                        <div class="flex items-center space-x-6 p-6 bg-gray-50 rounded-lg border-l-4" style="border-left-color: #366E75;">
-                                                                <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-                                                                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                        <div
+                                                                class="flex items-center space-x-6 p-6 bg-gray-50 rounded-lg border-l-4 border-teal-600"
+                                                        >
+                                                                <div
+                                                                        class="w-24 h-24 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center"
+                                                                >
+                                                                        <svg
+                                                                                class="w-12 h-12 text-white"
+                                                                                fill="none"
+                                                                                stroke="currentColor"
+                                                                                viewBox="0 0 24 24"
+                                                                        >
+                                                                                <path
+                                                                                        stroke-linecap="round"
+                                                                                        stroke-linejoin="round"
+                                                                                        stroke-width="2"
+                                                                                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                                                                />
                                                                         </svg>
                                                                 </div>
                                                                 <div>
-                                                                        <h3 class="text-2xl font-bold text-gray-900" x-text="profile.firstName + ' ' + profile.surname"></h3>
-                                                                        <p class="text-lg text-gray-600" x-text="profile.email"></p>
-                                                                        <p class="text-sm text-gray-500 mt-1">Member since <span x-text="new Date(profile.createdAt).toLocaleDateString()"></span></p>
+                                                                        <h3
+                                                                                class="text-2xl font-bold text-gray-900"
+                                                                                x-text="profile.firstName + ' ' + profile.surname"
+                                                                        ></h3>
+                                                                        <p
+                                                                                class="text-lg text-gray-600"
+                                                                                x-text="profile.email"
+                                                                        ></p>
+                                                                        <p class="text-sm text-gray-500 mt-1">
+                                                                                Member since
+                                                                                <span
+                                                                                        x-text="new Date(profile.createdAt).toLocaleDateString()"
+                                                                                ></span>
+                                                                        </p>
                                                                 </div>
                                                         </div>
-                                                        
+
                                                         <!-- Profile Details Grid -->
                                                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                                 <div class="bg-gray-50 rounded-lg p-6">
-                                                                        <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">First Name</h4>
-                                                                        <p class="text-lg text-gray-700" x-text="profile.firstName"></p>
+                                                                        <h4
+                                                                                class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2"
+                                                                        >
+                                                                                First Name
+                                                                        </h4>
+                                                                        <p
+                                                                                class="text-lg text-gray-700"
+                                                                                x-text="profile.firstName"
+                                                                        ></p>
                                                                 </div>
                                                                 <div class="bg-gray-50 rounded-lg p-6">
-                                                                        <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">Surname</h4>
-                                                                        <p class="text-lg text-gray-700" x-text="profile.surname"></p>
+                                                                        <h4
+                                                                                class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2"
+                                                                        >
+                                                                                Surname
+                                                                        </h4>
+                                                                        <p
+                                                                                class="text-lg text-gray-700"
+                                                                                x-text="profile.surname"
+                                                                        ></p>
                                                                 </div>
                                                                 <div class="bg-gray-50 rounded-lg p-6">
-                                                                        <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">Email Address</h4>
-                                                                        <p class="text-lg text-gray-700" x-text="profile.email"></p>
+                                                                        <h4
+                                                                                class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2"
+                                                                        >
+                                                                                Email Address
+                                                                        </h4>
+                                                                        <p
+                                                                                class="text-lg text-gray-700"
+                                                                                x-text="profile.email"
+                                                                        ></p>
                                                                 </div>
                                                                 <div class="bg-gray-50 rounded-lg p-6">
-                                                                        <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">Account Status</h4>
+                                                                        <h4
+                                                                                class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2"
+                                                                        >
+                                                                                Account Status
+                                                                        </h4>
                                                                         <div class="flex items-center space-x-2">
-                                                                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
-                                                                                <span class="text-lg text-gray-700">Active</span>
+                                                                                <div
+                                                                                        class="w-3 h-3 bg-green-500 rounded-full"
+                                                                                ></div>
+                                                                                <span class="text-lg text-gray-700"
+                                                                                        >Active</span
+                                                                                >
                                                                         </div>
                                                                 </div>
                                                         </div>
@@ -118,56 +220,115 @@
                                         <!-- Edit Profile Tab -->
                                         <div x-show="activeTab === 'edit'" x-cloak>
                                                 <div class="mb-8">
-                                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Edit Profile</h2>
-                                                        <p class="text-gray-600 mt-2">Update your personal information</p>
+                                                        <h2
+                                                                class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4"
+                                                        >
+                                                                Edit Profile
+                                                        </h2>
+                                                        <p class="text-gray-600 mt-2">
+                                                                Update your personal information
+                                                        </p>
                                                 </div>
-                                                
+
                                                 <form @submit.prevent="updateProfile" class="space-y-6">
                                                         <!-- Personal Information -->
                                                         <div class="space-y-6">
-                                                                <h3 class="text-lg font-semibold text-gray-900">Personal Information</h3>
+                                                                <h3 class="text-lg font-semibold text-gray-900">
+                                                                        Personal Information
+                                                                </h3>
                                                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                                                        <div class="input-group">
-                                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">First Name</label>
-                                                                                <input
-                                                                                        type="text"
-                                                                                        x-model="update.firstName"
-                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
-                                                                                        placeholder="Enter your first name"
-                                                                                />
-                                                                                <div class="input-icon">
-                                                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                                                                        </svg>
+                                                                        <div class="relative">
+                                                                                <label
+                                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                        >First Name</label
+                                                                                >
+                                                                                <div class="relative">
+                                                                                        <input
+                                                                                                type="text"
+                                                                                                x-model="update.firstName"
+                                                                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition placeholder-gray-400 hover:shadow-md"
+                                                                                                placeholder="Enter your first name"
+                                                                                        />
+                                                                                        <div
+                                                                                                class="absolute inset-y-0 right-3 flex items-center"
+                                                                                        >
+                                                                                                <svg
+                                                                                                        class="w-5 h-5 text-gray-400 group-hover:text-blue-500"
+                                                                                                        fill="none"
+                                                                                                        stroke="currentColor"
+                                                                                                        viewBox="0 0 24 24"
+                                                                                                >
+                                                                                                        <path
+                                                                                                                stroke-linecap="round"
+                                                                                                                stroke-linejoin="round"
+                                                                                                                stroke-width="2"
+                                                                                                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                                                                                        />
+                                                                                                </svg>
+                                                                                        </div>
                                                                                 </div>
                                                                         </div>
-                                                                        <div class="input-group">
-                                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Surname</label>
-                                                                                <input
-                                                                                        type="text"
-                                                                                        x-model="update.surname"
-                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
-                                                                                        placeholder="Enter your surname"
-                                                                                />
-                                                                                <div class="input-icon">
-                                                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                                                                        </svg>
+                                                                        <div class="relative">
+                                                                                <label
+                                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                        >Surname</label
+                                                                                >
+                                                                                <div class="relative">
+                                                                                        <input
+                                                                                                type="text"
+                                                                                                x-model="update.surname"
+                                                                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition placeholder-gray-400 hover:shadow-md"
+                                                                                                placeholder="Enter your surname"
+                                                                                        />
+                                                                                        <div
+                                                                                                class="absolute inset-y-0 right-3 flex items-center"
+                                                                                        >
+                                                                                                <svg
+                                                                                                        class="w-5 h-5 text-gray-400 group-hover:text-blue-500"
+                                                                                                        fill="none"
+                                                                                                        stroke="currentColor"
+                                                                                                        viewBox="0 0 24 24"
+                                                                                                >
+                                                                                                        <path
+                                                                                                                stroke-linecap="round"
+                                                                                                                stroke-linejoin="round"
+                                                                                                                stroke-width="2"
+                                                                                                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                                                                                        />
+                                                                                                </svg>
+                                                                                        </div>
                                                                                 </div>
                                                                         </div>
                                                                 </div>
-                                                                <div class="input-group">
-                                                                        <label class="block text-sm font-semibold text-gray-900 mb-2">Email Address</label>
-                                                                        <input
-                                                                                type="email"
-                                                                                x-model="update.email"
-                                                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
-                                                                                placeholder="Enter your email address"
-                                                                        />
-                                                                        <div class="input-icon">
-                                                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-                                                                                </svg>
+                                                                <div class="relative">
+                                                                        <label
+                                                                                class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                >Email Address</label
+                                                                        >
+                                                                        <div class="relative">
+                                                                                <input
+                                                                                        type="email"
+                                                                                        x-model="update.email"
+                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition placeholder-gray-400 hover:shadow-md"
+                                                                                        placeholder="Enter your email address"
+                                                                                />
+                                                                                <div
+                                                                                        class="absolute inset-y-0 right-3 flex items-center"
+                                                                                >
+                                                                                        <svg
+                                                                                                class="w-5 h-5 text-gray-400 group-hover:text-blue-500"
+                                                                                                fill="none"
+                                                                                                stroke="currentColor"
+                                                                                                viewBox="0 0 24 24"
+                                                                                        >
+                                                                                                <path
+                                                                                                        stroke-linecap="round"
+                                                                                                        stroke-linejoin="round"
+                                                                                                        stroke-width="2"
+                                                                                                        d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
+                                                                                                />
+                                                                                        </svg>
+                                                                                </div>
                                                                         </div>
                                                                 </div>
                                                         </div>
@@ -175,14 +336,33 @@
                                                         <div class="flex justify-end pt-6">
                                                                 <button
                                                                         type="submit"
-                                                                        :disabled="loading"
-                                                                        class="px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2"
+                                                                        :disabled="profileForm.loading"
+                                                                        class="px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition flex items-center space-x-2"
                                                                 >
-                                                                        <svg x-show="loading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                                        <svg
+                                                                                x-show="profileForm.loading"
+                                                                                class="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                                                                                xmlns="http://www.w3.org/2000/svg"
+                                                                                fill="none"
+                                                                                viewBox="0 0 24 24"
+                                                                        >
+                                                                                <circle
+                                                                                        class="opacity-25"
+                                                                                        cx="12"
+                                                                                        cy="12"
+                                                                                        r="10"
+                                                                                        stroke="currentColor"
+                                                                                        stroke-width="4"
+                                                                                ></circle>
+                                                                                <path
+                                                                                        class="opacity-75"
+                                                                                        fill="currentColor"
+                                                                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                                                                ></path>
                                                                         </svg>
-                                                                        <span x-text="loading ? 'Saving...' : 'Save Changes'"></span>
+                                                                        <span
+                                                                                x-text="profileForm.loading ? 'Saving...' : 'Save Changes'"
+                                                                        ></span>
                                                                 </button>
                                                         </div>
                                                 </form>
@@ -191,70 +371,149 @@
                                         <!-- Change Password Tab -->
                                         <div x-show="activeTab === 'password'" x-cloak>
                                                 <div class="mb-8">
-                                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Change Password</h2>
+                                                        <h2
+                                                                class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4"
+                                                        >
+                                                                Change Password
+                                                        </h2>
                                                         <p class="text-gray-600 mt-2">Update your account password</p>
                                                 </div>
-                                                
+
                                                 <form @submit.prevent="updatePassword" class="space-y-6">
                                                         <!-- Security Notice -->
-                                                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg">
+                                                        <div
+                                                                class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg"
+                                                        >
                                                                 <div class="flex items-start space-x-3">
-                                                                        <svg class="w-6 h-6 text-yellow-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                                                                        <svg
+                                                                                class="w-6 h-6 text-yellow-600 mt-0.5"
+                                                                                fill="none"
+                                                                                stroke="currentColor"
+                                                                                viewBox="0 0 24 24"
+                                                                        >
+                                                                                <path
+                                                                                        stroke-linecap="round"
+                                                                                        stroke-linejoin="round"
+                                                                                        stroke-width="2"
+                                                                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+                                                                                />
                                                                         </svg>
                                                                         <div>
-                                                                                <h3 class="text-sm font-semibold text-yellow-800">Security Notice</h3>
-                                                                                <p class="text-sm text-yellow-700 mt-1">Make sure your new password is strong and unique to protect your account.</p>
+                                                                                <h3
+                                                                                        class="text-sm font-semibold text-yellow-800"
+                                                                                >
+                                                                                        Security Notice
+                                                                                </h3>
+                                                                                <p class="text-sm text-yellow-700 mt-1">
+                                                                                        Make sure your new password is
+                                                                                        strong and unique to protect
+                                                                                        your account.
+                                                                                </p>
                                                                         </div>
                                                                 </div>
                                                         </div>
-                                                        
+
                                                         <!-- Password Fields -->
                                                         <div class="space-y-6">
-                                                                <h3 class="text-lg font-semibold text-gray-900">Password Update</h3>
+                                                                <h3 class="text-lg font-semibold text-gray-900">
+                                                                        Password Update
+                                                                </h3>
                                                                 <div class="space-y-4">
-                                                                        <div class="input-group">
-                                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Current Password</label>
-                                                                                <input
-                                                                                        type="password"
-                                                                                        x-model="password.current"
-                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
-                                                                                        placeholder="Enter your current password"
-                                                                                />
-                                                                                <div class="input-icon">
-                                                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                                                                        </svg>
+                                                                        <div class="relative">
+                                                                                <label
+                                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                        >Current Password</label
+                                                                                >
+                                                                                <div class="relative">
+                                                                                        <input
+                                                                                                type="password"
+                                                                                                x-model="password.current"
+                                                                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition placeholder-gray-400 hover:shadow-md"
+                                                                                                placeholder="Enter your current password"
+                                                                                        />
+                                                                                        <div
+                                                                                                class="absolute inset-y-0 right-3 flex items-center"
+                                                                                        >
+                                                                                                <svg
+                                                                                                        class="w-5 h-5 text-gray-400 group-hover:text-blue-500"
+                                                                                                        fill="none"
+                                                                                                        stroke="currentColor"
+                                                                                                        viewBox="0 0 24 24"
+                                                                                                >
+                                                                                                        <path
+                                                                                                                stroke-linecap="round"
+                                                                                                                stroke-linejoin="round"
+                                                                                                                stroke-width="2"
+                                                                                                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                                                                                        />
+                                                                                                </svg>
+                                                                                        </div>
                                                                                 </div>
                                                                         </div>
-                                                                        <div class="input-group">
-                                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">New Password</label>
-                                                                                <input
-                                                                                        type="password"
-                                                                                        x-model="password.new"
-                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
-                                                                                        placeholder="Enter your new password"
-                                                                                />
-                                                                                <div class="input-icon">
-                                                                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                                                                                        </svg>
+                                                                        <div class="relative">
+                                                                                <label
+                                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                        >New Password</label
+                                                                                >
+                                                                                <div class="relative">
+                                                                                        <input
+                                                                                                type="password"
+                                                                                                x-model="password.new"
+                                                                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition placeholder-gray-400 hover:shadow-md"
+                                                                                                placeholder="Enter your new password"
+                                                                                        />
+                                                                                        <div
+                                                                                                class="absolute inset-y-0 right-3 flex items-center"
+                                                                                        >
+                                                                                                <svg
+                                                                                                        class="w-5 h-5 text-gray-400 group-hover:text-blue-500"
+                                                                                                        fill="none"
+                                                                                                        stroke="currentColor"
+                                                                                                        viewBox="0 0 24 24"
+                                                                                                >
+                                                                                                        <path
+                                                                                                                stroke-linecap="round"
+                                                                                                                stroke-linejoin="round"
+                                                                                                                stroke-width="2"
+                                                                                                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                                                                                                        />
+                                                                                                </svg>
+                                                                                        </div>
                                                                                 </div>
                                                                         </div>
                                                                 </div>
                                                         </div>
-                                                        
+
                                                         <div class="flex justify-end pt-6">
                                                                 <button
                                                                         type="submit"
-                                                                        :disabled="passLoading"
-                                                                        class="px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2"
+                                                                        :disabled="passwordForm.loading"
+                                                                        class="px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition flex items-center space-x-2"
                                                                 >
-                                                                        <svg x-show="passLoading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                                        <svg
+                                                                                x-show="passwordForm.loading"
+                                                                                class="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                                                                                xmlns="http://www.w3.org/2000/svg"
+                                                                                fill="none"
+                                                                                viewBox="0 0 24 24"
+                                                                        >
+                                                                                <circle
+                                                                                        class="opacity-25"
+                                                                                        cx="12"
+                                                                                        cy="12"
+                                                                                        r="10"
+                                                                                        stroke="currentColor"
+                                                                                        stroke-width="4"
+                                                                                ></circle>
+                                                                                <path
+                                                                                        class="opacity-75"
+                                                                                        fill="currentColor"
+                                                                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                                                                ></path>
                                                                         </svg>
-                                                                        <span x-text="passLoading ? 'Updating...' : 'Change Password'"></span>
+                                                                        <span
+                                                                                x-text="passwordForm.loading ? 'Updating...' : 'Change Password'"
+                                                                        ></span>
                                                                 </button>
                                                         </div>
                                                 </form>
@@ -263,49 +522,160 @@
                                         <!-- Change History Tab -->
                                         <div x-show="activeTab === 'history'" x-cloak>
                                                 <div class="mb-8">
-                                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Profile Change History</h2>
-                                                        <p class="text-gray-600 mt-2">View recent changes to your profile</p>
+                                                        <h2
+                                                                class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4"
+                                                        >
+                                                                Profile Change History
+                                                        </h2>
+                                                        <p class="text-gray-600 mt-2">
+                                                                View recent changes to your profile
+                                                        </p>
                                                 </div>
-                                                
-                                                <template x-if="history.length === 0">
-                                                        <div class="text-center py-16">
-                                                                <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                                                        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                                        </svg>
-                                                                </div>
-                                                                <h3 class="text-xl font-semibold text-gray-900 mb-2">No Recent Changes</h3>
-                                                                <p class="text-gray-600 max-w-md mx-auto">No profile changes found in the last 30 days. Any updates you make will appear here.</p>
+
+                                                <!-- Loading State -->
+                                                <div x-show="historyLoading" class="text-center py-16">
+                                                        <div
+                                                                class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                                                        >
+                                                                <svg
+                                                                        class="w-10 h-10 text-gray-400 animate-spin"
+                                                                        xmlns="http://www.w3.org/2000/svg"
+                                                                        fill="none"
+                                                                        viewBox="0 0 24 24"
+                                                                >
+                                                                        <circle
+                                                                                class="opacity-25"
+                                                                                cx="12"
+                                                                                cy="12"
+                                                                                r="10"
+                                                                                stroke="currentColor"
+                                                                                stroke-width="4"
+                                                                        ></circle>
+                                                                        <path
+                                                                                class="opacity-75"
+                                                                                fill="currentColor"
+                                                                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                                                        ></path>
+                                                                </svg>
                                                         </div>
-                                                </template>
-                                                
-                                                <div class="space-y-4">
+                                                        <p class="text-gray-600">Loading history...</p>
+                                                </div>
+
+                                                <!-- Error Message -->
+                                                <p
+                                                        x-show="historyError"
+                                                        x-text="historyError"
+                                                        class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200"
+                                                        x-cloak
+                                                ></p>
+
+                                                <!-- No History -->
+                                                <div
+                                                        x-show="!historyLoading && !historyError && history.length === 0"
+                                                        class="text-center py-16"
+                                                >
+                                                        <div
+                                                                class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                                                        >
+                                                                <svg
+                                                                        class="w-10 h-10 text-gray-400"
+                                                                        fill="none"
+                                                                        stroke="currentColor"
+                                                                        viewBox="0 0 24 24"
+                                                                >
+                                                                        <path
+                                                                                stroke-linecap="round"
+                                                                                stroke-linejoin="round"
+                                                                                stroke-width="2"
+                                                                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                                        />
+                                                                </svg>
+                                                        </div>
+                                                        <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                                                                No Recent Changes
+                                                        </h3>
+                                                        <p class="text-gray-600 max-w-md mx-auto">
+                                                                No profile changes found in the last 30 days. Any
+                                                                updates you make will appear here.
+                                                        </p>
+                                                </div>
+
+                                                <!-- History Entries -->
+                                                <div
+                                                        x-show="!historyLoading && !historyError && history.length > 0"
+                                                        class="space-y-4"
+                                                        x-cloak
+                                                >
                                                         <template x-for="entry in history" :key="entry.changedAt">
-                                                                <div class="bg-gray-50 rounded-lg p-6 border-l-4" style="border-left-color: #366E75;">
+                                                                <div
+                                                                        class="bg-gray-50 rounded-lg p-6 border-l-4 border-teal-600"
+                                                                >
                                                                         <div class="flex items-start justify-between">
                                                                                 <div class="flex-1">
-                                                                                        <div class="flex items-center space-x-2 mb-3">
-                                                                                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                                                                                                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                                                        <div
+                                                                                                class="flex items-center space-x-2 mb-3"
+                                                                                        >
+                                                                                                <div
+                                                                                                        class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center"
+                                                                                                >
+                                                                                                        <svg
+                                                                                                                class="w-4 h-4 text-blue-600"
+                                                                                                                fill="none"
+                                                                                                                stroke="currentColor"
+                                                                                                                viewBox="0 0 24 24"
+                                                                                                        >
+                                                                                                                <path
+                                                                                                                        stroke-linecap="round"
+                                                                                                                        stroke-linejoin="round"
+                                                                                                                        stroke-width="2"
+                                                                                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                                                                                                                />
                                                                                                         </svg>
                                                                                                 </div>
-                                                                                                <h4 class="font-semibold text-gray-900" x-text="'Changed ' + entry.field"></h4>
+                                                                                                <h4
+                                                                                                        class="font-semibold text-gray-900"
+                                                                                                        x-text="formatField(entry.field)"
+                                                                                                ></h4>
                                                                                         </div>
-                                                                                        <div class="text-sm text-gray-600 space-y-2 ml-10">
-                                                                                                <div class="flex items-start space-x-2">
-                                                                                                        <span class="font-medium min-w-0">From:</span>
-                                                                                                        <span class="line-through text-red-600 break-all" x-text="entry.oldValue"></span>
+                                                                                        <div
+                                                                                                class="text-sm text-gray-600 space-y-2 ml-10"
+                                                                                        >
+                                                                                                <div
+                                                                                                        class="flex items-start space-x-2"
+                                                                                                >
+                                                                                                        <span
+                                                                                                                class="font-medium min-w-[40px]"
+                                                                                                                >From:</span
+                                                                                                        >
+                                                                                                        <span
+                                                                                                                class="line-through text-red-600 break-all"
+                                                                                                                x-text="entry.oldValue || 'N/A'"
+                                                                                                        ></span>
                                                                                                 </div>
-                                                                                                <div class="flex items-start space-x-2">
-                                                                                                        <span class="font-medium min-w-0">To:</span>
-                                                                                                        <span class="text-green-600 font-medium break-all" x-text="entry.newValue"></span>
+                                                                                                <div
+                                                                                                        class="flex items-start space-x-2"
+                                                                                                >
+                                                                                                        <span
+                                                                                                                class="font-medium min-w-[40px]"
+                                                                                                                >To:</span
+                                                                                                        >
+                                                                                                        <span
+                                                                                                                class="text-green-600 font-medium break-all"
+                                                                                                                x-text="entry.newValue || 'N/A'"
+                                                                                                        ></span>
                                                                                                 </div>
                                                                                         </div>
                                                                                 </div>
-                                                                                <div class="text-right text-sm text-gray-500 ml-4">
-                                                                                        <div class="font-medium" x-text="new Date(entry.changedAt).toLocaleDateString()"></div>
-                                                                                        <div x-text="new Date(entry.changedAt).toLocaleTimeString()"></div>
+                                                                                <div
+                                                                                        class="text-right text-sm text-gray-500 ml-4"
+                                                                                >
+                                                                                        <div
+                                                                                                class="font-medium"
+                                                                                                x-text="new Date(entry.changedAt).toLocaleDateString()"
+                                                                                        ></div>
+                                                                                        <div
+                                                                                                x-text="new Date(entry.changedAt).toLocaleTimeString()"
+                                                                                        ></div>
                                                                                 </div>
                                                                         </div>
                                                                 </div>
@@ -314,138 +684,37 @@
                                         </div>
 
                                         <!-- Messages -->
-                                        <div class="mt-6">
-                                                <p x-show="successMessage" x-text="successMessage" class="p-4 bg-green-100 text-green-800 rounded-lg border border-green-200" x-cloak></p>
-                                                <p x-show="errorMessage" x-text="errorMessage" class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200" x-cloak></p>
+                                        <div class="mt-6 space-y-4">
+                                                <p
+                                                        x-show="profileForm.successMessage"
+                                                        x-text="profileForm.successMessage"
+                                                        class="p-4 bg-green-100 text-green-800 rounded-lg border border-green-200"
+                                                        x-cloak
+                                                ></p>
+                                                <p
+                                                        x-show="profileForm.errorMessage"
+                                                        x-text="profileForm.errorMessage"
+                                                        class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200"
+                                                        x-cloak
+                                                ></p>
+                                                <p
+                                                        x-show="passwordForm.successMessage"
+                                                        x-text="passwordForm.successMessage"
+                                                        class="p-4 bg-green-100 text-green-800 rounded-lg border border-green-200"
+                                                        x-cloak
+                                                ></p>
+                                                <p
+                                                        x-show="passwordForm.errorMessage"
+                                                        x-text="passwordForm.errorMessage"
+                                                        class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200"
+                                                        x-cloak
+                                                ></p>
                                         </div>
                                 </div>
                         </div>
                 </section>
         </main>
 </div>
-
-<style>
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 30px #f9fafb inset !important;
-    -webkit-text-fill-color: #111827 !important;
-    transition: background-color 5000s ease-in-out 0s !important;
-    -webkit-transition: background-color 5000s ease-in-out 0s !important;
-    transition-delay: 0s !important;
-}
-
-.input-group input:-webkit-autofill,
-.input-group input:-webkit-autofill:hover,
-.input-group input:-webkit-autofill:focus,
-.input-group input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 30px #f9fafb inset !important;
-    -webkit-text-fill-color: #111827 !important;
-    transition: background-color 5000s ease-in-out 0s !important;
-    -webkit-transition: background-color 5000s ease-in-out 0s !important;
-}
-
-.input-group input:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 30px #ffffff inset !important;
-    background-color: #ffffff !important;
-}
-
-.input-group {
-    position: relative;
-}
-
-.input-group input {
-    transition: all 0.3s ease;
-    transform: translateY(0);
-}
-
-.input-group input:focus {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px -8px rgba(59, 130, 246, 0.15);
-    background-color: #ffffff !important;
-}
-
-.input-group input:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px -4px rgba(107, 114, 128, 0.1);
-}
-
-input::placeholder {
-    color: #9CA3AF !important;
-    opacity: 1 !important;
-    transition: all 0.3s ease !important;
-}
-
-input:focus::placeholder {
-    color: #6B7280 !important;
-    transform: translateY(-1px);
-    font-size: 0.9em;
-}
-
-input[type="email"]::placeholder,
-input[type="password"]::placeholder {
-    color: #9CA3AF !important;
-    opacity: 1 !important;
-    font-weight: 400;
-    transition: all 0.3s ease !important;
-}
-
-input[type="email"]:focus::placeholder,
-input[type="password"]:focus::placeholder {
-    color: #6B7280 !important;
-    transform: translateY(-1px);
-    font-size: 0.9em;
-}
-
-.floating-label {
-    position: relative;
-}
-
-.floating-label input {
-    padding-top: 1.25rem;
-    padding-bottom: 0.75rem;
-}
-
-.floating-label label {
-    position: absolute;
-    left: 1rem;
-    top: 1rem;
-    transition: all 0.3s ease;
-    pointer-events: none;
-    background: transparent;
-    color: #6B7280;
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-
-.floating-label input:focus + label,
-.floating-label input:not(:placeholder-shown) + label {
-    top: 0.25rem;
-    font-size: 0.75rem;
-    color: #3B82F6;
-    background: #f9fafb;
-    padding: 0 0.25rem;
-}
-
-.input-icon {
-    position: absolute;
-    right: 0.75rem;
-    top: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-    color: #9CA3AF;
-    pointer-events: none;
-}
-
-.input-group:focus-within .input-icon {
-    color: #3B82F6;
-    transform: scale(1.1);
-}
-</style>
 
 <script>
         function profileApp() {
@@ -455,16 +724,22 @@ input[type="password"]:focus::placeholder {
                         update: { firstName: '', surname: '', email: '' },
                         password: { current: '', new: '' },
                         history: [],
-                        loading: false,
-                        passLoading: false,
-                        successMessage: '',
-                        errorMessage: '',
+                        historyLoading: false,
+                        historyError: '',
+                        profileForm: window.useFormHandler('/api/users/me', 'PATCH', ['firstName', 'surname', 'email']),
+                        passwordForm: window.useFormHandler('/api/users/me/password', 'POST', [
+                                'currentPassword',
+                                'newPassword',
+                        ]),
 
                         async init() {
                                 try {
-                                        let res = await fetch('/api/profile');
-                                        if (!res.ok) throw new Error('fetch failed');
-                                        let data = await res.json();
+                                        const res = await fetch('/api/users/me', {
+                                                method: 'GET',
+                                                headers: { 'Content-Type': 'application/json' },
+                                        });
+                                        if (!res.ok) throw new Error('Failed to fetch profile');
+                                        const data = await res.json();
                                         this.profile = data;
                                         this.update = {
                                                 firstName: data.firstName,
@@ -472,79 +747,69 @@ input[type="password"]:focus::placeholder {
                                                 email: data.email,
                                         };
                                 } catch {
-                                        this.errorMessage = window.Lang.t('UserUpdate_Error_CouldNotLoadProfile');
+                                        this.profileForm.errorMessage = window.Lang.t(
+                                                'UserUpdate_Error_CouldNotLoadProfile'
+                                        );
                                 }
                         },
 
-                        async updateProfile() {
-                                this.loading = true;
-                                this.clearMessages();
-                                try {
-                                        let res = await fetch('/api/profile/update/general', {
-                                                method: 'POST',
-                                                headers: { 'Content-Type': 'application/json' },
-                                                body: JSON.stringify(this.update),
-                                        });
-                                        let data = await res.json();
-                                        if (res.ok) {
-                                                this.successMessage = window.Lang.t(data.lang_code);
-                                                this.init();
-                                        } else {
-                                                this.errorMessage = window.Lang.t(data.lang_code);
-                                        }
-                                } catch {
-                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
-                                }
-                                this.loading = false;
+                        updateProfile() {
+                                this.profileForm
+                                        .handle(this.update)
+                                        .then(() => {
+                                                this.init(); // Refresh profile data on success
+                                        })
+                                        .catch(() => {});
                         },
 
-                        async updatePassword() {
-                                this.passLoading = true;
-                                this.clearMessages();
-                                try {
-                                        let res = await fetch('/api/profile/update/password', {
-                                                method: 'POST',
-                                                headers: { 'Content-Type': 'application/json' },
-                                                body: JSON.stringify({
-                                                        password: this.password.current,
-                                                        newPassword: this.password.new,
-                                                }),
-                                        });
-                                        let data = await res.json();
-                                        if (res.ok) {
-                                                this.successMessage = window.Lang.t(data.lang_code);
+                        updatePassword() {
+                                this.passwordForm
+                                        .handle({
+                                                currentPassword: this.password.current,
+                                                newPassword: this.password.new,
+                                        })
+                                        .then(() => {
                                                 this.password.current = '';
                                                 this.password.new = '';
-                                        } else {
-                                                this.errorMessage = window.Lang.t(data.lang_code);
-                                        }
-                                } catch {
-                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
-                                }
-                                this.passLoading = false;
+                                        })
+                                        .catch(() => {});
                         },
 
                         async loadHistory() {
-                                this.clearMessages();
+                                this.historyLoading = true;
+                                this.historyError = '';
                                 try {
-                                        let res = await fetch('/api/profile/update/history');
-                                        if (!res.ok) throw new Error('failed');
-                                        let data = await res.json();
+                                        const res = await fetch('/api/users/me/history', {
+                                                method: 'GET',
+                                                headers: { 'Content-Type': 'application/json' },
+                                        });
+                                        if (!res.ok) throw new Error('Failed to fetch history');
+                                        const data = await res.json();
+                                        console.log('History data:', data); // Debug: Log fetched data
                                         this.history = data.map((e) => ({
-                                                field: e.Field,
-                                                oldValue: e.OldValue,
-                                                newValue: e.NewValue,
-                                                changedAt: e.ChangedAt,
-                                                changedBy: e.ChangedBy,
+                                                field: e.field || e.Field || 'Unknown',
+                                                oldValue: e.oldValue || e.OldValue || '',
+                                                newValue: e.newValue || e.NewValue || '',
+                                                changedAt: e.changedAt || e.ChangedAt || '',
+                                                changedBy: e.changedBy || e.ChangedBy || '',
                                         }));
-                                } catch {
-                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
+                                        // Force re-render by toggling activeTab
+                                        if (this.activeTab === 'history') {
+                                                this.activeTab = '';
+                                                this.$nextTick(() => {
+                                                        this.activeTab = 'history';
+                                                });
+                                        }
+                                } catch (e) {
+                                        this.historyError = window.Lang.t(e.message || 'Generic_Error_Server');
+                                } finally {
+                                        this.historyLoading = false;
                                 }
                         },
 
-                        clearMessages() {
-                                this.successMessage = '';
-                                this.errorMessage = '';
+                        formatField(field) {
+                                if (field === 'passwordHash') return 'Password';
+                                return field.charAt(0).toUpperCase() + field.slice(1);
                         },
                 };
         }

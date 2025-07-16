@@ -1,16 +1,19 @@
 {{> head }} {{> header }}
 
 <main class="max-w-4xl mx-auto py-8 px-4 bg-white shadow-md rounded mt-6" x-data="adminDashboard()">
-        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang.t('AdminDashboard_Title')"></h1>
+        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang?.t('AdminDashboard_Title') || 'Admin Dashboard'"></h1>
 
         <section>
-                <p x-text="window.Lang.t('AdminDashboard_Welcome')"></p>
+                <p x-text="window.Lang?.t('AdminDashboard_Welcome') || 'Welcome to the Admin Dashboard'"></p>
 
                 <div class="mt-6">
-                        <h2 class="text-xl font-semibold mb-2" x-text="window.Lang.t('UserList_Title')"></h2>
+                        <h2
+                                class="text-xl font-semibold mb-2"
+                                x-text="window.Lang?.t('UserList_Title') || 'User List'"
+                        ></h2>
 
                         <template x-if="loading">
-                                <p x-text="window.Lang.t('Generic_Loading')"></p>
+                                <p x-text="window.Lang?.t('Generic_Loading') || 'Loading...'"></p>
                         </template>
                         <template x-if="errorMessage">
                                 <p class="text-red-600" x-text="errorMessage"></p>
@@ -22,21 +25,21 @@
                                                 <th class="border border-gray-300 px-3 py-1 text-left">ID</th>
                                                 <th
                                                         class="border border-gray-300 px-3 py-1 text-left"
-                                                        x-text="window.Lang.t('User_FirstName')"
+                                                        x-text="window.Lang?.t('User_FirstName') || 'First Name'"
                                                 ></th>
                                                 <th
                                                         class="border border-gray-300 px-3 py-1 text-left"
-                                                        x-text="window.Lang.t('User_Surname')"
-                                                ></th>
-                                                <th
-                                                        class="border border-gray-300 px-3 py-1 text-left"
-                                                        x-show="hasFull"
-                                                        x-text="window.Lang.t('User_Email')"
+                                                        x-text="window.Lang?.t('User_Surname') || 'Surname'"
                                                 ></th>
                                                 <th
                                                         class="border border-gray-300 px-3 py-1 text-left"
                                                         x-show="hasFull"
-                                                        x-text="window.Lang.t('User_Roles')"
+                                                        x-text="window.Lang?.t('User_Email') || 'Email'"
+                                                ></th>
+                                                <th
+                                                        class="border border-gray-300 px-3 py-1 text-left"
+                                                        x-show="hasFull"
+                                                        x-text="window.Lang?.t('User_Roles') || 'Roles'"
                                                 ></th>
                                         </tr>
                                 </thead>
@@ -77,7 +80,7 @@
                                         :disabled="page === 1"
                                         class="px-3 py-1 bg-gray-300 rounded disabled:opacity-50"
                                 >
-                                        <span x-text="window.Lang.t('Pagination_Previous')"></span>
+                                        <span x-text="window.Lang?.t('Pagination_Previous') || 'Previous'"></span>
                                 </button>
                                 <span x-text="page"></span>
                                 <button
@@ -85,7 +88,7 @@
                                         :disabled="users.length < limit"
                                         class="px-3 py-1 bg-gray-300 rounded disabled:opacity-50"
                                 >
-                                        <span x-text="window.Lang.t('Pagination_Next')"></span>
+                                        <span x-text="window.Lang?.t('Pagination_Next') || 'Next'"></span>
                                 </button>
                         </div>
 
@@ -310,12 +313,18 @@
                                                                                 />
                                                                         </div>
                                                                 </div>
-                                                                <div class="mt-4 flex justify-end">
+                                                                <div class="mt-4 flex justify-end space-x-2">
                                                                         <button
                                                                                 type="submit"
                                                                                 class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
                                                                         >
-                                                                                Save Changes
+                                                                                Save Profile
+                                                                        </button>
+                                                                        <button
+                                                                                @click="submitRoleUpdate"
+                                                                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+                                                                        >
+                                                                                Save Roles
                                                                         </button>
                                                                 </div>
                                                         </form>
@@ -362,74 +371,155 @@
                         errorMessage: '',
                         fullProfile: null,
                         newPassword: '',
-                        formHandler: window.useFormHandler('/api/users', 'POST', ['page']),
-                        fullProfileHandler: window.useFormHandler('/api/user', 'POST', ['id']),
-                        adminUpdateHandler: window.useFormHandler('/api/user/update/general', 'POST', [
-                                'id',
-                                'firstName',
-                                'surname',
-                                'email',
-                                'roles',
-                        ]),
-                        getGeneralInfoHandler: window.useFormHandler('/api/user/general', 'POST', ['id']),
-                        passwordUpdateHandler: window.useFormHandler('/api/user/update/password', 'POST', [
-                                'id',
-                                'newPassword',
-                        ]),
 
-                        async submitPasswordUpdate() {
-                                try {
-                                        await this.passwordUpdateHandler.handle({
-                                                id: this.fullProfile.id,
-                                                newPassword: this.newPassword,
-                                        });
-                                        this.newPassword = '';
-                                        this.errorMessage = '';
-                                } catch (_) {
-                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
+                        initializeHandlers() {
+                                if (!window.Lang?.t) {
+                                        this.errorMessage =
+                                                'Language translation function is not defined. Please check your scripts.';
+                                        console.error('window.Lang.t is undefined');
+                                        return false;
                                 }
+                                return true;
                         },
-                        async submitAdminUpdate() {
-                                const p = this.fullProfile;
-                                try {
-                                        await this.adminUpdateHandler.handle({
-                                                id: p.id,
-                                                firstName: p.firstName,
-                                                surname: p.surname,
-                                                email: p.email,
-                                                roles: p.roles,
-                                        });
-                                        this.errorMessage = '';
 
-                                        // Fetch general info after update
-                                        const response = await this.getGeneralInfoHandler.handle({ id: p.id });
-
-                                        // Update the main user list
-                                        const userIndex = this.users.findIndex((user) => user.id === p.id);
-                                        if (userIndex !== -1) {
-                                                this.users[userIndex].firstName = response.firstName;
-                                                this.users[userIndex].surname = response.surname;
-                                                //Consider updating other directly viewable properties too
-                                        }
-
-                                        // Refetch the full profile.
-                                        this.loadFullProfile(p.id);
-                                } catch (_) {
-                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
-                                }
-                        },
                         async fetchUsers() {
                                 this.loading = true;
                                 this.errorMessage = '';
                                 try {
-                                        const data = await this.formHandler.handle({ page: this.page });
+                                        console.log('Fetching users for page:', this.page);
+                                        const response = await fetch(`/api/users?page=${this.page}`, {
+                                                method: 'GET',
+                                                headers: {
+                                                        Accept: 'application/json',
+                                                },
+                                                credentials: 'include', // Include HTTP-only cookie for authentication
+                                        });
+                                        if (!response.ok) {
+                                                const errorData = await response.json();
+                                                throw new Error(errorData.lang_code || 'Server error');
+                                        }
+                                        const data = await response.json();
+                                        console.log('Received user data:', data);
                                         this.users = data;
                                         this.hasFull = this.users.length > 0 && 'email' in this.users[0];
-                                } catch (e) {
+                                } catch (error) {
+                                        console.error('Fetch users error:', error);
                                         this.users = [];
-                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
+                                        this.errorMessage =
+                                                error.message && window.Lang.t(error.message)
+                                                        ? window.Lang.t(error.message)
+                                                        : window.Lang.t('Generic_Error_Server');
                                 } finally {
                                         this.loading = false;
+                                }
+                        },
+
+                        async submitPasswordUpdate() {
+                                const p = this.fullProfile;
+                                try {
+                                        const response = await fetch(`/api/users/${p.id}/password/reset`, {
+                                                method: 'POST',
+                                                headers: {
+                                                        'Content-Type': 'application/json',
+                                                        Accept: 'application/json',
+                                                },
+                                                credentials: 'include',
+                                                body: JSON.stringify({ newPassword: this.newPassword }),
+                                        });
+                                        if (!response.ok) {
+                                                const errorData = await response.json();
+                                                throw new Error(errorData.lang_code || 'Server error');
+                                        }
+                                        this.newPassword = '';
+                                        this.errorMessage = window.Lang.t('UserUpdate_Success');
+                                } catch (error) {
+                                        console.error('Password update error:', error);
+                                        this.errorMessage =
+                                                error.message && window.Lang.t(error.message)
+                                                        ? window.Lang.t(error.message)
+                                                        : window.Lang.t('Generic_Error_Server');
+                                }
+                        },
+
+                        async submitRoleUpdate() {
+                                const p = this.fullProfile;
+                                try {
+                                        const response = await fetch(`/api/users/${p.id}/roles`, {
+                                                method: 'PATCH',
+                                                headers: {
+                                                        'Content-Type': 'application/json',
+                                                        Accept: 'application/json',
+                                                },
+                                                credentials: 'include',
+                                                body: JSON.stringify({ roles: p.roles }),
+                                        });
+                                        if (!response.ok) {
+                                                const errorData = await response.json();
+                                                throw new Error(errorData.lang_code || 'Server error');
+                                        }
+                                        this.errorMessage = window.Lang.t('UserUpdate_Success');
+                                        // Refetch the full profile to reflect changes
+                                        this.loadFullProfile(p.id);
+                                } catch (error) {
+                                        console.error('Role update error:', error);
+                                        this.errorMessage =
+                                                error.message && window.Lang.t(error.message)
+                                                        ? window.Lang.t(error.message)
+                                                        : window.Lang.t('Generic_Error_Server');
+                                }
+                        },
+
+                        async submitAdminUpdate() {
+                                const p = this.fullProfile;
+                                try {
+                                        const response = await fetch(`/api/users/${p.id}`, {
+                                                method: 'PATCH',
+                                                headers: {
+                                                        'Content-Type': 'application/json',
+                                                        Accept: 'application/json',
+                                                },
+                                                credentials: 'include',
+                                                body: JSON.stringify({
+                                                        firstName: p.firstName,
+                                                        surname: p.surname,
+                                                        email: p.email,
+                                                }),
+                                        });
+                                        if (!response.ok) {
+                                                const errorData = await response.json();
+                                                throw new Error(errorData.lang_code || 'Server error');
+                                        }
+                                        this.errorMessage = window.Lang.t('UserUpdate_Success');
+
+                                        // Fetch general info after update
+                                        const generalResponse = await fetch(`/api/users/${p.id}`, {
+                                                method: 'GET',
+                                                headers: {
+                                                        Accept: 'application/json',
+                                                },
+                                                credentials: 'include',
+                                        });
+                                        if (!generalResponse.ok) {
+                                                const errorData = await generalResponse.json();
+                                                throw new Error(errorData.lang_code || 'Server error');
+                                        }
+                                        const data = await generalResponse.json();
+
+                                        // Update the main user list
+                                        const userIndex = this.users.findIndex((user) => user.id === p.id);
+                                        if (userIndex !== -1) {
+                                                this.users[userIndex].firstName = data.firstName;
+                                                this.users[userIndex].surname = data.surname;
+                                        }
+
+                                        // Refetch the full profile
+                                        this.loadFullProfile(p.id);
+                                } catch (error) {
+                                        console.error('Admin update error:', error);
+                                        this.errorMessage =
+                                                error.message && window.Lang.t(error.message)
+                                                        ? window.Lang.t(error.message)
+                                                        : window.Lang.t('Generic_Error_Server');
                                 }
                         },
 
@@ -437,7 +527,20 @@
                                 this.loading = true;
                                 this.errorMessage = '';
                                 try {
-                                        const data = await this.fullProfileHandler.handle({ id });
+                                        console.log('Fetching full profile for ID:', id);
+                                        const response = await fetch(`/api/users/${id}/full`, {
+                                                method: 'GET',
+                                                headers: {
+                                                        Accept: 'application/json',
+                                                },
+                                                credentials: 'include', // Include HTTP-only cookie for authentication
+                                        });
+                                        if (!response.ok) {
+                                                const errorData = await response.json();
+                                                throw new Error(errorData.lang_code || 'Server error');
+                                        }
+                                        const data = await response.json();
+                                        console.log('Received full profile data:', data);
 
                                         // Normalize keys for sessions and loginAttempts
                                         if (data.sessions) {
@@ -464,8 +567,12 @@
                                         }
 
                                         this.fullProfile = data;
-                                } catch (e) {
-                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
+                                } catch (error) {
+                                        console.error('Load full profile error:', id, error);
+                                        this.errorMessage =
+                                                error.message && window.Lang.t(error.message)
+                                                        ? window.Lang.t(error.message)
+                                                        : window.Lang.t('Generic_Error_Server');
                                         this.fullProfile = null;
                                 } finally {
                                         this.loading = false;
@@ -483,10 +590,14 @@
                         },
 
                         init() {
-                                this.fetchUsers();
+                                console.log('Initializing admin dashboard');
+                                if (this.initializeHandlers()) {
+                                        this.fetchUsers();
+                                } else {
+                                        console.error('Initialization failed, skipping fetchUsers');
+                                }
                         },
                 };
         }
 </script>
-
 {{> footer }}
