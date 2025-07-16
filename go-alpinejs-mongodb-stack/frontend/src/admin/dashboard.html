@@ -301,17 +301,6 @@
                                                                                         class="w-full border rounded px-2 py-1"
                                                                                 />
                                                                         </div>
-                                                                        <div class="md:col-span-2">
-                                                                                <label class="block mb-1"
-                                                                                        >Roles (comma-separated)</label
-                                                                                >
-                                                                                <input
-                                                                                        type="text"
-                                                                                        :value="fullProfile.roles?.join(', ')"
-                                                                                        @input="fullProfile.roles = $event.target.value.split(',').map(s => s.trim()).filter(Boolean)"
-                                                                                        class="w-full border rounded px-2 py-1"
-                                                                                />
-                                                                        </div>
                                                                 </div>
                                                                 <div class="mt-4 flex justify-end space-x-2">
                                                                         <button
@@ -319,12 +308,6 @@
                                                                                 class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
                                                                         >
                                                                                 Save Profile
-                                                                        </button>
-                                                                        <button
-                                                                                @click="submitRoleUpdate"
-                                                                                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
-                                                                        >
-                                                                                Save Roles
                                                                         </button>
                                                                 </div>
                                                         </form>
@@ -345,6 +328,59 @@
                                                                         Set Password
                                                                 </button>
                                                         </form>
+                                                </section>
+                                                <section class="mt-6">
+                                                        <h3
+                                                                class="text-xl font-semibold mb-2"
+                                                                x-text="window.Lang?.t('User_Roles') || 'Roles'"
+                                                        ></h3>
+                                                        <template x-if="allRolesLoading">
+                                                                <p
+                                                                        x-text="window.Lang?.t('Generic_Loading') || 'Loading...'"
+                                                                ></p>
+                                                        </template>
+                                                        <template x-if="allRolesErrorMessage">
+                                                                <p
+                                                                        class="text-red-600"
+                                                                        x-text="allRolesErrorMessage"
+                                                                ></p>
+                                                        </template>
+                                                        <template x-if="allRoles && allRoles.length">
+                                                                <div
+                                                                        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2"
+                                                                >
+                                                                        <template
+                                                                                x-for="role in allRoles"
+                                                                                :key="role.ID"
+                                                                        >
+                                                                                <div>
+                                                                                        <label
+                                                                                                :for="`role-${role.ID}`"
+                                                                                                class="flex items-center"
+                                                                                        >
+                                                                                                <input
+                                                                                                        type="checkbox"
+                                                                                                        :id="`role-${role.ID}`"
+                                                                                                        x-model="fullProfile.roles"
+                                                                                                        :value="role.Name"
+                                                                                                        class="mr-2"
+                                                                                                />
+                                                                                                <span
+                                                                                                        x-text="role.Name"
+                                                                                                ></span>
+                                                                                        </label>
+                                                                                </div>
+                                                                        </template>
+                                                                </div>
+                                                        </template>
+                                                        <div class="mt-4 flex justify-end space-x-2">
+                                                                <button
+                                                                        @click="submitRoleUpdate"
+                                                                        class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+                                                                >
+                                                                        Save Roles
+                                                                </button>
+                                                        </div>
                                                 </section>
 
                                                 <button
@@ -371,6 +407,9 @@
                         errorMessage: '',
                         fullProfile: null,
                         newPassword: '',
+                        allRoles: [],
+                        allRolesLoading: false,
+                        allRolesErrorMessage: '',
 
                         initializeHandlers() {
                                 if (!window.Lang?.t) {
@@ -411,6 +450,35 @@
                                                         : window.Lang.t('Generic_Error_Server');
                                 } finally {
                                         this.loading = false;
+                                }
+                        },
+
+                        async fetchAllRoles() {
+                                this.allRolesLoading = true;
+                                this.allRolesErrorMessage = '';
+                                try {
+                                        const response = await fetch('/api/roles', {
+                                                method: 'GET',
+                                                headers: {
+                                                        Accept: 'application/json',
+                                                },
+                                                credentials: 'include',
+                                        });
+
+                                        if (!response.ok) {
+                                                const errorData = await response.json();
+                                                throw new Error(errorData.lang_code || 'Server error');
+                                        }
+
+                                        this.allRoles = await response.json();
+                                } catch (error) {
+                                        console.error('Fetch all roles error:', error);
+                                        this.allRolesErrorMessage =
+                                                error.message && window.Lang.t(error.message)
+                                                        ? window.Lang.t(error.message)
+                                                        : window.Lang.t('Generic_Error_Server');
+                                } finally {
+                                        this.allRolesLoading = false;
                                 }
                         },
 
@@ -564,6 +632,9 @@
                                                         userAgent: la.UserAgent,
                                                         timestamp: la.Timestamp,
                                                 }));
+                                        }
+                                        if (this.allRoles.length === 0) {
+                                                await this.fetchAllRoles();
                                         }
 
                                         this.fullProfile = data;

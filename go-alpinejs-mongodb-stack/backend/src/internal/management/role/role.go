@@ -15,12 +15,20 @@ func GetAllRoles(w http.ResponseWriter, r *http.Request) {
 		respond.UnauthorizedWithText(w)
 		return
 	}
+
 	filter := bson.M{}
 	opts := options.Find()
+
+	opts.SetProjection(bson.M{
+		"_id":  1,
+		"name": 1,
+	})
+
 	roles, err := db.FindManyDecodedIn[models.Role]("roles", filter, opts)
 	if err != nil {
 		respond.ServerErrorWithText(w)
 		return
 	}
+
 	respond.JSON(w, http.StatusOK, roles)
 }
