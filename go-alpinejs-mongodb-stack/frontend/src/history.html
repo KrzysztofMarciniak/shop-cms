@@ -2,7 +2,7 @@
 
 <div class="flex-grow">
         <!-- Hero Section -->
-        <section class="py-16 w-full" style="background-color: #578FCA;">
+        <section class="py-16 w-full bg-primary-blue">
                 <div class="max-w-7xl mx-auto px-4">
                         <div class="text-center text-white">
                                 <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight" x-text="window.Lang.t('LoginHistory_Title')">
@@ -16,7 +16,7 @@
         </section>
 
         <!-- Main Content -->
-        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10" style="background-color: #3770F5;">
+        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 bg-bright-blue">
                 <!-- History Form -->
                 <section class="p-8" x-data="loginHistoryForm()">
                         <div class="bg-white rounded-lg shadow-md p-8">
@@ -82,7 +82,7 @@
                                 <!-- History Results -->
                                 <template x-if="records.length">
                                         <div class="mt-8">
-                                                <div class="bg-gray-50 rounded-lg p-6 border-l-4" style="border-left-color: #366E75;">
+                                                <div class="bg-gray-50 rounded-lg p-6 border-l-4 border-l-teal">
                                                         <h3 class="text-lg font-semibold text-gray-900 mb-6">Login History Results</h3>
                                                         <div class="space-y-4">
                                                                 <template x-for="rec in records" :key="rec.ID">
