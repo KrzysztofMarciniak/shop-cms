@@ -33,7 +33,7 @@
 
         <!-- Logo/Site Title -->
         <div class='flex-1 flex justify-center'>
-                <div class='text-xl font-bold tracking-wide'>SHOP</div>
+                <div class='text-xl font-bold tracking-wide'>SHOP CMS</div>
         </div>
 
         <!-- Sliding Menu -->
@@ -314,8 +314,8 @@
         false, AmIAdmin: false, get statusLabel() { return { ok: "Healthy", error: "Unhealthy", loading: "Loading..."
         }[this.status]; }, toggle() { this.open = !this.open; }, close() { this.open = false; this.openLang = false;
         this.enablePageScroll(); }, disablePageScroll() { document.body.style.overflow = "hidden"; }, enablePageScroll()
-        { document.body.style.overflow = "auto"; }, async checkAdmin() { try { const res = await fetch("/api/role", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: "admin" }), });
+        { document.body.style.overflow = "auto"; }, async checkAdmin() { try { const res = await
+        fetch("/api/role?role=admin", { method: "GET", headers: { "Content-Type": "application/json" }, });
         this.AmIAdmin = res.ok; } catch { this.AmIAdmin = false; } }, async init() { try { const health = await
         fetch("/api/health"); this.status = health.ok ? "ok" : "error"; const session = await fetch("/api/session");
         this.isLoggedIn = session.ok; if (this.isLoggedIn) { await this.checkAdmin(); } } catch { this.status = "error";

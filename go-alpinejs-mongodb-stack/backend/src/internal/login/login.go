@@ -31,7 +31,8 @@ func generateToken(n int) (string, error) {
 	}
 	return hex.EncodeToString(b), nil
 }
-func calculateMaxAge(rememberMe bool) int {
+
+func getSessionDuration(rememberMe bool) int {
 	if rememberMe {
 		return Year
 	}
@@ -39,8 +40,10 @@ func calculateMaxAge(rememberMe bool) int {
 }
 
 const (
-	OneDay = 24
-	Year   = 365 * 24
+	OneDay          = 24
+	Year            = 365 * 24
+	SecondsInHour   = 60 * 60
+	TokenByteLength = 48
 )
 
 // LoginHandler handles user login
@@ -73,16 +76,21 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	password := req.Password
 	rememberMe := req.RememberMe
 
+	ip := r.RemoteAddr
+	if forwarded := r.Header.Get("X-Forwarded-For"); forwarded != "" {
+		ip = strings.Split(forwarded, ",")[0]
+	}
+
 	attempt := models.LoginAttempt{
 		Email:     email,
-		IP:        r.RemoteAddr,
+		IP:        ip,
 		UserAgent: r.UserAgent(),
 		Timestamp: time.Now(),
 	}
 
 	if email == "" || password == "" {
 		attempt.Success = false
-		db.InsertOneInto("logins", attempt, bson.M{"email": email}) // Added cache invalidation for logins
+		db.InsertOneInto("logins", attempt, bson.M{"email": email})
 		respond.BadRequest(w, "Login_Error_Failed")
 		return
 	}
@@ -90,29 +98,29 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	dbUser, err := db.FindOneDecodedIn[models.User]("users", bson.M{"email": email})
 	if err != nil {
 		attempt.Success = false
-		db.InsertOneInto("logins", attempt, bson.M{"email": email}) // Added cache invalidation for logins
-		respond.Unauthorized(w, "Login_Error_Failed")
+		db.InsertOneInto("logins", attempt, bson.M{"email": email})
+		respond.ServerErrorWithText(w)
 		return
 	}
-
 	attempt.UserID = dbUser.ID
 
 	if bcrypt.CompareHashAndPassword([]byte(dbUser.PasswordHash), []byte(password)) != nil {
 		attempt.Success = false
-		db.InsertOneInto("logins", attempt, bson.M{"email": email}) // Added cache invalidation for logins
+		db.InsertOneInto("logins", attempt, bson.M{"email": email})
 		respond.Unauthorized(w, "Login_Error_Failed")
 		return
 	}
 
 	attempt.Success = true
-	db.InsertOneInto("logins", attempt, bson.M{"email": email}) // Added cache invalidation for logins
+	db.InsertOneInto("logins", attempt, bson.M{"email": email})
 
-	token, err := generateToken(32)
+	token, err := generateToken(TokenByteLength)
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
-	timeRememberMe := calculateMaxAge(rememberMe)
+
+	timeRememberMe := getSessionDuration(rememberMe)
 	session := models.Session{
 		ID:        primitive.NewObjectID(),
 		UserID:    dbUser.ID,
@@ -123,7 +131,7 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if _, err := db.InsertOneInto("sessions", session, bson.M{"userID": dbUser.ID}); err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 
@@ -131,7 +139,7 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 		Name:     "session_token",
 		Value:    token,
 		Path:     "/",
-		MaxAge:   timeRememberMe * 60 * 60,
+		MaxAge:   timeRememberMe * SecondsInHour,
 		Secure:   true,
 		HttpOnly: true,
 		SameSite: http.SameSiteStrictMode,

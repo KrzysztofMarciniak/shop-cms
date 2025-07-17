@@ -8,44 +8,53 @@ import (
 	"backend/src/internal/history"
 	"backend/src/internal/login"
 	"backend/src/internal/logout"
+	"backend/src/internal/management/role"
 	"backend/src/internal/management/user"
 	"backend/src/internal/middleware"
 	"backend/src/internal/register"
 	"backend/src/internal/session"
+	"github.com/gorilla/mux"
 	"net/http"
 )
 
 func SetupRoutes() http.Handler {
-	mux := http.NewServeMux()
+	router := mux.NewRouter()
 
 	// Public routes
-	mux.HandleFunc("/health", health.HealthHandler)
-	mux.HandleFunc("/date", date.DateHandler)
-	mux.HandleFunc("/db", db.StatusHandler)
-	mux.HandleFunc("/docs", docsviewer.DocsViewer)
-	mux.HandleFunc("/register", register.RegisterHandler)
-	mux.HandleFunc("/login", login.LoginHandler)
-	mux.HandleFunc("/logout", logout.LogoutHandler)
+	router.HandleFunc("/health", health.HealthHandler).Methods("GET")
+	router.HandleFunc("/date", date.DateHandler).Methods("GET")
+	router.HandleFunc("/db", db.StatusHandler).Methods("GET")
+	router.HandleFunc("/docs", docsviewer.DocsViewer).Methods("GET")
+	router.HandleFunc("/register", register.RegisterHandler).Methods("POST")
+	router.HandleFunc("/login", login.LoginHandler).Methods("POST")
+	router.HandleFunc("/logout", logout.LogoutHandler).Methods("POST")
 
-	// Protected subrouter
-	protected := http.NewServeMux()
-	protected.HandleFunc("/role", session.RoleCheckHandler)
-	protected.HandleFunc("/session", session.SessionStatus)
-	protected.HandleFunc("/sessions/list", session.ListSessionsHandler)
-	protected.HandleFunc("/sessions/revoke", session.RevokeSessionHandler)
-	protected.HandleFunc("/history", history.LoginHistoryHandler)
-	protected.HandleFunc("/profile/update/general", user.UpdateUserHandler)
-	protected.HandleFunc("/profile/update/password", user.UpdateUserPasswordHandler)
-	protected.HandleFunc("/profile/update/history", user.GetCurrentUserHistoryChangeHandler)
-	protected.HandleFunc("/profile", user.GetCurrentUserHandler)
-	protected.HandleFunc("/users", user.ListUsersHandler)
-	protected.HandleFunc("/user", user.ShowFullProfileUserHandler)
-	protected.HandleFunc("/user/general", user.FetchUserInfoHandler)
-	protected.HandleFunc("/user/roles", user.FetchUserInfoHandler)
-	protected.HandleFunc("/user/update/general", user.AdminUpdateUserHandler)
-	protected.HandleFunc("/user/update/password", user.AdminUpdateUserPasswordHandler)
+	// Protected routes
+	protected := mux.NewRouter()
+	protected.HandleFunc("/role", session.RoleCheckHandler).Methods("GET")
+	protected.HandleFunc("/session", session.SessionStatus).Methods("GET")
+	protected.HandleFunc("/sessions/list", session.ListSessionsHandler).Methods("GET")
+	protected.HandleFunc("/sessions/revoke", session.RevokeSessionHandler).Methods("POST")
+	protected.HandleFunc("/history", history.LoginHistoryHandler).Methods("GET")
+	protected.HandleFunc("/roles", role.GetAllRoles).Methods("GET")
+
+	// User routes
+	protected.HandleFunc("/users/me", user.GetCurrentUserHandler).Methods("GET")
+	protected.HandleFunc("/users/me", user.UpdateCurrentUserHandler).Methods("PATCH")
+	protected.HandleFunc("/users/me/password", user.UpdateUserPasswordHandler).Methods("POST")
+	protected.HandleFunc("/users/me/history", user.GetCurrentUserHistoryHandler).Methods("GET")
+	protected.HandleFunc("/users", user.ListUsersHandler).Methods("GET")
+	protected.HandleFunc("/users/{id}", user.GetUserHandler).Methods("GET")
+	protected.HandleFunc("/users/{id}/full", user.GetUserFullProfileHandler).Methods("GET")
+	protected.HandleFunc("/users/{id}", user.AdminUpdateUserProfileHandler).Methods("PATCH")
+	protected.HandleFunc("/users/{id}/roles", user.AdminUpdateUserRolesHandler).Methods("PATCH")
+	protected.HandleFunc("/users/{id}/password/reset", user.AdminResetUserPasswordHandler).Methods("POST")
+
+	// Apply authentication middleware to protected routes
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)
-	mux.Handle("/", protectedHandler)
+
+	// Combine public and protected routes
+	router.PathPrefix("/").Handler(protectedHandler)
 
 	// Global middleware
 	chain := []middleware.Middleware{
@@ -54,5 +63,5 @@ func SetupRoutes() http.Handler {
 		middleware.UserContext,
 	}
 
-	return middleware.Chain(mux, chain...)
+	return middleware.Chain(router, chain...)
 }

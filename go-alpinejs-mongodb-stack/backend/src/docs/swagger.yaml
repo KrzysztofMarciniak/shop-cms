@@ -19,6 +19,53 @@ definitions:
       rememberme:
         type: boolean
     type: object
+  models.LoginAttempt:
+    properties:
+      email:
+        type: string
+      id:
+        type: string
+      ip:
+        type: string
+      success:
+        type: boolean
+      timestamp:
+        type: string
+      userAgent:
+        type: string
+      userID:
+        type: string
+    type: object
+  models.Session:
+    properties:
+      expiresAt:
+        type: string
+      id:
+        type: string
+      issuedAt:
+        type: string
+      token:
+        type: string
+      userID:
+        type: string
+      valid:
+        type: boolean
+    type: object
+  models.UserChangeHistory:
+    properties:
+      changedAt:
+        type: string
+      changedBy:
+        description: e.g., "system", "user_id"
+        type: string
+      field:
+        description: e.g., "email", "firstName"
+        type: string
+      newValue: {}
+      oldValue: {}
+      userID:
+        type: string
+    type: object
   register.RegisterRequest:
     properties:
       email:
@@ -48,6 +95,98 @@ definitions:
         items:
           type: string
         type: array
+    type: object
+  user.AdminPasswordResetRequest:
+    properties:
+      newPassword:
+        type: string
+    type: object
+  user.AdminUpdateUserProfileRequest:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      surname:
+        type: string
+    type: object
+  user.AdminUpdateUserRolesRequest:
+    properties:
+      roles:
+        items:
+          type: string
+        type: array
+    type: object
+  user.BasicUserResponse:
+    properties:
+      firstName:
+        type: string
+      id:
+        type: string
+      surname:
+        type: string
+    type: object
+  user.FullUserResponse:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      emailVerified:
+        type: boolean
+      firstName:
+        type: string
+      id:
+        type: string
+      loginAttempts:
+        items:
+          $ref: '#/definitions/models.LoginAttempt'
+        type: array
+      roles:
+        items:
+          type: string
+        type: array
+      sessions:
+        items:
+          $ref: '#/definitions/models.Session'
+        type: array
+      surname:
+        type: string
+    type: object
+  user.PasswordUpdateRequest:
+    properties:
+      currentPassword:
+        type: string
+      newPassword:
+        type: string
+    type: object
+  user.PublicUserResponse:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      emailVerified:
+        type: boolean
+      firstName:
+        type: string
+      id:
+        type: string
+      roles:
+        items:
+          type: string
+        type: array
+      surname:
+        type: string
+    type: object
+  user.UpdateUserRequest:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      surname:
+        type: string
     type: object
 info:
   contact: {}
@@ -341,4 +480,395 @@ paths:
       summary: List user sessions
       tags:
       - session
+  /users:
+    get:
+      description: Fetches a paginated list of users with basic info
+      parameters:
+      - description: 'Page number (default: 1)'
+        in: query
+        name: page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of users
+          schema:
+            items:
+              $ref: '#/definitions/user.BasicUserResponse'
+            type: array
+        "401":
+          description: 'lang_code: Generic_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List users
+      tags:
+      - user
+  /users/{id}:
+    get:
+      description: Fetches basic information for a specific user by ID
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User info
+          schema:
+            $ref: '#/definitions/user.BasicUserResponse'
+        "400":
+          description: 'lang_code: Generic_Error_InvalidID'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: 'lang_code: Generic_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get user
+      tags:
+      - user
+    patch:
+      consumes:
+      - application/json
+      description: Updates a user's profile fields (firstName, surname, email)
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update user payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/user.AdminUpdateUserProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'lang_code: UserUpdate_Success'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: 'lang_code: Generic_Error_InvalidJSON'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: 'lang_code: Generic_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: 'lang_code: Register_Error_EmailTaken'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Admin update user profile
+      tags:
+      - user
+  /users/{id}/full:
+    get:
+      description: Fetches detailed user information including sessions and login
+        attempts
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Full user profile
+          schema:
+            $ref: '#/definitions/user.FullUserResponse'
+        "400":
+          description: 'lang_code: Generic_Error_InvalidID'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: 'lang_code: Generic_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get user full profile
+      tags:
+      - user
+  /users/{id}/password/reset:
+    post:
+      consumes:
+      - application/json
+      description: Resets a user's password without requiring the current password
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Password reset payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/user.AdminPasswordResetRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'lang_code: UserUpdate_Success'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: 'lang_code: Generic_Error_InvalidJSON'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: 'lang_code: Generic_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Admin reset user password
+      tags:
+      - user
+  /users/{id}/roles:
+    patch:
+      consumes:
+      - application/json
+      description: Updates a user's roles
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update roles payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/user.AdminUpdateUserRolesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'lang_code: UserUpdate_Success'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: 'lang_code: Generic_Error_InvalidJSON'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: 'lang_code: Generic_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Admin update user roles
+      tags:
+      - user
+  /users/me:
+    get:
+      description: Fetches public information about the authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User info
+          schema:
+            $ref: '#/definitions/user.PublicUserResponse'
+        "401":
+          description: 'lang_code: Generic_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get current user
+      tags:
+      - user
+    patch:
+      consumes:
+      - application/json
+      description: Updates the authenticated user's profile fields (firstName, surname,
+        email)
+      parameters:
+      - description: Update user payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/user.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'lang_code: UserUpdate_Success'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: 'lang_code: Generic_Error_InvalidJSON'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: 'lang_code: Generic_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: 'lang_code: Register_Error_EmailTaken'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update current user
+      tags:
+      - user
+  /users/me/history:
+    get:
+      description: Fetches the last 30 days of change history for the authenticated
+        user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Change history
+          schema:
+            items:
+              $ref: '#/definitions/models.UserChangeHistory'
+            type: array
+        "401":
+          description: 'lang_code: Generic_Unauthorized'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get user change history
+      tags:
+      - user
+  /users/me/password:
+    post:
+      consumes:
+      - application/json
+      description: Changes the authenticated user's password after verifying the current
+        password
+      parameters:
+      - description: Password update payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/user.PasswordUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 'lang_code: UserUpdate_Success'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: 'lang_code: Generic_Error_InvalidJSON'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: 'lang_code: UserUpdate_Error_InvalidCurrentPassword'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: 'lang_code: Generic_Error_Server'
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update user password
+      tags:
+      - user
 swagger: "2.0"

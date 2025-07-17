@@ -20,20 +20,20 @@ import (
 func SessionStatus(w http.ResponseWriter, r *http.Request) {
 	respond.OK(w, "SessionStatus_Success")
 }
+
 func RoleCheckHandler(w http.ResponseWriter, r *http.Request) {
-	var req struct {
-		Role string `json:"role"`
-	}
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	role := r.URL.Query().Get("role")
+	if role == "" {
 		http.Error(w, "", http.StatusBadRequest)
 		return
 	}
-	if !middleware.UserHasRole(r.Context(), req.Role) {
+	if !middleware.UserHasRole(r.Context(), role) {
 		http.Error(w, "", http.StatusUnauthorized)
 		return
 	}
 	w.WriteHeader(http.StatusOK)
 }
+
 
 // ListSessionsHandler handles listing user sessions
 //
