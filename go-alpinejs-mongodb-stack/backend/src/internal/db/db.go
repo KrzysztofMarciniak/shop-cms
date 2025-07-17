@@ -9,6 +9,8 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/mongo"
+
+	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
@@ -221,24 +223,28 @@ func InsertOneInto(collectionName string, doc interface{}, filterForCache interf
 	res, err := collection(collectionName).InsertOne(ctx, doc)
 	if err == nil && filterForCache != nil {
 		invalidateFindOneCache(collectionName, filterForCache)
+		invalidateFindManyCache(collectionName, filterForCache)
 	}
 	return res, err
 }
-func UpdateOneIn(collectionName string, filter interface{}, update interface{}) (*mongo.UpdateResult, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-	res, err := collection(collectionName).UpdateOne(ctx, filter, update)
-	if err == nil {
-		invalidateFindOneCache(collectionName, filter)
-	}
-	return res, err
+func UpdateOneIn(collectionName string, filter, update interface{}) (*mongo.UpdateResult, error) {
+    ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+    defer cancel()
+
+    res, err := collection(collectionName).UpdateOne(ctx, filter, update)
+    if err == nil {
+        invalidateFindOneCache(collectionName, filter)
+        invalidateFindManyCache(collectionName, bson.M{}) 
+    }
+    return res, err
 }
 func DeleteOneFrom(collectionName string, filter interface{}) (*mongo.DeleteResult, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	res, err := collection(collectionName).DeleteOne(ctx, filter)
 	if err == nil {
-		invalidateFindOneCache(collectionName, filter)
+		invalidateFindOneCache(collectionName, bson.M{})  
+		invalidateFindManyCache(collectionName, bson.M{})
 	}
 	return res, err
 }
@@ -247,6 +253,7 @@ func InsertManyInto(collectionName string, docs []interface{}, filterForCache in
 	defer cancel()
 	res, err := collection(collectionName).InsertMany(ctx, docs)
 	if err == nil && filterForCache != nil {
+		invalidateFindOneCache(collectionName, filterForCache)
 		invalidateFindManyCache(collectionName, filterForCache)
 	}
 	return res, err
@@ -254,9 +261,11 @@ func InsertManyInto(collectionName string, docs []interface{}, filterForCache in
 func UpdateManyIn(collectionName string, filter interface{}, update interface{}) (*mongo.UpdateResult, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
+
 	res, err := collection(collectionName).UpdateMany(ctx, filter, update)
 	if err == nil {
-		invalidateFindManyCache(collectionName, filter)
+		invalidateFindOneCache(collectionName, bson.M{})  
+		invalidateFindManyCache(collectionName, bson.M{})
 	}
 	return res, err
 }
@@ -265,7 +274,8 @@ func DeleteManyFrom(collectionName string, filter interface{}) (*mongo.DeleteRes
 	defer cancel()
 	res, err := collection(collectionName).DeleteMany(ctx, filter)
 	if err == nil {
-		invalidateFindManyCache(collectionName, filter)
+		invalidateFindOneCache(collectionName, bson.M{})  
+		invalidateFindManyCache(collectionName, bson.M{})
 	}
 	return res, err
 }

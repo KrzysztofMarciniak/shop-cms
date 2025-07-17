@@ -8,6 +8,7 @@ import (
 	"backend/src/internal/history"
 	"backend/src/internal/login"
 	"backend/src/internal/logout"
+	"backend/src/internal/management/permissions"
 	"backend/src/internal/management/role"
 	"backend/src/internal/management/user"
 	"backend/src/internal/middleware"
@@ -36,10 +37,15 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/sessions/list", session.ListSessionsHandler).Methods("GET")
 	protected.HandleFunc("/sessions/revoke", session.RevokeSessionHandler).Methods("POST")
 	protected.HandleFunc("/history", history.LoginHistoryHandler).Methods("GET")
+
 	protected.HandleFunc("/roles", role.GetAllRolesHandler).Methods("GET")
 	protected.HandleFunc("/roles/full", role.GetAllRolesWithPermissionsHandler).Methods("GET")
 
-	// User routes
+	protected.HandleFunc("/permissions", permissions.GetAllPermissionsHandler).Methods("GET")
+	protected.HandleFunc("/permissions", permissions.AddPermissionHandler).Methods("POST")
+	protected.HandleFunc("/permissions", permissions.UpdatePermissionHandler).Methods("PATCH")
+	protected.HandleFunc("/permissions", permissions.RemovePermissionHandler).Methods("DELETE")
+
 	protected.HandleFunc("/users/me", user.GetCurrentUserHandler).Methods("GET")
 	protected.HandleFunc("/users/me", user.UpdateCurrentUserHandler).Methods("PATCH")
 	protected.HandleFunc("/users/me/password", user.UpdateUserPasswordHandler).Methods("POST")
