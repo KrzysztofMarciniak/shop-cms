@@ -2,87 +2,237 @@
 
 <main class="container">
         <section>
-                <h1>Permissions</h1>
+                <h1>Roles & Permissions</h1>
+                <p style="color: red; font-weight: bold">
+                        ⚠️ Only advanced users. Changes not recommended.<br />
+                        System permissions and default roles are protected.
+                </p>
 
-                <div id="permissions-list">
-                        <!-- Loaded via JS -->
-                </div>
+                <!-- Permissions Section -->
+                <section>
+                        <h2>Permissions</h2>
+                        <div id="permissions-list" class="box"></div>
 
-                <form id="add-permission-form">
-                        <h2>Add Permission</h2>
-                        <input type="text" name="name" placeholder="Name" required />
-                        <input type="text" name="description" placeholder="Description" />
-                        <button type="submit">Add</button>
-                </form>
+                        <form id="add-permission-form" class="form">
+                                <h3>Add Permission</h3>
+                                <input type="text" name="name" placeholder="Name" required />
+                                <input type="text" name="description" placeholder="Description" />
+                                <button type="submit">Add</button>
+                        </form>
 
-                <form id="update-permission-form">
-                        <h2>Update Permission</h2>
-                        <input type="text" name="name" placeholder="Current Name" required />
-                        <input type="text" name="new_name" placeholder="New Name (optional)" />
-                        <input type="text" name="description" placeholder="New Description (optional)" />
-                        <button type="submit">Update</button>
-                </form>
+                        <form id="update-permission-form" class="form">
+                                <h3>Update Permission</h3>
+                                <input type="text" name="name" placeholder="Current Name" required />
+                                <input type="text" name="new_name" placeholder="New Name" />
+                                <input type="text" name="description" placeholder="New Description" />
+                                <button type="submit">Update</button>
+                        </form>
 
-                <form id="delete-permission-form">
-                        <h2>Delete Permission</h2>
-                        <input type="text" name="name" placeholder="Name" required />
-                        <button type="submit">Delete</button>
-                </form>
+                        <form id="delete-permission-form" class="form">
+                                <h3>Delete Permission</h3>
+                                <input type="text" name="name" placeholder="Name" required />
+                                <button type="submit">Delete</button>
+                        </form>
+                </section>
+
+                <!-- Roles Section -->
+                <section style="margin-top: 3rem">
+                        <h2>Roles</h2>
+                        <div id="roles-list" class="box"></div>
+
+                        <form id="add-role-form" class="form">
+                                <h3>Add Role</h3>
+                                <input type="text" name="name" placeholder="Name" required />
+                                <div id="add-role-perms" class="checkbox-group"></div>
+                                <button type="submit">Add</button>
+                        </form>
+
+                        <form id="update-role-form" class="form">
+                                <h3>Update Role</h3>
+                                <input type="text" name="id" placeholder="Role ID" required />
+                                <input type="text" name="name" placeholder="New Name" />
+                                <div id="update-role-perms" class="checkbox-group"></div>
+                                <button type="submit">Update</button>
+                        </form>
+
+                        <form id="delete-role-form" class="form">
+                                <h3>Delete Role</h3>
+                                <input type="text" name="id" placeholder="Role ID" required />
+                                <button type="submit">Delete</button>
+                        </form>
+                </section>
         </section>
 </main>
 
+<style>
+        .form {
+                margin: 1rem 0;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                background: #f5f5f5;
+                padding: 1rem;
+                border-radius: 8px;
+        }
+
+        .box {
+                margin: 1rem 0;
+                padding: 1rem;
+                background: #f0f0f0;
+                border-radius: 8px;
+        }
+
+        .checkbox-group {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                max-height: 150px;
+                overflow-y: auto;
+                background: #fff;
+                padding: 0.5rem;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+        }
+
+        .checkbox-group label {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+                background: #eaeaea;
+                padding: 0.25rem 0.5rem;
+                border-radius: 4px;
+        }
+
+        input,
+        button {
+                padding: 0.5rem;
+                font-size: 1rem;
+        }
+</style>
+
 <script>
         document.addEventListener('DOMContentLoaded', () => {
-                fetch('/api/permissions')
-                        .then((res) => res.json())
-                        .then((data) => {
-                                const list = document.getElementById('permissions-list');
-                                data.forEach((p) => {
-                                        const div = document.createElement('div');
-                                        div.innerHTML = `
-                <strong>ID:</strong> ${p.ID}<br>
-                <strong>Name:</strong> ${p.Name}<br>
-                <strong>Description:</strong> ${p.Description}<hr>
-            `;
-                                        list.appendChild(div);
-                                });
-                        });
+                let allPerms = [];
 
-                document.getElementById('add-permission-form').onsubmit = async (e) => {
-                        e.preventDefault();
-                        const form = e.target;
-                        await fetch('/api/permissions', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                        name: form.name.value,
-                                        description: form.description.value,
-                                }),
+                const fetchAndRender = async () => {
+                        const permRes = await fetch('/api/permissions');
+                        const perms = await permRes.json();
+                        allPerms = perms;
+
+                        const roleRes = await fetch('/api/roles/full');
+                        const roles = await roleRes.json();
+
+                        renderPermissions(perms);
+                        renderRoles(roles);
+                        populateCheckboxs(perms);
+                };
+
+                const renderPermissions = (perms) => {
+                        const list = document.getElementById('permissions-list');
+                        list.innerHTML = '';
+                        perms.forEach((p) => {
+                                const d = document.createElement('div');
+                                d.innerHTML = `<strong>ID:</strong> ${p.ID}<br><strong>Name:</strong> ${p.Name}<br><strong>Description:</strong> ${p.Description}<hr>`;
+                                list.appendChild(d);
                         });
                 };
 
+                const renderRoles = (roles) => {
+                        const list = document.getElementById('roles-list');
+                        list.innerHTML = '';
+                        roles.forEach((r) => {
+                                const permDetails = r.Permissions.map((id) => {
+                                        const perm = allPerms.find((x) => x.ID === id);
+                                        return perm ? `${perm.Name} (${perm.Description})` : id;
+                                }).join(', ');
+                                const d = document.createElement('div');
+                                d.innerHTML = `<strong>ID:</strong> ${r.ID}<br><strong>Name:</strong> ${r.Name}<br><strong>Permissions:</strong> ${permDetails}<hr>`;
+                                list.appendChild(d);
+                        });
+                };
+
+                const populateCheckboxs = (perms) => {
+                        ['add-role-perms', 'update-role-perms'].forEach((containerID) => {
+                                const container = document.getElementById(containerID);
+                                container.innerHTML = '';
+                                perms.forEach((p) => {
+                                        const lbl = document.createElement('label');
+                                        lbl.innerHTML = `<input type="checkbox" value="${p.ID}" /> ${p.Name} (${p.Description})`;
+                                        container.appendChild(lbl);
+                                });
+                        });
+                };
+
+                fetchAndRender();
+
+                document.getElementById('add-permission-form').onsubmit = async (e) => {
+                        e.preventDefault();
+                        const f = e.target;
+                        await fetch('/api/permissions', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ name: f.name.value, description: f.description.value }),
+                        });
+                        fetchAndRender();
+                };
                 document.getElementById('update-permission-form').onsubmit = async (e) => {
                         e.preventDefault();
-                        const form = e.target;
+                        const f = e.target;
                         await fetch('/api/permissions', {
                                 method: 'PATCH',
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({
-                                        name: form.name.value,
-                                        new_name: form.new_name.value,
-                                        description: form.description.value,
+                                        name: f.name.value,
+                                        new_name: f.new_name.value,
+                                        description: f.description.value,
                                 }),
                         });
+                        fetchAndRender();
                 };
-
                 document.getElementById('delete-permission-form').onsubmit = async (e) => {
                         e.preventDefault();
-                        const form = e.target;
+                        const f = e.target;
                         await fetch('/api/permissions', {
                                 method: 'DELETE',
                                 headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: form.name.value }),
+                                body: JSON.stringify({ name: f.name.value }),
                         });
+                        fetchAndRender();
+                };
+
+                document.getElementById('add-role-form').onsubmit = async (e) => {
+                        e.preventDefault();
+                        const f = e.target;
+                        const selected = Array.from(document.querySelectorAll('#add-role-perms input:checked')).map(
+                                (i) => i.value
+                        );
+                        await fetch('/api/roles', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ name: f.name.value, permissions: selected }),
+                        });
+                        fetchAndRender();
+                };
+
+                document.getElementById('update-role-form').onsubmit = async (e) => {
+                        e.preventDefault();
+                        const f = e.target;
+                        const selected = Array.from(document.querySelectorAll('#update-role-perms input:checked')).map(
+                                (i) => i.value
+                        );
+                        await fetch(`/api/roles?id=${f.id.value}`, {
+                                method: 'PATCH',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ name: f.name.value, permissions: selected }),
+                        });
+                        fetchAndRender();
+                };
+
+                document.getElementById('delete-role-form').onsubmit = async (e) => {
+                        e.preventDefault();
+                        const f = e.target;
+                        await fetch(`/api/roles?id=${f.id.value}`, { method: 'DELETE' });
+                        fetchAndRender();
                 };
         });
 </script>

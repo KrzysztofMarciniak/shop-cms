@@ -7,6 +7,6 @@ if [[ "$response" != "y" && "$response" != "Y" ]]; then
 fi
 
 echo "Cleaning and resetting MongoDB database..."
-docker compose -f docker-compose.dev.yml exec mongo mongosh shop-cms --eval "db.dropDatabase()"
+docker compose -f docker-compose.dev.yml exec mongo mongosh appdb --eval "db.dropDatabase()"
 echo "Inserting predefined roles..."
 docker compose -f docker-compose.dev.yml exec go-app go run main.go --init-roles
