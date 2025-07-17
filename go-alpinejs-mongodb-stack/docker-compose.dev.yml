@@ -11,6 +11,8 @@ services:
     ports:
       - "8080:8080"
     environment:
+    #MB
+      - CACHE_SIZE=200
       - MONGO_URI=mongodb://mongo:27017/appdb
       - ADMIN_PASSWORD=adminpassword
       - ADMIN_MAIL=admin@admin.com

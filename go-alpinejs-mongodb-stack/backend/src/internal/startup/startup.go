@@ -11,6 +11,7 @@ import (
 	"log"
 	"os"
 	"time"
+	"strconv"
 
 	"encoding/gob"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -21,7 +22,7 @@ func ExecuteStartup() {
 		gobRegister,
 		cacheENV,
 		connectDB,
-		insertPredefinedRoles,
+		insertPredefinedRolesAndPermissions,
 		initRistrettoCache,
 		mongoDBEmailUniqueIndex,
 		createAdminAccount,
@@ -35,6 +36,7 @@ func gobRegister() {
 	gob.Register(primitive.M{})
 	gob.Register(time.Time{})
 	gob.Register(primitive.ObjectID{})
+	gob.Register([]primitive.ObjectID{})
 }
 
 var Cfg Config
@@ -49,16 +51,27 @@ type Config struct {
 }
 
 func initRistrettoCache() {
+	cacheSizeStr := os.Getenv("CACHE_SIZE")
+	if cacheSizeStr == "" {
+		log.Fatalf("CACHE_SIZE ENV NOT SET.")
+	}
+
+	cacheSize, err := strconv.ParseInt(cacheSizeStr, 10, 64)
+	if err != nil {
+		log.Fatalf("Invalid CACHE_SIZE value: %v", err)
+	}
+
 	cache, err := ristretto.NewCache(&ristretto.Config{
-		NumCounters: 1e7,               // track frequency of 10 million keys
-		MaxCost:     200 * 1024 * 1024, // 200 MB max cost
+		NumCounters: 1e7,                    // track frequency of 10 million keys
+		MaxCost:     cacheSize * 1024 * 1024, // cacheSize MB max cost
 		BufferItems: 64,
 	})
 	if err != nil {
 		log.Fatalf("Failed to initialize cache: %v", err)
 	}
+
 	Cfg.Cache = cache
-	log.Println("Ristretto cache initialized with 200MB capacity")
+	log.Printf("Ristretto cache initialized with %dMB capacity", cacheSize)
 }
 
 func cacheENV() {
@@ -156,27 +169,27 @@ func createAdminAccount() {
 	log.Println("Admin account created.")
 }
 
-// generates Role{Name, Permissions[]} from AllPermissions
-func roleMapFromPermissions() map[string]*models.Role {
-	roleMap := map[string]*models.Role{}
-
-	for _, perm := range models.AllPermissions {
-		for _, role := range perm.Roles {
-			if _, ok := roleMap[role]; !ok {
-				roleMap[role] = &models.Role{Name: role}
-			}
-			roleMap[role].Permissions = append(roleMap[role].Permissions, perm.Name)
-		}
-	}
-	return roleMap
-}
-
-func insertPredefinedRoles() {
+func insertPredefinedRolesAndPermissions() {
+	permissionsColl := Cfg.Client.Database(Cfg.DBName).Collection("permissions")
 	rolesColl := Cfg.Client.Database(Cfg.DBName).Collection("roles")
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	for _, role := range roleMapFromPermissions() {
+	// Insert or update permissions
+	for _, perm := range models.AllPermissions {
+		filter := bson.M{"name": perm.Name}
+		update := bson.M{"$set": perm}
+		opts := options.Update().SetUpsert(true)
+		_, err := permissionsColl.UpdateOne(ctx, filter, update, opts)
+		if err != nil {
+			log.Printf("Failed to upsert permission %s: %v", perm.Name, err)
+		} else {
+			log.Printf("Inserted/updated permission: %s", perm.Name)
+		}
+	}
+
+	// Insert or update roles
+	for _, role := range models.AllRoles {
 		filter := bson.M{"name": role.Name}
 		update := bson.M{"$set": role}
 		opts := options.Update().SetUpsert(true)

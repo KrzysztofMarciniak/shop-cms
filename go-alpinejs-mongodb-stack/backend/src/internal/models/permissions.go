@@ -1,30 +1,34 @@
 package models
 
+import "go.mongodb.org/mongo-driver/bson/primitive"
+
+// 'permissions'
 type Permission struct {
-	Name        string   `bson:"name"`        // e.g. "product:add"
-	Description string   `bson:"description"` //
-	Roles       []string `bson:"roles"`       // roles this permission belongs to
+	ID          primitive.ObjectID `bson:"_id,omitempty"`
+	Name        string             `bson:"name"`        // e.g. "product:add"
+	Description string             `bson:"description"` //
 }
 
+
 var AllPermissions = []Permission{
-	{"roles:manage", "Manage roles", []string{"admin"}},
-	{"permissions:manage", "Manage permissions", []string{"admin"}},
+	{ID: primitive.NewObjectID(), Name: "roles:manage", Description: "Manage roles"},
+	{ID: primitive.NewObjectID(), Name: "permissions:manage", Description: "Manage permissions"},
 
-	{"product:add", "Add products", []string{"admin"}},
-	{"product:edit", "Edit products", []string{"admin"}},
-	{"product:delete", "Delete products", []string{"admin"}},
+	{ID: primitive.NewObjectID(), Name: "product:add", Description: "Add products"},
+	{ID: primitive.NewObjectID(), Name: "product:edit", Description: "Edit products"},
+	{ID: primitive.NewObjectID(), Name: "product:delete", Description: "Delete products"},
 
-	{"review:add", "Add reviews", []string{"admin", "verified_email"}},
-	{"review:edit", "Edit reviews", []string{"admin"}},
-	{"review:delete", "Delete reviews", []string{"admin"}},
+	{ID: primitive.NewObjectID(), Name: "review:add", Description: "Add reviews"},
+	{ID: primitive.NewObjectID(), Name: "review:edit", Description: "Edit reviews"},
+	{ID: primitive.NewObjectID(), Name: "review:delete", Description: "Delete reviews"},
 
-	{"image:upload", "Upload an image", []string{"admin", "verified_email"}},
+	{ID: primitive.NewObjectID(), Name: "image:upload", Description: "Upload an image"},
 
-	{"user:view:basic", "View basic user profiles", []string{"admin"}},
-	{"user:view:full", "View full user profiles", []string{"admin"}},
-	{"user:manage", "Manage user account", []string{"admin"}},
-	{"user:password:reset", "Reset user passwords", []string{"admin"}},
-	{"user:ban", "Ban users", []string{"admin"}},
+	{ID: primitive.NewObjectID(), Name: "user:view:basic", Description: "View basic user profiles"},
+	{ID: primitive.NewObjectID(), Name: "user:view:full", Description: "View full user profiles"},
+	{ID: primitive.NewObjectID(), Name: "user:manage", Description: "Manage user account"},
+	{ID: primitive.NewObjectID(), Name: "user:password:reset", Description: "Reset user passwords"},
+	{ID: primitive.NewObjectID(), Name: "user:ban", Description: "Ban users"},
 
-	{"user:edit:self", "Edit own profile", []string{"admin", "verified_email"}},
+	{ID: primitive.NewObjectID(), Name: "user:edit:self", Description: "Edit own profile"},
 }

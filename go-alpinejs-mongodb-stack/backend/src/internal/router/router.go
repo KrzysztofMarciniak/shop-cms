@@ -36,7 +36,8 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/sessions/list", session.ListSessionsHandler).Methods("GET")
 	protected.HandleFunc("/sessions/revoke", session.RevokeSessionHandler).Methods("POST")
 	protected.HandleFunc("/history", history.LoginHistoryHandler).Methods("GET")
-	protected.HandleFunc("/roles", role.GetAllRoles).Methods("GET")
+	protected.HandleFunc("/roles", role.GetAllRolesHandler).Methods("GET")
+	protected.HandleFunc("/roles/full", role.GetAllRolesWithPermissionsHandler).Methods("GET")
 
 	// User routes
 	protected.HandleFunc("/users/me", user.GetCurrentUserHandler).Methods("GET")
