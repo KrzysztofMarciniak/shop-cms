@@ -18,17 +18,17 @@ import (
 )
 
 func SessionStatus(w http.ResponseWriter, r *http.Request) {
-	respond.OK(w, "SessionStatus_Success")
+	respond.OK(w)
 }
 
 func RoleCheckHandler(w http.ResponseWriter, r *http.Request) {
 	role := r.URL.Query().Get("role")
 	if role == "" {
-		http.Error(w, "", http.StatusBadRequest)
+		respond.BadRequest(w)
 		return
 	}
 	if !middleware.UserHasRole(r.Context(), role) {
-		http.Error(w, "", http.StatusUnauthorized)
+		respond.Unauthorized(w)
 		return
 	}
 	w.WriteHeader(http.StatusOK)
@@ -84,7 +84,7 @@ func ListSessionsHandler(w http.ResponseWriter, r *http.Request) {
 
 	sessions, err := db.FindManyDecodedIn[models.Session]("sessions", filter, opts)
 	if err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 
@@ -170,13 +170,12 @@ func RevokeSessionHandler(w http.ResponseWriter, r *http.Request) {
 
 	filter := bson.M{
 		"_id":    bson.M{"$in": objectIDs},
-		"userId": user.ID, // Use user.ID directly
+		"userId": user.ID, 
 	}
 	update := bson.M{"$set": bson.M{"valid": false}}
 
-	// Use UpdateManyIn to update the sessions and invalidate the cache.
 	if _, err := db.UpdateManyIn("sessions", filter, update); err != nil {
-		respond.ServerError(w, "Generic_Error_Server")
+		respond.ServerErrorWithText(w)
 		return
 	}
 
