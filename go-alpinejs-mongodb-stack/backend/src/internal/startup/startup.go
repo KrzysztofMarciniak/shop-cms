@@ -10,8 +10,8 @@ import (
 	"golang.org/x/crypto/bcrypt"
 	"log"
 	"os"
-	"time"
 	"strconv"
+	"time"
 
 	"encoding/gob"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -62,7 +62,7 @@ func initRistrettoCache() {
 	}
 
 	cache, err := ristretto.NewCache(&ristretto.Config{
-		NumCounters: 1e7,                    // track frequency of 10 million keys
+		NumCounters: 1e7,                     // track frequency of 10 million keys
 		MaxCost:     cacheSize * 1024 * 1024, // cacheSize MB max cost
 		BufferItems: 64,
 	})

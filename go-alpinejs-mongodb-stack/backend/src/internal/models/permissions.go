@@ -9,7 +9,6 @@ type Permission struct {
 	Description string             `bson:"description"` //
 }
 
-
 var AllPermissions = []Permission{
 	{ID: primitive.NewObjectID(), Name: "roles:manage", Description: "Manage roles"},
 	{ID: primitive.NewObjectID(), Name: "permissions:manage", Description: "Manage permissions"},

@@ -8,8 +8,8 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo/options"
 
-	"net/http"
 	"encoding/json"
+	"net/http"
 )
 
 func GetAllPermissionsHandler(w http.ResponseWriter, r *http.Request) {

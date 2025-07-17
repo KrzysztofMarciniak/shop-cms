@@ -5,14 +5,14 @@ import (
 	"backend/src/internal/middleware"
 	"backend/src/internal/models"
 	"backend/src/internal/respond"
-	"go.mongodb.org/mongo-driver/bson"
 	"context"
+	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo/options"
 	"net/http"
 )
 
 func GetAllRolesHandler(w http.ResponseWriter, r *http.Request) {
-	if !middleware.UserHasPermission(r.Context(),"user:view:basic") {
+	if !middleware.UserHasPermission(r.Context(), "user:view:basic") {
 		respond.UnauthorizedWithText(w)
 		return
 	}

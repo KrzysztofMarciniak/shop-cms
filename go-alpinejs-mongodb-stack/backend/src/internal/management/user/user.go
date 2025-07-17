@@ -19,15 +19,16 @@ import (
 
 // Models (unchanged from original, assumed to be in models package)
 type User = models.User
+
 // UserChangeHistoryResponse extends UserChangeHistory with ChangedByName for the response
 type UserChangeHistoryResponse struct {
-	UserID      primitive.ObjectID `json:"userID"`
-	Field       string             `json:"field"`
-	OldValue    string             `json:"oldValue"`
-	NewValue    string             `json:"newValue"`
-	ChangedAt   time.Time          `json:"changedAt"`
-	ChangedBy   primitive.ObjectID `json:"changedBy"`
-	ChangedByName string           `json:"changedByName"`
+	UserID        primitive.ObjectID `json:"userID"`
+	Field         string             `json:"field"`
+	OldValue      string             `json:"oldValue"`
+	NewValue      string             `json:"newValue"`
+	ChangedAt     time.Time          `json:"changedAt"`
+	ChangedBy     primitive.ObjectID `json:"changedBy"`
+	ChangedByName string             `json:"changedByName"`
 }
 
 // UserForName holds user details for mapping changedBy to names
@@ -36,6 +37,7 @@ type UserForName struct {
 	FirstName string             `bson:"firstName"`
 	Surname   string             `bson:"surname"`
 }
+
 // Request structs
 type UpdateUserRequest struct {
 	FirstName *string `json:"firstName,omitempty"`
@@ -306,7 +308,6 @@ func UpdateUserPasswordHandler(w http.ResponseWriter, r *http.Request) {
 // @Failure      401  {object}  map[string]string  "lang_code: Generic_Unauthorized"
 // @Failure      500  {object}  map[string]string  "lang_code: Generic_Error_Server"
 // @Router       /users/me/history [get]
-//
 func GetCurrentUserHistoryHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		respond.MethodNotAllowedWithText(w)

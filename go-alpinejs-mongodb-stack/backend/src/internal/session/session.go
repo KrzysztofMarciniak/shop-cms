@@ -34,7 +34,6 @@ func RoleCheckHandler(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 }
 
-
 // ListSessionsHandler handles listing user sessions
 //
 // @Summary      List user sessions
@@ -170,7 +169,7 @@ func RevokeSessionHandler(w http.ResponseWriter, r *http.Request) {
 
 	filter := bson.M{
 		"_id":    bson.M{"$in": objectIDs},
-		"userId": user.ID, 
+		"userId": user.ID,
 	}
 	update := bson.M{"$set": bson.M{"valid": false}}
 
