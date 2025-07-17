@@ -40,6 +40,9 @@ func SetupRoutes() http.Handler {
 
 	protected.HandleFunc("/roles", role.GetAllRolesHandler).Methods("GET")
 	protected.HandleFunc("/roles/full", role.GetAllRolesWithPermissionsHandler).Methods("GET")
+	protected.HandleFunc("/roles", role.AddRoleHandler).Methods("POST") 
+	protected.HandleFunc("/roles", role.UpdateRoleHandler).Methods("PATCH") 
+	protected.HandleFunc("/roles", role.DeleteRoleHandler).Methods("DELETE") 
 
 	protected.HandleFunc("/permissions", permissions.GetAllPermissionsHandler).Methods("GET")
 	protected.HandleFunc("/permissions", permissions.AddPermissionHandler).Methods("POST")

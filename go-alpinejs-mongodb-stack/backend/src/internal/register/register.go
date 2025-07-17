@@ -107,7 +107,6 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 		CreatedAt:     time.Now(),
 	}
 
-	// Use db.InsertOneInto to insert the new user, and invalidate cache.
 	if _, err := db.InsertOneInto("users", user, bson.M{"email": email}); err != nil {
 		respond.ServerError(w, "Generic_Error_Server")
 		return
