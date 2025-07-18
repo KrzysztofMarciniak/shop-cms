@@ -539,7 +539,7 @@
                                                                         Password Update
                                                                 </h3>
                                                                 <div class="space-y-4">
-                                                                        <div class="input-group">
+                                                                        <div class="relative">
                                                                                 <label class="block text-sm font-semibold text-gray-900 mb-2">Current Password</label>
                                                                                 <input
                                                                                         :type="showCurrentPassword ? 'text' : 'password'"
@@ -550,7 +550,7 @@
                                                                                 <button
                                                                                         type="button"
                                                                                         @click="showCurrentPassword = !showCurrentPassword"
-                                                                                        class="absolute right-3 top-9 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
+                                                                                        class="absolute right-3 top-11 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
                                                                                         :title="showCurrentPassword ? 'Hide password' : 'Show password'"
                                                                                 >
                                                                                         <svg x-show="!showCurrentPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -564,7 +564,7 @@
                                                                                         </svg>
                                                                                 </button>
                                                                         </div>
-                                                                        <div class="input-group">
+                                                                        <div class="relative">
                                                                                 <label class="block text-sm font-semibold text-gray-900 mb-2">New Password</label>
                                                                                 <input
                                                                                         :type="showNewPassword ? 'text' : 'password'"
@@ -575,7 +575,7 @@
                                                                                 <button
                                                                                         type="button"
                                                                                         @click="showNewPassword = !showNewPassword"
-                                                                                        class="absolute right-3 top-9 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
+                                                                                        class="absolute right-3 top-11 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
                                                                                         :title="showNewPassword ? 'Hide password' : 'Show password'"
                                                                                 >
                                                                                         <svg x-show="!showNewPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
