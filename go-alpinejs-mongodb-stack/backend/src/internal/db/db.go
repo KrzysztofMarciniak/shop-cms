@@ -7,6 +7,8 @@ import (
 	"context"
 	"fmt"
 	"time"
+	"strconv"
+	"net/http"
 
 	"go.mongodb.org/mongo-driver/mongo"
 
@@ -261,4 +263,9 @@ func DeleteManyFrom(collectionName string, filter interface{}) (*mongo.DeleteRes
 		invalidateCache(collectionName)
 	}
 	return res, err
+}
+func QueryPage(r *http.Request) int {
+    p, _ := strconv.Atoi(r.URL.Query().Get("page"))
+    if p < 1 { return 1 }
+    return p
 }

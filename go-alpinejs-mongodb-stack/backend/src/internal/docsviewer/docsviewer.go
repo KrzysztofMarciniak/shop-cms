@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"strings"
 	"sync"
+	"backend/src/internal/middleware"
+	"backend/src/internal/respond"
 )
 
 type Property struct {
@@ -178,6 +180,10 @@ func buildHTML() string {
 }
 
 func DocsViewer(w http.ResponseWriter, r *http.Request) {
+	if !middleware.UserHasPermission(r.Context(), "product:add") {
+		respond.UnauthorizedWithText(w)
+		return
+	}
 	cacheOnce.Do(func() { cachedHTML = buildHTML() })
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "public, max-age=300")

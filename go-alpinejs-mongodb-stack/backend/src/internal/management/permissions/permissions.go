@@ -103,5 +103,5 @@ func UpdatePermissionHandler(w http.ResponseWriter, r *http.Request) {
 		respond.ServerErrorWithText(w)
 		return
 	}
-	respond.OK(w, "")
+	respond.OK(w)
 }

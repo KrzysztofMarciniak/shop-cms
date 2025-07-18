@@ -2,13 +2,13 @@ package router
 
 import (
 	"backend/src/internal/date"
-	"backend/src/internal/db"
 	"backend/src/internal/docsviewer"
 	"backend/src/internal/health"
 	"backend/src/internal/history"
 	"backend/src/internal/login"
 	"backend/src/internal/logout"
 	"backend/src/internal/management/permissions"
+	"backend/src/internal/management/product"
 	"backend/src/internal/management/role"
 	"backend/src/internal/management/user"
 	"backend/src/internal/middleware"
@@ -24,14 +24,21 @@ func SetupRoutes() http.Handler {
 	// Public routes
 	router.HandleFunc("/health", health.HealthHandler).Methods("GET")
 	router.HandleFunc("/date", date.DateHandler).Methods("GET")
-	router.HandleFunc("/db", db.StatusHandler).Methods("GET")
-	router.HandleFunc("/docs", docsviewer.DocsViewer).Methods("GET")
 	router.HandleFunc("/register", register.RegisterHandler).Methods("POST")
 	router.HandleFunc("/login", login.LoginHandler).Methods("POST")
 	router.HandleFunc("/logout", logout.LogoutHandler).Methods("POST")
 
+	router.HandleFunc("/products", product.GetAllProducts).Methods("GET")
+	router.HandleFunc("/products/basic", product.GetAllProductsBasicInfo).Methods("GET")
+	router.HandleFunc("/products/price", product.GetAllProductsByPrice).Methods("GET")
+	router.HandleFunc("/products/age", product.GetAllProductsByAge).Methods("GET")
+	router.HandleFunc("/products/bought", product.GetAllProductsByBought).Methods("GET")
+	router.HandleFunc("/products/count", product.GetNumberOfProductsInStore).Methods("GET")
+	router.HandleFunc("/products/view", product.GetInfoAboutProductByID).Methods("GET")
+
 	// Protected routes
 	protected := mux.NewRouter()
+	protected.HandleFunc("/docs", docsviewer.DocsViewer).Methods("GET")
 	protected.HandleFunc("/role", session.RoleCheckHandler).Methods("GET")
 	protected.HandleFunc("/session", session.SessionStatus).Methods("GET")
 	protected.HandleFunc("/sessions/list", session.ListSessionsHandler).Methods("GET")
@@ -40,9 +47,9 @@ func SetupRoutes() http.Handler {
 
 	protected.HandleFunc("/roles", role.GetAllRolesHandler).Methods("GET")
 	protected.HandleFunc("/roles/full", role.GetAllRolesWithPermissionsHandler).Methods("GET")
-	protected.HandleFunc("/roles", role.AddRoleHandler).Methods("POST") 
-	protected.HandleFunc("/roles", role.UpdateRoleHandler).Methods("PATCH") 
-	protected.HandleFunc("/roles", role.DeleteRoleHandler).Methods("DELETE") 
+	protected.HandleFunc("/roles", role.AddRoleHandler).Methods("POST")
+	protected.HandleFunc("/roles", role.UpdateRoleHandler).Methods("PATCH")
+	protected.HandleFunc("/roles", role.DeleteRoleHandler).Methods("DELETE")
 
 	protected.HandleFunc("/permissions", permissions.GetAllPermissionsHandler).Methods("GET")
 	protected.HandleFunc("/permissions", permissions.AddPermissionHandler).Methods("POST")
@@ -59,6 +66,10 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/users/{id}", user.AdminUpdateUserProfileHandler).Methods("PATCH")
 	protected.HandleFunc("/users/{id}/roles", user.AdminUpdateUserRolesHandler).Methods("PATCH")
 	protected.HandleFunc("/users/{id}/password/reset", user.AdminResetUserPasswordHandler).Methods("POST")
+
+	protected.HandleFunc("/products", product.AddProduct).Methods("POST")
+	protected.HandleFunc("/products", product.UpdateProduct).Methods("PATCH")
+	protected.HandleFunc("/products", product.DeleteProduct).Methods("DELETE")
 
 	// Apply authentication middleware to protected routes
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)

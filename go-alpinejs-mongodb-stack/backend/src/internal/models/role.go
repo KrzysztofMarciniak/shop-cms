@@ -27,6 +27,7 @@ var AllRoles = []Role{
 		AllPermissions[12].ID, // user:password:reset
 		AllPermissions[13].ID, // user:ban
 		AllPermissions[14].ID, // user:edit:self
+		AllPermissions[15].ID, // api:view
 	}},
 	{ID: primitive.NewObjectID(), Name: "verified_email", Permissions: []primitive.ObjectID{
 		AllPermissions[5].ID,  // review:add

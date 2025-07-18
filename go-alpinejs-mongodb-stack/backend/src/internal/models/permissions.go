@@ -30,4 +30,5 @@ var AllPermissions = []Permission{
 	{ID: primitive.NewObjectID(), Name: "user:ban", Description: "Ban users"},
 
 	{ID: primitive.NewObjectID(), Name: "user:edit:self", Description: "Edit own profile"},
+	{ID: primitive.NewObjectID(), Name: "api:view", Description: "Able to view api docs"},
 }

@@ -6,6 +6,7 @@ import (
 )
 
 // Product represents an item for sale.
+// 'products'
 type Product struct {
 	ID          primitive.ObjectID `bson:"_id,omitempty"`
 	SKU         string             `bson:"sku"` // unique stock keeping unit
@@ -18,6 +19,7 @@ type Product struct {
 	Active      bool               `bson:"active"`   // available for sale
 	CreatedAt   time.Time          `bson:"createdAt"`
 	UpdatedAt   time.Time          `bson:"updatedAt"`
+	TimesBought int                `bson:"timesBought"` // number of purchases
 }
 
 // ProductHistoryType enumerates fields that can change.
@@ -33,6 +35,7 @@ const (
 )
 
 // ProductChangeHistory records changes for products.
+// 'product_change_history'
 type ProductChangeHistory struct {
 	ID          primitive.ObjectID `bson:"_id,omitempty"`
 	ProductID   primitive.ObjectID `bson:"productID"`

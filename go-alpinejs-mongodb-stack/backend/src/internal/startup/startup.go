@@ -175,29 +175,43 @@ func insertPredefinedRolesAndPermissions() {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	// Insert or update permissions
+	// Insert or update permissions only if not exists
 	for _, perm := range models.AllPermissions {
 		filter := bson.M{"name": perm.Name}
-		update := bson.M{"$set": perm}
-		opts := options.Update().SetUpsert(true)
-		_, err := permissionsColl.UpdateOne(ctx, filter, update, opts)
+		count, err := permissionsColl.CountDocuments(ctx, filter)
 		if err != nil {
-			log.Printf("Failed to upsert permission %s: %v", perm.Name, err)
+			log.Printf("Count error for permission %s: %v", perm.Name, err)
+			continue
+		}
+		if count == 0 {
+			_, err := permissionsColl.InsertOne(ctx, perm)
+			if err != nil {
+				log.Printf("Failed to insert permission %s: %v", perm.Name, err)
+			} else {
+				log.Printf("Inserted permission: %s", perm.Name)
+			}
 		} else {
-			log.Printf("Inserted/updated permission: %s", perm.Name)
+			log.Printf("Permission exists: %s", perm.Name)
 		}
 	}
 
-	// Insert or update roles
+	// Insert or update roles only if not exists
 	for _, role := range models.AllRoles {
 		filter := bson.M{"name": role.Name}
-		update := bson.M{"$set": role}
-		opts := options.Update().SetUpsert(true)
-		_, err := rolesColl.UpdateOne(ctx, filter, update, opts)
+		count, err := rolesColl.CountDocuments(ctx, filter)
 		if err != nil {
-			log.Printf("Failed to upsert role %s: %v", role.Name, err)
+			log.Printf("Count error for role %s: %v", role.Name, err)
+			continue
+		}
+		if count == 0 {
+			_, err := rolesColl.InsertOne(ctx, role)
+			if err != nil {
+				log.Printf("Failed to insert role %s: %v", role.Name, err)
+			} else {
+				log.Printf("Inserted role: %s", role.Name)
+			}
 		} else {
-			log.Printf("Inserted/updated role: %s", role.Name)
+			log.Printf("Role exists: %s", role.Name)
 		}
 	}
 }
