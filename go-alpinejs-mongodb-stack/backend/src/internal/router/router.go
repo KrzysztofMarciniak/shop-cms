@@ -70,6 +70,7 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/products", product.AddProduct).Methods("POST")
 	protected.HandleFunc("/products", product.UpdateProduct).Methods("PATCH")
 	protected.HandleFunc("/products", product.DeleteProduct).Methods("DELETE")
+	protected.HandleFunc("/products/history", product.GetHistoryByID).Methods("GET")
 
 	// Apply authentication middleware to protected routes
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)

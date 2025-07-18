@@ -8,18 +8,19 @@ import (
 // Product represents an item for sale.
 // 'products'
 type Product struct {
-	ID          primitive.ObjectID `bson:"_id,omitempty"`
-	SKU         string             `bson:"sku"` // unique stock keeping unit
-	Name        string             `bson:"name"`
-	Description string             `bson:"description"`
-	Category    string             `bson:"category,omitempty"`
-	Price       float64            `bson:"price"`    // current price
-	Currency    string             `bson:"currency"` // e.g. "USD", "EUR"
-	InStock     int                `bson:"inStock"`  // quantity available
-	Active      bool               `bson:"active"`   // available for sale
-	CreatedAt   time.Time          `bson:"createdAt"`
-	UpdatedAt   time.Time          `bson:"updatedAt"`
-	TimesBought int                `bson:"timesBought"` // number of purchases
+	ID                primitive.ObjectID `bson:"_id,omitempty"`
+	SKU               string             `bson:"sku"` // unique stock keeping unit
+	Name              string             `bson:"name"`
+	Description       string             `bson:"description"`
+	Category          string             `bson:"category,omitempty"`
+	Price             float64            `bson:"price"`    // current price
+	Currency          string             `bson:"currency"` // e.g. "USD", "EUR"
+	InStock           int                `bson:"inStock"`  // quantity available
+	Active            bool               `bson:"active"`   // available for sale
+	CreatedAt         time.Time          `bson:"createdAt"`
+	UpdatedAt         time.Time          `bson:"updatedAt"`
+	TimesBought       int                `bson:"timesBought"` // number of purchases
+	LowestPrice30Days float64            `bson:"lowestPrice30Days"`
 }
 
 // ProductHistoryType enumerates fields that can change.

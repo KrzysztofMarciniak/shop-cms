@@ -37,6 +37,7 @@ func gobRegister() {
 	gob.Register(time.Time{})
 	gob.Register(primitive.ObjectID{})
 	gob.Register([]primitive.ObjectID{})
+	gob.Register(models.ProductHistoryName)
 }
 
 var Cfg Config

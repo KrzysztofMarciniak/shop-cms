@@ -60,78 +60,119 @@
                 </div>
 
                 <template x-if="selected">
-                        <section class="mt-10 bg-white p-6 rounded shadow max-w-xl">
-                                <h3 class="text-xl font-semibold mb-4">Product Details</h3>
-                                <pre
-                                        class="bg-gray-100 p-4 rounded text-sm mb-4 overflow-auto max-h-64"
-                                        x-text="JSON.stringify(selected, null, 2)"
-                                ></pre>
+                        <section
+                                class="mt-10 bg-white p-6 rounded shadow max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-6"
+                        >
+                                <!-- Product Info -->
+                                <div>
+                                        <h3 class="text-xl font-semibold mb-4">Product Details</h3>
+                                        <pre
+                                                class="bg-gray-100 p-4 rounded text-sm mb-4 overflow-auto max-h-64"
+                                                x-text="JSON.stringify(selected, null, 2)"
+                                        ></pre>
+                                        <form @submit.prevent="updateProduct" class="space-y-4">
+                                                <input
+                                                        type="text"
+                                                        x-model="selected.Name"
+                                                        class="w-full border px-3 py-2 rounded"
+                                                        required
+                                                />
+                                                <textarea
+                                                        x-model="selected.Description"
+                                                        class="w-full border px-3 py-2 rounded"
+                                                ></textarea>
+                                                <input
+                                                        type="text"
+                                                        x-model="selected.Category"
+                                                        class="w-full border px-3 py-2 rounded"
+                                                />
+                                                <input
+                                                        type="number"
+                                                        step="0.01"
+                                                        x-model.number="selected.Price"
+                                                        class="w-full border px-3 py-2 rounded"
+                                                        required
+                                                />
+                                                <input
+                                                        type="text"
+                                                        x-model="selected.Currency"
+                                                        class="w-full border px-3 py-2 rounded"
+                                                />
+                                                <input
+                                                        type="number"
+                                                        x-model.number="selected.InStock"
+                                                        class="w-full border px-3 py-2 rounded"
+                                                        required
+                                                />
+                                                <label class="inline-flex items-center space-x-2">
+                                                        <input type="checkbox" x-model="selected.Active" />
+                                                        <span>Active</span>
+                                                </label>
+                                                <div class="flex space-x-2">
+                                                        <button
+                                                                class="px-4 py-2 bg-blue-600 text-white rounded"
+                                                                type="submit"
+                                                        >
+                                                                Update
+                                                        </button>
+                                                        <button
+                                                                class="px-4 py-2 bg-red-600 text-white rounded"
+                                                                type="button"
+                                                                @click="deleteProduct"
+                                                        >
+                                                                Delete
+                                                        </button>
+                                                </div>
+                                        </form>
+                                        <template x-if="message">
+                                                <div
+                                                        class="mt-4 p-4 rounded text-white"
+                                                        :class="messageType === 'error' ? 'bg-red-600' : 'bg-green-600'"
+                                                        x-text="message"
+                                                ></div>
+                                        </template>
+                                </div>
 
-                                <form @submit.prevent="updateProduct" class="space-y-4">
-                                        <input
-                                                type="text"
-                                                x-model="selected.Name"
-                                                class="w-full border px-3 py-2 rounded"
-                                                required
-                                        />
-                                        <textarea
-                                                x-model="selected.Description"
-                                                class="w-full border px-3 py-2 rounded"
-                                        ></textarea>
-                                        <input
-                                                type="text"
-                                                x-model="selected.Category"
-                                                class="w-full border px-3 py-2 rounded"
-                                        />
-                                        <input
-                                                type="number"
-                                                step="0.01"
-                                                x-model.number="selected.Price"
-                                                class="w-full border px-3 py-2 rounded"
-                                                required
-                                        />
-                                        <input
-                                                type="text"
-                                                x-model="selected.Currency"
-                                                class="w-full border px-3 py-2 rounded"
-                                        />
-                                        <input
-                                                type="number"
-                                                x-model.number="selected.InStock"
-                                                class="w-full border px-3 py-2 rounded"
-                                                required
-                                        />
-                                        <label class="inline-flex items-center space-x-2">
-                                                <input type="checkbox" x-model="selected.Active" />
-                                                <span>Active</span>
-                                        </label>
-                                        <div class="flex space-x-2">
-                                                <button class="px-4 py-2 bg-blue-600 text-white rounded" type="submit">
-                                                        Update
-                                                </button>
-                                                <button
-                                                        class="px-4 py-2 bg-red-600 text-white rounded"
-                                                        type="button"
-                                                        @click="deleteProduct"
-                                                >
-                                                        Delete
-                                                </button>
+                                <!-- Change History -->
+                                <div>
+                                        <h3 class="text-xl font-semibold mb-4">Change History</h3>
+                                        <div class="max-h-[500px] overflow-y-auto border rounded p-4 bg-gray-50">
+                                                <template x-if="selectedHistory.length === 0">
+                                                        <p class="text-sm text-gray-500">No history found.</p>
+                                                </template>
+                                                <template x-for="h in selectedHistory" :key="h.ID">
+                                                        <div class="mb-4 border-b pb-2">
+                                                                <p>
+                                                                        <strong>Field:</strong>
+                                                                        <span x-text="h.Field"></span>
+                                                                </p>
+                                                                <p>
+                                                                        <strong>Old:</strong>
+                                                                        <span x-text="h.OldValue"></span>
+                                                                </p>
+                                                                <p>
+                                                                        <strong>New:</strong>
+                                                                        <span x-text="h.NewValue"></span>
+                                                                </p>
+                                                                <p>
+                                                                        <strong>Changed At:</strong>
+                                                                        <span
+                                                                                x-text="new Date(h.ChangedAt).toLocaleString()"
+                                                                        ></span>
+                                                                </p>
+                                                                <p>
+                                                                        <strong>By:</strong>
+                                                                        <span x-text="h.ChangedBy"></span>
+                                                                </p>
+                                                        </div>
+                                                </template>
                                         </div>
-                                </form>
-
-                                <template x-if="message">
-                                        <div
-                                                class="mt-4 p-4 rounded text-white"
-                                                :class="messageType === 'error' ? 'bg-red-600' : 'bg-green-600'"
-                                                x-text="message"
-                                        ></div>
-                                </template>
+                                </div>
                         </section>
                 </template>
 
                 <section class="mt-10 bg-white p-6 rounded shadow max-w-xl">
                         <h3 class="text-xl font-semibold mb-4">Add New Product</h3>
-
                         <form @submit.prevent="addProduct" class="space-y-4">
                                 <input
                                         type="text"
@@ -183,11 +224,9 @@
                                         <input type="checkbox" x-model="newProduct.Active" />
                                         <span>Active</span>
                                 </label>
-
                                 <button class="px-4 py-2 bg-green-600 text-white rounded" type="submit">
                                         Add Product
                                 </button>
-
                                 <template x-if="messageAdd">
                                         <div
                                                 class="mt-4 p-4 rounded text-white"
@@ -205,12 +244,12 @@
                 return {
                         list: [],
                         selected: null,
+                        selectedHistory: [],
                         message: '',
                         messageType: '',
                         page: 1,
                         limit: 20,
                         total: 0,
-
                         newProduct: {
                                 SKU: '',
                                 Name: '',
@@ -223,11 +262,9 @@
                         },
                         messageAdd: '',
                         messageAddType: '',
-
                         get totalPages() {
                                 return Math.ceil(this.total / this.limit) || 1;
                         },
-
                         async loadBasic() {
                                 this.message = '';
                                 try {
@@ -243,21 +280,22 @@
                                         this.messageType = 'error';
                                 }
                         },
-
                         async viewProduct(id) {
                                 if (!id) return;
                                 this.message = '';
                                 try {
-                                        const res = await fetch(`/api/products/view?id=${id}`);
-                                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                        const data = await res.json();
-                                        this.selected = data && typeof data === 'object' ? data : null;
+                                        const [res1, res2] = await Promise.all([
+                                                fetch(`/api/products/view?id=${id}`),
+                                                fetch(`/api/products/history?id=${id}`),
+                                        ]);
+                                        if (!res1.ok || !res2.ok) throw new Error('Fetch failed');
+                                        this.selected = await res1.json();
+                                        this.selectedHistory = await res2.json();
                                 } catch (e) {
                                         this.message = `View failed: ${e.message}`;
                                         this.messageType = 'error';
                                 }
                         },
-
                         async updateProduct() {
                                 if (!this.selected || !this.selected.SKU) return;
                                 this.message = '';
@@ -272,12 +310,12 @@
                                         this.messageType = 'success';
                                         await this.loadBasic();
                                         this.selected = null;
+                                        this.selectedHistory = [];
                                 } catch (e) {
                                         this.message = `Update failed: ${e.message}`;
                                         this.messageType = 'error';
                                 }
                         },
-
                         async deleteProduct() {
                                 if (!this.selected || !this.selected.SKU) return;
                                 this.message = '';
@@ -291,13 +329,13 @@
                                         this.message = 'Deleted successfully.';
                                         this.messageType = 'success';
                                         this.selected = null;
+                                        this.selectedHistory = [];
                                         await this.loadBasic();
                                 } catch (e) {
                                         this.message = `Delete failed: ${e.message}`;
                                         this.messageType = 'error';
                                 }
                         },
-
                         async addProduct() {
                                 this.messageAdd = '';
                                 try {
@@ -306,11 +344,7 @@
                                                 headers: { 'Content-Type': 'application/json' },
                                                 body: JSON.stringify(this.newProduct),
                                         });
-                                        if (!res.ok) {
-                                                if (res.status === 401) throw new Error('Unauthorized');
-                                                if (res.status === 400) throw new Error('Invalid input');
-                                                throw new Error(`HTTP ${res.status}`);
-                                        }
+                                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
                                         this.messageAdd = 'Product added successfully.';
                                         this.messageAddType = 'success';
                                         this.resetNewProduct();
@@ -320,7 +354,6 @@
                                         this.messageAddType = 'error';
                                 }
                         },
-
                         resetNewProduct() {
                                 this.newProduct = {
                                         SKU: '',
