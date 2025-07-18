@@ -839,6 +839,9 @@
                         rolesError: '',
                         showRolesNotification: false,
                         lastKnownRoles: [],
+                        profileDataLoaded: false,
+                        rolesDataLoaded: false,
+                        profileLoadingPromise: null,
                         profileForm: window.useFormHandler('/api/users/me', 'PATCH', ['firstName', 'surname', 'email']),
                         passwordForm: window.useFormHandler('/api/users/me/password', 'POST', [
                                 'currentPassword',
@@ -846,23 +849,61 @@
                         ]),
 
                         async init() {
+                                // Only load if not already loaded
+                                if (!this.profileDataLoaded) {
+                                        await this.loadProfileData();
+                                }
+                        },
+
+                        async loadProfileData(forceRefresh = false) {
+                                // Return existing data if already loaded and not forcing refresh
+                                if (this.profileDataLoaded && this.profile && this.profile.id && !forceRefresh) {
+                                        console.log('Using cached profile data'); // Debug log
+                                        return this.profile;
+                                }
+
+                                // If already loading, return the existing promise to prevent duplicate calls
+                                if (this.profileLoadingPromise && !forceRefresh) {
+                                        console.log('Profile already loading, waiting for existing call...'); // Debug log
+                                        return await this.profileLoadingPromise;
+                                }
+
+                                // Create the loading promise
+                                this.profileLoadingPromise = this.fetchProfileData();
+                                
                                 try {
+                                        const data = await this.profileLoadingPromise;
+                                        this.profileDataLoaded = true;
+                                        return data;
+                                } finally {
+                                        // Clear the promise when done (success or error)
+                                        this.profileLoadingPromise = null;
+                                }
+                        },
+
+                        async fetchProfileData() {
+                                try {
+                                        console.log('🔄 Making API call to /api/users/me'); // Debug log
                                         const res = await fetch('/api/users/me', {
                                                 method: 'GET',
                                                 headers: { 'Content-Type': 'application/json' },
                                         });
                                         if (!res.ok) throw new Error('Failed to fetch profile');
                                         const data = await res.json();
+                                        console.log('✅ Profile data received'); // Debug log
                                         this.profile = data;
                                         this.update = {
                                                 firstName: data.firstName,
                                                 surname: data.surname,
                                                 email: data.email,
                                         };
-                                } catch {
+                                        return data;
+                                } catch (error) {
+                                        console.log('❌ Profile fetch error:', error); // Debug log
                                         this.profileForm.errorMessage = window.Lang.t(
                                                 'UserUpdate_Error_CouldNotLoadProfile'
                                         );
+                                        throw error;
                                 }
                         },
 
@@ -870,7 +911,10 @@
                                 this.profileForm
                                         .handle(this.update)
                                         .then(() => {
-                                                this.init(); // Refresh profile data on success
+                                                // Update local profile data directly instead of refetching
+                                                this.profile.firstName = this.update.firstName;
+                                                this.profile.surname = this.update.surname;
+                                                this.profile.email = this.update.email;
                                         })
                                         .catch(() => {});
                         },
@@ -921,16 +965,18 @@
                         },
 
                         async loadRoles() {
+                                // Return early if roles are already loaded
+                                if (this.rolesDataLoaded && this.userRoles.length >= 0) {
+                                        console.log('Using cached roles data'); // Debug log
+                                        return;
+                                }
+
                                 this.rolesLoading = true;
                                 this.rolesError = '';
                                 try {
-                                        // First get user's roles from profile
-                                        const profileRes = await fetch('/api/users/me', {
-                                                method: 'GET',
-                                                headers: { 'Content-Type': 'application/json' },
-                                        });
-                                        if (!profileRes.ok) throw new Error('Failed to fetch profile');
-                                        const profileData = await profileRes.json();
+                                        console.log('Loading roles from API...'); // Debug log
+                                        // Always use cached profile data - it should already be loaded
+                                        const profileData = await this.loadProfileData();
                                         
                                         // Check for new roles
                                         this.checkForNewRoles(profileData.roles || []);
@@ -974,6 +1020,7 @@
                                                         permissions: []
                                                 };
                                         });
+                                        this.rolesDataLoaded = true; // Mark as loaded
                                 } catch (e) {
                                         console.error('Load roles error:', e);
                                         this.rolesError = 'Failed to load role information';
