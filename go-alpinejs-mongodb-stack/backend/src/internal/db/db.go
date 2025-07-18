@@ -6,9 +6,9 @@ import (
 	"backend/src/internal/startup"
 	"context"
 	"fmt"
-	"time"
-	"strconv"
 	"net/http"
+	"strconv"
+	"time"
 
 	"go.mongodb.org/mongo-driver/mongo"
 
@@ -212,9 +212,8 @@ func InsertOneInto(collectionName string, doc interface{}, filterForCache interf
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	res, err := collection(collectionName).InsertOne(ctx, doc)
-	if err == nil && filterForCache != nil {
-		invalidateFindOneCache(collectionName, filterForCache)
-		invalidateFindManyCache(collectionName, filterForCache)
+	if err == nil {
+		invalidateCache(collectionName)
 	}
 	return res, err
 }
@@ -222,9 +221,8 @@ func InsertManyInto(collectionName string, docs []interface{}, filterForCache in
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	res, err := collection(collectionName).InsertMany(ctx, docs)
-	if err == nil && filterForCache != nil {
-		invalidateFindOneCache(collectionName, filterForCache)
-		invalidateFindManyCache(collectionName, filterForCache)
+	if err == nil {
+		invalidateCache(collectionName)
 	}
 	return res, err
 }
@@ -265,7 +263,9 @@ func DeleteManyFrom(collectionName string, filter interface{}) (*mongo.DeleteRes
 	return res, err
 }
 func QueryPage(r *http.Request) int {
-    p, _ := strconv.Atoi(r.URL.Query().Get("page"))
-    if p < 1 { return 1 }
-    return p
+	p, _ := strconv.Atoi(r.URL.Query().Get("page"))
+	if p < 1 {
+		return 1
+	}
+	return p
 }
