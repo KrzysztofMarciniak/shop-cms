@@ -2,14 +2,14 @@ package docsviewer
 
 import (
 	"backend/src/docs"
+	"backend/src/internal/middleware"
+	"backend/src/internal/respond"
 	"encoding/json"
 	"fmt"
 	"html"
 	"net/http"
 	"strings"
 	"sync"
-	"backend/src/internal/middleware"
-	"backend/src/internal/respond"
 )
 
 type Property struct {

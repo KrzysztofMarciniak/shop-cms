@@ -6,9 +6,9 @@ import (
 	"backend/src/internal/models"
 	"backend/src/internal/respond"
 	"context"
+	"encoding/json"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
-	"encoding/json"
 	"go.mongodb.org/mongo-driver/mongo/options"
 	"net/http"
 )
@@ -80,10 +80,9 @@ func AddRoleHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func addRole(ctx context.Context, role models.Role) error {
-	_, err := db.InsertOneInto("roles", role, nil) 
+	_, err := db.InsertOneInto("roles", role, nil)
 	return err
 }
-
 
 func updateRole(ctx context.Context, roleID primitive.ObjectID, updatedRole models.Role) error {
 	filter := bson.M{"_id": roleID}
