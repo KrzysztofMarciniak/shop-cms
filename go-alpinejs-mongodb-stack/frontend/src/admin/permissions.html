@@ -1,112 +1,257 @@
 {{> head }} {{> header }}
 
-<main class="container">
-        <section>
-                <h1>Roles & Permissions</h1>
-                <p style="color: red; font-weight: bold">
-                        ⚠️ Only advanced users. Changes not recommended.<br />
-                        System permissions and default roles are protected.
-                </p>
-
-                <!-- Permissions Section -->
-                <section>
-                        <h2>Permissions</h2>
-                        <div id="permissions-list" class="box"></div>
-
-                        <form id="add-permission-form" class="form">
-                                <h3>Add Permission</h3>
-                                <input type="text" name="name" placeholder="Name" required />
-                                <input type="text" name="description" placeholder="Description" />
-                                <button type="submit">Add</button>
-                        </form>
-
-                        <form id="update-permission-form" class="form">
-                                <h3>Update Permission</h3>
-                                <input type="text" name="name" placeholder="Current Name" required />
-                                <input type="text" name="new_name" placeholder="New Name" />
-                                <input type="text" name="description" placeholder="New Description" />
-                                <button type="submit">Update</button>
-                        </form>
-
-                        <form id="delete-permission-form" class="form">
-                                <h3>Delete Permission</h3>
-                                <input type="text" name="name" placeholder="Name" required />
-                                <button type="submit">Delete</button>
-                        </form>
-                </section>
-
-                <!-- Roles Section -->
-                <section style="margin-top: 3rem">
-                        <h2>Roles</h2>
-                        <div id="roles-list" class="box"></div>
-
-                        <form id="add-role-form" class="form">
-                                <h3>Add Role</h3>
-                                <input type="text" name="name" placeholder="Name" required />
-                                <div id="add-role-perms" class="checkbox-group"></div>
-                                <button type="submit">Add</button>
-                        </form>
-
-                        <form id="update-role-form" class="form">
-                                <h3>Update Role</h3>
-                                <input type="text" name="id" placeholder="Role ID" required />
-                                <input type="text" name="name" placeholder="New Name" />
-                                <div id="update-role-perms" class="checkbox-group"></div>
-                                <button type="submit">Update</button>
-                        </form>
-
-                        <form id="delete-role-form" class="form">
-                                <h3>Delete Role</h3>
-                                <input type="text" name="id" placeholder="Role ID" required />
-                                <button type="submit">Delete</button>
-                        </form>
-                </section>
+<div class="flex-grow">
+        <!-- Hero Section -->
+        <section class="py-16 w-full bg-primary-blue">
+                <div class="max-w-7xl mx-auto px-4">
+                        <div class="text-center text-white">
+                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Roles & Permissions</h1>
+                                <p class="text-xl font-light leading-relaxed opacity-90">Manage system roles and access permissions</p>
+                        </div>
+                </div>
         </section>
-</main>
+
+        <!-- Main Content -->
+        <main class="max-w-6xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 bg-bright-blue">
+                <!-- Warning Section -->
+                <section class="p-8">
+                        <div class="bg-amber-50 border-l-4 border-amber-400 rounded-lg p-6 mb-8">
+                                <div class="flex items-start">
+                                        <div class="flex-shrink-0">
+                                                <svg class="h-6 w-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.268 18.5c-.77.833.192 2.5 1.732 2.5z" />
+                                                </svg>
+                                        </div>
+                                        <div class="ml-3">
+                                                <h3 class="text-lg font-semibold text-amber-800">Advanced Configuration</h3>
+                                                <p class="text-amber-700 mt-1">Only advanced users should modify these settings. System permissions and default roles are protected.</p>
+                                        </div>
+                                </div>
+                        </div>
+
+                        <!-- Permissions Management -->
+                        <div class="bg-white rounded-lg shadow-md mb-8">
+                                <div class="px-8 py-6 border-b border-gray-200">
+                                        <h2 class="text-2xl font-bold text-gray-900">Permissions Management</h2>
+                                        <p class="text-gray-600 mt-2">View and manage system permissions</p>
+                                </div>
+                                
+                                <!-- Permissions List -->
+                                <div class="p-8">
+                                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Current Permissions</h3>
+                                        <div id="permissions-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
+                                        
+                                        <!-- Permission Forms -->
+                                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                                <!-- Add Permission -->
+                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                        <form id="add-permission-form" class="space-y-4">
+                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4">Add Permission</h4>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                                                                        <input type="text" name="name" placeholder="Permission name" required 
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                </div>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                                                                        <input type="text" name="description" placeholder="Permission description"
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                </div>
+                                                                <button type="submit" class="w-full px-4 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                        Add Permission
+                                                                </button>
+                                                        </form>
+                                                </div>
+
+                                                <!-- Update Permission -->
+                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                        <form id="update-permission-form" class="space-y-4">
+                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4">Update Permission</h4>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">Current Name</label>
+                                                                        <input type="text" name="name" placeholder="Current permission name" required
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                </div>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">New Name</label>
+                                                                        <input type="text" name="new_name" placeholder="New permission name"
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                </div>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">New Description</label>
+                                                                        <input type="text" name="description" placeholder="New description"
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                </div>
+                                                                <button type="submit" class="w-full px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                        Update Permission
+                                                                </button>
+                                                        </form>
+                                                </div>
+
+                                                <!-- Delete Permission -->
+                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                        <form id="delete-permission-form" class="space-y-4">
+                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4">Delete Permission</h4>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">Permission Name</label>
+                                                                        <input type="text" name="name" placeholder="Permission name to delete" required
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors" />
+                                                                </div>
+                                                                <button type="submit" class="w-full px-4 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                        Delete Permission
+                                                                </button>
+                                                        </form>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+
+                        <!-- Roles Management -->
+                        <div class="bg-white rounded-lg shadow-md">
+                                <div class="px-8 py-6 border-b border-gray-200">
+                                        <h2 class="text-2xl font-bold text-gray-900">Roles Management</h2>
+                                        <p class="text-gray-600 mt-2">View and manage user roles and their permissions</p>
+                                </div>
+                                
+                                <!-- Roles List -->
+                                <div class="p-8">
+                                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Current Roles</h3>
+                                        <div id="roles-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
+                                        
+                                        <!-- Role Forms -->
+                                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                                <!-- Add Role -->
+                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                        <form id="add-role-form" class="space-y-4">
+                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4">Add Role</h4>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">Role Name</label>
+                                                                        <input type="text" name="name" placeholder="Role name" required 
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                </div>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">Permissions</label>
+                                                                        <div id="add-role-perms" class="modern-checkbox-group"></div>
+                                                                </div>
+                                                                <button type="submit" class="w-full px-4 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                        Add Role
+                                                                </button>
+                                                        </form>
+                                                </div>
+
+                                                <!-- Update Role -->
+                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                        <form id="update-role-form" class="space-y-4">
+                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4">Update Role</h4>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">Role ID</label>
+                                                                        <input type="text" name="id" placeholder="Role ID" required
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                </div>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">New Name (optional)</label>
+                                                                        <input type="text" name="name" placeholder="New role name"
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                </div>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">Permissions</label>
+                                                                        <div id="update-role-perms" class="modern-checkbox-group"></div>
+                                                                </div>
+                                                                <button type="submit" class="w-full px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                        Update Role
+                                                                </button>
+                                                        </form>
+                                                </div>
+
+                                                <!-- Delete Role -->
+                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                        <form id="delete-role-form" class="space-y-4">
+                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4">Delete Role</h4>
+                                                                <div>
+                                                                        <label class="block text-sm font-medium text-gray-700 mb-2">Role ID</label>
+                                                                        <input type="text" name="id" placeholder="Role ID to delete" required
+                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors" />
+                                                                </div>
+                                                                <button type="submit" class="w-full px-4 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                        Delete Role
+                                                                </button>
+                                                        </form>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </section>
+        </main>
+</div>
 
 <style>
-        .form {
-                margin: 1rem 0;
-                display: flex;
-                flex-direction: column;
-                gap: 0.5rem;
-                background: #f5f5f5;
-                padding: 1rem;
-                border-radius: 8px;
-        }
-
-        .box {
-                margin: 1rem 0;
-                padding: 1rem;
-                background: #f0f0f0;
-                border-radius: 8px;
-        }
-
-        .checkbox-group {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 0.5rem;
-                max-height: 150px;
+        .modern-checkbox-group {
+                max-height: 200px;
                 overflow-y: auto;
                 background: #fff;
-                padding: 0.5rem;
-                border: 1px solid #ccc;
-                border-radius: 4px;
+                border: 1px solid #d1d5db;
+                border-radius: 0.5rem;
+                padding: 1rem;
         }
 
-        .checkbox-group label {
+        .modern-checkbox-group label {
                 display: flex;
                 align-items: center;
-                gap: 0.25rem;
-                background: #eaeaea;
-                padding: 0.25rem 0.5rem;
-                border-radius: 4px;
+                padding: 0.75rem;
+                margin-bottom: 0.5rem;
+                background: #f9fafb;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.5rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
         }
 
-        input,
-        button {
-                padding: 0.5rem;
-                font-size: 1rem;
+        .modern-checkbox-group label:hover {
+                background: #f3f4f6;
+                border-color: #d1d5db;
+        }
+
+        .modern-checkbox-group input[type="checkbox"] {
+                width: 1rem;
+                height: 1rem;
+                margin-right: 0.75rem;
+                accent-color: #3b82f6;
+        }
+
+        .permission-card {
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 0.5rem;
+                padding: 1rem;
+                transition: all 0.2s ease;
+        }
+
+        .permission-card:hover {
+                border-color: #cbd5e1;
+                box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .role-card {
+                background: #fefefe;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.5rem;
+                padding: 1.25rem;
+                transition: all 0.2s ease;
+        }
+
+        .role-card:hover {
+                border-color: #d1d5db;
+                box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .permission-badge {
+                display: inline-block;
+                background: #dbeafe;
+                color: #1e40af;
+                padding: 0.25rem 0.5rem;
+                border-radius: 0.25rem;
+                font-size: 0.75rem;
+                margin: 0.125rem;
         }
 </style>
 
@@ -131,9 +276,16 @@
                         const list = document.getElementById('permissions-list');
                         list.innerHTML = '';
                         perms.forEach((p) => {
-                                const d = document.createElement('div');
-                                d.innerHTML = `<strong>ID:</strong> ${p.ID}<br><strong>Name:</strong> ${p.Name}<br><strong>Description:</strong> ${p.Description}<hr>`;
-                                list.appendChild(d);
+                                const card = document.createElement('div');
+                                card.className = 'permission-card';
+                                card.innerHTML = `
+                                        <div class="mb-2">
+                                                <h4 class="text-lg font-semibold text-gray-900">${p.Name}</h4>
+                                                <span class="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded inline-block mt-1">ID: ${p.ID}</span>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">${p.Description || 'No description available'}</p>
+                                `;
+                                list.appendChild(card);
                         });
                 };
 
@@ -141,13 +293,24 @@
                         const list = document.getElementById('roles-list');
                         list.innerHTML = '';
                         roles.forEach((r) => {
-                                const permDetails = r.Permissions.map((id) => {
+                                const permBadges = r.Permissions.map((id) => {
                                         const perm = allPerms.find((x) => x.ID === id);
-                                        return perm ? `${perm.Name} (${perm.Description})` : id;
-                                }).join(', ');
-                                const d = document.createElement('div');
-                                d.innerHTML = `<strong>ID:</strong> ${r.ID}<br><strong>Name:</strong> ${r.Name}<br><strong>Permissions:</strong> ${permDetails}<hr>`;
-                                list.appendChild(d);
+                                        return perm ? `<span class="permission-badge">${perm.Name}</span>` : `<span class="permission-badge">${id}</span>`;
+                                }).join('');
+                                
+                                const card = document.createElement('div');
+                                card.className = 'role-card';
+                                card.innerHTML = `
+                                        <div class="flex items-start justify-between mb-3">
+                                                <h4 class="text-lg font-semibold text-gray-900">${r.Name}</h4>
+                                                <span class="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded">ID: ${r.ID}</span>
+                                        </div>
+                                        <div>
+                                                <p class="text-sm font-medium text-gray-700 mb-2">Permissions:</p>
+                                                <div class="flex flex-wrap">${permBadges || '<span class="text-gray-500 text-sm">No permissions assigned</span>'}</div>
+                                        </div>
+                                `;
+                                list.appendChild(card);
                         });
                 };
 
@@ -157,7 +320,13 @@
                                 container.innerHTML = '';
                                 perms.forEach((p) => {
                                         const lbl = document.createElement('label');
-                                        lbl.innerHTML = `<input type="checkbox" value="${p.ID}" /> ${p.Name} (${p.Description})`;
+                                        lbl.innerHTML = `
+                                                <input type="checkbox" value="${p.ID}" />
+                                                <span class="text-sm">
+                                                        <strong>${p.Name}</strong>
+                                                        ${p.Description ? `<br><span class="text-gray-600">${p.Description}</span>` : ''}
+                                                </span>
+                                        `;
                                         container.appendChild(lbl);
                                 });
                         });

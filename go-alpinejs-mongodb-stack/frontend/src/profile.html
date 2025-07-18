@@ -86,6 +86,26 @@
                                                         <span>Change Password</span>
                                                 </button>
                                                 <button
+                                                        @click="activeTab = 'roles'; loadRoles()"
+                                                        :class="activeTab === 'roles' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
+                                                        class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center space-x-2"
+                                                >
+                                                        <svg
+                                                                class="w-5 h-5"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                viewBox="0 0 24 24"
+                                                        >
+                                                                <path
+                                                                        stroke-linecap="round"
+                                                                        stroke-linejoin="round"
+                                                                        stroke-width="2"
+                                                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                                                                />
+                                                        </svg>
+                                                        <span>My Roles</span>
+                                                </button>
+                                                <button
                                                         @click="activeTab = 'history'; loadHistory()"
                                                         :class="activeTab === 'history' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
                                                         class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center space-x-2"
@@ -197,6 +217,26 @@
                                                                                 <span class="text-lg text-gray-700"
                                                                                         >Active</span
                                                                                 >
+                                                                        </div>
+                                                                </div>
+                                                                <div class="bg-gray-50 rounded-lg p-6 md:col-span-2">
+                                                                        <h4
+                                                                                class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2"
+                                                                        >
+                                                                                Current Roles
+                                                                        </h4>
+                                                                        <div class="flex flex-wrap gap-2" x-show="profile.roles && profile.roles.length > 0">
+                                                                                <template x-for="role in profile.roles" :key="role">
+                                                                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 border border-blue-200">
+                                                                                                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                                                                </svg>
+                                                                                                <span x-text="role"></span>
+                                                                                        </span>
+                                                                                </template>
+                                                                        </div>
+                                                                        <div x-show="!profile.roles || profile.roles.length === 0" class="text-gray-500 italic">
+                                                                                No roles assigned
                                                                         </div>
                                                                 </div>
                                                         </div>
@@ -354,6 +394,100 @@
                                                 </form>
                                         </div>
 
+                                        <!-- My Roles Tab -->
+                                        <div x-show="activeTab === 'roles'" x-cloak>
+                                                <div class="mb-8">
+                                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">My Roles</h2>
+                                                        <p class="text-gray-600 mt-2">View your current roles and permissions</p>
+                                                </div>
+
+                                                <!-- Loading State -->
+                                                <div x-show="rolesLoading" class="text-center py-16">
+                                                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                                                <svg class="w-10 h-10 text-gray-400 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                                </svg>
+                                                        </div>
+                                                        <p class="text-gray-600">Loading roles...</p>
+                                                </div>
+
+                                                <!-- Error Message -->
+                                                <p x-show="rolesError" x-text="rolesError" class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200" x-cloak></p>
+
+                                                <!-- No Roles -->
+                                                <div x-show="!rolesLoading && !rolesError && (!userRoles || userRoles.length === 0)" class="text-center py-16">
+                                                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                                                <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                                                </svg>
+                                                        </div>
+                                                        <h3 class="text-xl font-semibold text-gray-900 mb-2">No Roles Assigned</h3>
+                                                        <p class="text-gray-600 max-w-md mx-auto">You currently have no roles assigned to your account. Contact an administrator if you need specific permissions.</p>
+                                                </div>
+
+                                                <!-- Roles Display -->
+                                                <div x-show="!rolesLoading && !rolesError && userRoles && userRoles.length > 0" class="space-y-6" x-cloak>
+                                                        <!-- New Roles Notification -->
+                                                        <div x-show="showRolesNotification" class="bg-blue-50 border-l-4 border-blue-400 rounded-lg p-6 relative">
+                                                                <div class="flex items-start justify-between">
+                                                                        <div class="flex items-start">
+                                                                                <div class="flex-shrink-0">
+                                                                                        <svg class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                                                        </svg>
+                                                                                </div>
+                                                                                <div class="ml-3">
+                                                                                        <h3 class="text-lg font-semibold text-blue-800">New Roles Added</h3>
+                                                                                        <p class="text-blue-700 mt-1">You have been assigned new roles! You now have <span x-text="userRoles.length" class="font-semibold"></span> role(s) on your account.</p>
+                                                                                </div>
+                                                                        </div>
+                                                                        <button 
+                                                                                @click="dismissRolesNotification()" 
+                                                                                class="flex-shrink-0 ml-4 p-1 text-blue-400 hover:text-blue-600 focus:outline-none focus:text-blue-600 transition-colors"
+                                                                                title="Dismiss notification"
+                                                                        >
+                                                                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                                                </svg>
+                                                                        </button>
+                                                                </div>
+                                                        </div>
+
+                                                        <!-- Roles Grid -->
+                                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                                <template x-for="roleData in userRoles" :key="roleData.role">
+                                                                        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
+                                                                                <div class="flex items-start justify-between mb-4">
+                                                                                        <div class="flex items-center space-x-3">
+                                                                                                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                                                                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                                                                        </svg>
+                                                                                                </div>
+                                                                                                <div>
+                                                                                                        <h4 class="text-lg font-semibold text-gray-900" x-text="roleData.role"></h4>
+                                                                                                        <p class="text-sm text-gray-500">Role</p>
+                                                                                                </div>
+                                                                                        </div>
+                                                                                </div>
+                                                                                
+                                                                                <!-- Permissions -->
+                                                                                <div class="mt-4">
+                                                                                        <h5 class="text-sm font-medium text-gray-700 mb-2">Permissions:</h5>
+                                                                                        <div x-show="roleData.permissions && roleData.permissions.length > 0" class="flex flex-wrap gap-1">
+                                                                                                <template x-for="permission in roleData.permissions" :key="permission">
+                                                                                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" x-text="permission"></span>
+                                                                                                </template>
+                                                                                        </div>
+                                                                                        <p x-show="!roleData.permissions || roleData.permissions.length === 0" class="text-gray-500 text-sm italic">No specific permissions defined</p>
+                                                                                </div>
+                                                                        </div>
+                                                                </template>
+                                                        </div>
+                                                </div>
+                                        </div>
+
                                         <!-- Change Password Tab -->
                                         <div x-show="activeTab === 'password'" x-cloak>
                                                 <div class="mb-8">
@@ -405,7 +539,7 @@
                                                                         Password Update
                                                                 </h3>
                                                                 <div class="space-y-4">
-                                                                        <div class="input-group">
+                                                                        <div class="relative">
                                                                                 <label class="block text-sm font-semibold text-gray-900 mb-2">Current Password</label>
                                                                                 <input
                                                                                         :type="showCurrentPassword ? 'text' : 'password'"
@@ -416,7 +550,7 @@
                                                                                 <button
                                                                                         type="button"
                                                                                         @click="showCurrentPassword = !showCurrentPassword"
-                                                                                        class="absolute right-3 top-9 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
+                                                                                        class="absolute right-3 top-11 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
                                                                                         :title="showCurrentPassword ? 'Hide password' : 'Show password'"
                                                                                 >
                                                                                         <svg x-show="!showCurrentPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -430,7 +564,7 @@
                                                                                         </svg>
                                                                                 </button>
                                                                         </div>
-                                                                        <div class="input-group">
+                                                                        <div class="relative">
                                                                                 <label class="block text-sm font-semibold text-gray-900 mb-2">New Password</label>
                                                                                 <input
                                                                                         :type="showNewPassword ? 'text' : 'password'"
@@ -441,7 +575,7 @@
                                                                                 <button
                                                                                         type="button"
                                                                                         @click="showNewPassword = !showNewPassword"
-                                                                                        class="absolute right-3 top-9 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
+                                                                                        class="absolute right-3 top-11 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
                                                                                         :title="showNewPassword ? 'Hide password' : 'Show password'"
                                                                                 >
                                                                                         <svg x-show="!showNewPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -700,6 +834,14 @@
                         history: [],
                         historyLoading: false,
                         historyError: '',
+                        userRoles: [],
+                        rolesLoading: false,
+                        rolesError: '',
+                        showRolesNotification: false,
+                        lastKnownRoles: [],
+                        profileDataLoaded: false,
+                        rolesDataLoaded: false,
+                        profileLoadingPromise: null,
                         profileForm: window.useFormHandler('/api/users/me', 'PATCH', ['firstName', 'surname', 'email']),
                         passwordForm: window.useFormHandler('/api/users/me/password', 'POST', [
                                 'currentPassword',
@@ -707,23 +849,61 @@
                         ]),
 
                         async init() {
+                                // Only load if not already loaded
+                                if (!this.profileDataLoaded) {
+                                        await this.loadProfileData();
+                                }
+                        },
+
+                        async loadProfileData(forceRefresh = false) {
+                                // Return existing data if already loaded and not forcing refresh
+                                if (this.profileDataLoaded && this.profile && this.profile.id && !forceRefresh) {
+                                        console.log('Using cached profile data'); // Debug log
+                                        return this.profile;
+                                }
+
+                                // If already loading, return the existing promise to prevent duplicate calls
+                                if (this.profileLoadingPromise && !forceRefresh) {
+                                        console.log('Profile already loading, waiting for existing call...'); // Debug log
+                                        return await this.profileLoadingPromise;
+                                }
+
+                                // Create the loading promise
+                                this.profileLoadingPromise = this.fetchProfileData();
+                                
                                 try {
+                                        const data = await this.profileLoadingPromise;
+                                        this.profileDataLoaded = true;
+                                        return data;
+                                } finally {
+                                        // Clear the promise when done (success or error)
+                                        this.profileLoadingPromise = null;
+                                }
+                        },
+
+                        async fetchProfileData() {
+                                try {
+                                        console.log('🔄 Making API call to /api/users/me'); // Debug log
                                         const res = await fetch('/api/users/me', {
                                                 method: 'GET',
                                                 headers: { 'Content-Type': 'application/json' },
                                         });
                                         if (!res.ok) throw new Error('Failed to fetch profile');
                                         const data = await res.json();
+                                        console.log('✅ Profile data received'); // Debug log
                                         this.profile = data;
                                         this.update = {
                                                 firstName: data.firstName,
                                                 surname: data.surname,
                                                 email: data.email,
                                         };
-                                } catch {
+                                        return data;
+                                } catch (error) {
+                                        console.log('❌ Profile fetch error:', error); // Debug log
                                         this.profileForm.errorMessage = window.Lang.t(
                                                 'UserUpdate_Error_CouldNotLoadProfile'
                                         );
+                                        throw error;
                                 }
                         },
 
@@ -731,7 +911,10 @@
                                 this.profileForm
                                         .handle(this.update)
                                         .then(() => {
-                                                this.init(); // Refresh profile data on success
+                                                // Update local profile data directly instead of refetching
+                                                this.profile.firstName = this.update.firstName;
+                                                this.profile.surname = this.update.surname;
+                                                this.profile.email = this.update.email;
                                         })
                                         .catch(() => {});
                         },
@@ -779,6 +962,95 @@
                                 } finally {
                                         this.historyLoading = false;
                                 }
+                        },
+
+                        async loadRoles() {
+                                // Return early if roles are already loaded
+                                if (this.rolesDataLoaded && this.userRoles.length >= 0) {
+                                        console.log('Using cached roles data'); // Debug log
+                                        return;
+                                }
+
+                                this.rolesLoading = true;
+                                this.rolesError = '';
+                                try {
+                                        console.log('Loading roles from API...'); // Debug log
+                                        // Always use cached profile data - it should already be loaded
+                                        const profileData = await this.loadProfileData();
+                                        
+                                        // Check for new roles
+                                        this.checkForNewRoles(profileData.roles || []);
+                                        
+                                        if (!profileData.roles || profileData.roles.length === 0) {
+                                                this.userRoles = [];
+                                                return;
+                                        }
+
+                                        // Get detailed role information including permissions
+                                        const rolesRes = await fetch('/api/roles/full', {
+                                                method: 'GET',
+                                                headers: { 'Content-Type': 'application/json' },
+                                        });
+                                        if (!rolesRes.ok) throw new Error('Failed to fetch roles details');
+                                        const allRoles = await rolesRes.json();
+
+                                        // Get permissions details
+                                        const permsRes = await fetch('/api/permissions', {
+                                                method: 'GET',
+                                                headers: { 'Content-Type': 'application/json' },
+                                        });
+                                        const allPermissions = permsRes.ok ? await permsRes.json() : [];
+
+                                        // Map user roles to detailed information
+                                        this.userRoles = profileData.roles.map(roleName => {
+                                                const roleInfo = allRoles.find(r => r.Name === roleName);
+                                                if (roleInfo) {
+                                                        const permissions = roleInfo.Permissions ? roleInfo.Permissions.map(permId => {
+                                                                const perm = allPermissions.find(p => p.ID === permId);
+                                                                return perm ? perm.Name : `Permission ID: ${permId}`;
+                                                        }) : [];
+                                                        
+                                                        return {
+                                                                role: roleName,
+                                                                permissions: permissions
+                                                        };
+                                                }
+                                                return {
+                                                        role: roleName,
+                                                        permissions: []
+                                                };
+                                        });
+                                        this.rolesDataLoaded = true; // Mark as loaded
+                                } catch (e) {
+                                        console.error('Load roles error:', e);
+                                        this.rolesError = 'Failed to load role information';
+                                } finally {
+                                        this.rolesLoading = false;
+                                }
+                        },
+
+                        checkForNewRoles(currentRoles) {
+                                // Get stored roles from localStorage
+                                const storedRoles = JSON.parse(localStorage.getItem('userRoles_' + (this.profile.id || 'unknown')) || '[]');
+                                const dismissedNotification = localStorage.getItem('rolesNotificationDismissed_' + (this.profile.id || 'unknown'));
+                                
+                                // Check if user has new roles (more roles than before or different roles)
+                                const hasNewRoles = currentRoles.length > storedRoles.length || 
+                                                   currentRoles.some(role => !storedRoles.includes(role));
+                                
+                                // Show notification if there are new roles and it hasn't been dismissed for this set of roles
+                                const currentRolesKey = currentRoles.sort().join(',');
+                                this.showRolesNotification = hasNewRoles && dismissedNotification !== currentRolesKey;
+                                
+                                // Update stored roles
+                                localStorage.setItem('userRoles_' + (this.profile.id || 'unknown'), JSON.stringify(currentRoles));
+                        },
+
+                        dismissRolesNotification() {
+                                this.showRolesNotification = false;
+                                // Store dismissal for current set of roles so it doesn't show again until new roles are added
+                                const currentRolesKey = (this.profile.roles || []).sort().join(',');
+                                localStorage.setItem('rolesNotificationDismissed_' + (this.profile.id || 'unknown'), currentRolesKey);
                         },
 
                         formatField(field) {
