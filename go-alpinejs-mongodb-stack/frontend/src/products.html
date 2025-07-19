@@ -318,7 +318,7 @@
                                         const data = await response.json();
                                         const products = Array.isArray(data.items) ? data.items : [];
                                         this.categories = [
-                                                ...new Set(products.map((p) => p.Category).filter((c) => c)),
+                                                ...new Set(products.map((p) => p.Category).filter(Boolean)),
                                         ].sort();
                                 } catch (error) {
                                         console.error('Error loading categories:', error);
@@ -327,12 +327,12 @@
 
                         async loadTotalCount() {
                                 try {
-                                        const response = await fetch('/api/products/count');
+                                        const response = await fetch('/api/products');
                                         if (!response.ok) {
                                                 throw new Error(`Failed to load product count: ${response.status}`);
                                         }
                                         const data = await response.json();
-                                        this.totalCount = data.count || 0;
+                                        this.totalCount = data.total || 0;
                                 } catch (error) {
                                         console.error('Error loading product count:', error);
                                 }
@@ -342,31 +342,26 @@
                                 this.loading = true;
                                 this.error = '';
                                 try {
-                                        let endpoint = '/api/products';
+                                        let queryParams = `page=${this.page}&limit=${this.limit}`;
+                                        if (this.filters.category) {
+                                                queryParams += `&category=${encodeURIComponent(this.filters.category)}`;
+                                        }
                                         if (this.filters.sortPrice) {
-                                                endpoint = `/api/products/price?sort=${this.filters.sortPrice}`;
+                                                queryParams += `&sortBy=price&sort=${this.filters.sortPrice}`;
                                         } else if (this.filters.sortAge) {
-                                                endpoint = `/api/products/age?sort=${this.filters.sortAge}`;
+                                                queryParams += `&sortBy=createdAt&sort=${this.filters.sortAge}`;
                                         } else if (this.filters.sortBought) {
-                                                endpoint = `/api/products/bought?sort=${this.filters.sortBought}`;
+                                                queryParams += `&sortBy=timesBought&sort=${this.filters.sortBought}`;
                                         }
 
-                                        const response = await fetch(
-                                                `${endpoint}?page=${this.page}&limit=${this.limit}`
-                                        );
+                                        const response = await fetch(`/api/products?${queryParams}`);
                                         if (!response.ok) {
                                                 throw new Error(`Failed to load products: ${response.status}`);
                                         }
                                         const data = await response.json();
-                                        const activeProducts = Array.isArray(data.items)
+                                        let activeProducts = Array.isArray(data.items)
                                                 ? data.items.filter((product) => product.Active === true)
                                                 : [];
-
-                                        if (this.filters.category) {
-                                                activeProducts = activeProducts.filter(
-                                                        (p) => p.Category === this.filters.category
-                                                );
-                                        }
 
                                         if (this.page === 1) {
                                                 this.products = activeProducts;
@@ -374,7 +369,7 @@
                                                 this.products = [...this.products, ...activeProducts];
                                         }
 
-                                        this.hasMore = activeProducts.length >= this.limit;
+                                        this.hasMore = activeProducts.length === this.limit;
                                 } catch (error) {
                                         console.error('Error loading products:', error);
                                         this.error = error.message || 'Failed to load products. Please try again.';
@@ -400,4 +395,4 @@
         }
 </script>
 
-{{> footer}}
+{{> footer }}
