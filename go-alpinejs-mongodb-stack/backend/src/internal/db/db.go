@@ -14,8 +14,6 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-// Package db provides simplified and cache-aware helpers for interacting with MongoDB.
-
 var collectionKeys = make(map[string][]string)
 
 func collection(name string) *mongo.Collection {
@@ -80,7 +78,6 @@ func CountInCached(collectionName string, filter interface{}) (int64, error) {
 	return count, nil
 }
 
-// invalidateCache removes all cached entries for a collection across FindOne, FindMany, and Count.
 func invalidateCache(collectionName string) {
 	for _, key := range collectionKeys[collectionName] {
 		startup.Cfg.Cache.Del(key)
