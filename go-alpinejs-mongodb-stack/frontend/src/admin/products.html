@@ -10,231 +10,407 @@
                 </div>
         </section>
 
-        <main class="max-w-6xl mx-auto mt-8 mb-16 bg-bright-blue rounded shadow p-8">
-                <h2 class="text-2xl font-bold mb-4">Product List</h2>
-
-                <ul class="space-y-2 bg-white p-4 rounded max-h-96 overflow-auto">
-                        <template x-for="p in list" :key="p.ID">
-                                <li>
-                                        <button
-                                                type="button"
-                                                class="text-blue-700 hover:underline"
-                                                @click="viewProduct(p.ID)"
-                                        >
-                                                <span x-text="p.Name"></span>
-                                        </button>
-                                        <span class="ml-2 text-gray-600 text-sm"
-                                                >- <span x-text="p.Category"></span
-                                        ></span>
-                                        <span
-                                                class="ml-2 text-gray-800 font-semibold"
-                                                x-text="`$${p.Price.toFixed(2)}`"
-                                        ></span>
-                                        <span class="ml-2 text-gray-600"
-                                                >(Stock: <span x-text="p.InStock"></span>)</span
-                                        >
-                                </li>
-                        </template>
-                </ul>
-
-                <div class="mt-4 flex space-x-2">
-                        <button
-                                class="px-3 py-1 rounded bg-gray-300 text-sm disabled:opacity-50"
-                                :disabled="page <= 1"
-                                @click="page > 1 && (page--, loadBasic())"
-                        >
-                                Prev
-                        </button>
-
-                        <span class="text-sm px-2 py-1"
-                                >Page <span x-text="page"></span> / <span x-text="totalPages"></span
-                        ></span>
-
-                        <button
-                                class="px-3 py-1 rounded bg-gray-300 text-sm disabled:opacity-50"
-                                :disabled="page >= totalPages"
-                                @click="page < totalPages && (page++, loadBasic())"
-                        >
-                                Next
-                        </button>
-                </div>
-
-                <template x-if="selected">
-                        <section
-                                class="mt-10 bg-white p-6 rounded shadow max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-6"
-                        >
-                                <!-- Product Info -->
-                                <div>
-                                        <h3 class="text-xl font-semibold mb-4">Product Details</h3>
-                                        <pre
-                                                class="bg-gray-100 p-4 rounded text-sm mb-4 overflow-auto max-h-64"
-                                                x-text="JSON.stringify(selected, null, 2)"
-                                        ></pre>
-                                        <form @submit.prevent="updateProduct" class="space-y-4">
-                                                <input
-                                                        type="text"
-                                                        x-model="selected.Name"
-                                                        class="w-full border px-3 py-2 rounded"
-                                                        required
-                                                />
-                                                <textarea
-                                                        x-model="selected.Description"
-                                                        class="w-full border px-3 py-2 rounded"
-                                                ></textarea>
-                                                <input
-                                                        type="text"
-                                                        x-model="selected.Category"
-                                                        class="w-full border px-3 py-2 rounded"
-                                                />
-                                                <input
-                                                        type="number"
-                                                        step="0.01"
-                                                        x-model.number="selected.Price"
-                                                        class="w-full border px-3 py-2 rounded"
-                                                        required
-                                                />
-                                                <input
-                                                        type="text"
-                                                        x-model="selected.Currency"
-                                                        class="w-full border px-3 py-2 rounded"
-                                                />
-                                                <input
-                                                        type="number"
-                                                        x-model.number="selected.InStock"
-                                                        class="w-full border px-3 py-2 rounded"
-                                                        required
-                                                />
-                                                <label class="inline-flex items-center space-x-2">
-                                                        <input type="checkbox" x-model="selected.Active" />
-                                                        <span>Active</span>
-                                                </label>
-                                                <div class="flex space-x-2">
-                                                        <button
-                                                                class="px-4 py-2 bg-blue-600 text-white rounded"
-                                                                type="submit"
-                                                        >
-                                                                Update
-                                                        </button>
-                                                        <button
-                                                                class="px-4 py-2 bg-red-600 text-white rounded"
-                                                                type="button"
-                                                                @click="deleteProduct"
-                                                        >
-                                                                Delete
-                                                        </button>
-                                                </div>
-                                        </form>
-                                        <template x-if="message">
-                                                <div
-                                                        class="mt-4 p-4 rounded text-white"
-                                                        :class="messageType === 'error' ? 'bg-red-600' : 'bg-green-600'"
-                                                        x-text="message"
-                                                ></div>
-                                        </template>
+        <!-- Main Content -->
+        <main class="max-w-6xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10">
+                <!-- Products Management Section -->
+                <section class="p-8">
+                        <div class="bg-white rounded-lg shadow-md">
+                                <!-- Header -->
+                                <div class="border-b border-gray-200 px-8 pt-8 pb-6">
+                                        <div class="mb-8">
+                                                <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Product Management</h2>
+                                                <p class="text-gray-600 mt-2">View, edit, and manage your product inventory</p>
+                                        </div>
                                 </div>
 
-                                <!-- Change History -->
-                                <div>
-                                        <h3 class="text-xl font-semibold mb-4">Change History</h3>
-                                        <div class="max-h-[500px] overflow-y-auto border rounded p-4 bg-gray-50">
-                                                <template x-if="selectedHistory.length === 0">
-                                                        <p class="text-sm text-gray-500">No history found.</p>
-                                                </template>
-                                                <template x-for="h in selectedHistory" :key="h.ID">
-                                                        <div class="mb-4 border-b pb-2">
-                                                                <p>
-                                                                        <strong>Field:</strong>
-                                                                        <span x-text="h.Field"></span>
-                                                                </p>
-                                                                <p>
-                                                                        <strong>Old:</strong>
-                                                                        <span x-text="h.OldValue"></span>
-                                                                </p>
-                                                                <p>
-                                                                        <strong>New:</strong>
-                                                                        <span x-text="h.NewValue"></span>
-                                                                </p>
-                                                                <p>
-                                                                        <strong>Changed At:</strong>
-                                                                        <span
-                                                                                x-text="new Date(h.ChangedAt).toLocaleString()"
-                                                                        ></span>
-                                                                </p>
-                                                                <p>
-                                                                        <strong>By:</strong>
-                                                                        <span x-text="h.ChangedBy"></span>
-                                                                </p>
+                                <!-- Product List Content -->
+                                <div class="p-8">
+                                        <!-- Product List Header -->
+                                        <div class="mb-6 flex items-center justify-between">
+                                                <h3 class="text-lg font-semibold text-gray-900">Product List</h3>
+                                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                                        <span>Page</span>
+                                                        <span class="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-blue-100 text-blue-800" x-text="page"></span>
+                                                        <span>of</span>
+                                                        <span x-text="totalPages"></span>
+                                                </div>
+                                        </div>
+
+                                        <!-- Product Cards Grid -->
+                                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                                                <template x-for="p in list" :key="p.ID">
+                                                        <div class="bg-gray-50 rounded-lg p-4 border border-gray-200 hover:bg-gray-100 hover:border-gray-300 transition-all duration-200 cursor-pointer" @click="viewProduct(p.ID)">
+                                                                <div class="flex items-start justify-between mb-3">
+                                                                        <div class="flex items-center space-x-3">
+                                                                                <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-blue-600 rounded-lg flex items-center justify-center">
+                                                                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"/>
+                                                                                        </svg>
+                                                                                </div>
+                                                                                <div>
+                                                                                        <h4 class="text-base font-semibold text-gray-900 hover:text-blue-700 transition-colors" x-text="p.Name"></h4>
+                                                                                        <p class="text-sm text-gray-600" x-text="p.Category"></p>
+                                                                                </div>
+                                                                        </div>
+                                                                </div>
+                                                                <div class="flex items-center justify-between">
+                                                                        <span class="text-lg font-bold text-gray-900" x-text="`$${p.Price.toFixed(2)}`"></span>
+                                                                        <div class="flex items-center space-x-2">
+                                                                                <span class="text-sm text-gray-600">Stock:</span>
+                                                                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium" :class="p.InStock > 10 ? 'bg-green-100 text-green-800' : p.InStock > 0 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'" x-text="p.InStock"></span>
+                                                                        </div>
+                                                                </div>
                                                         </div>
                                                 </template>
+                                        </div>
+
+                                        <!-- Pagination -->
+                                        <div class="flex items-center justify-between bg-gray-50 px-6 py-4 border-t border-gray-200 rounded-b-lg">
+                                                <div class="flex items-center space-x-2">
+                                                        <span class="text-sm text-gray-700">Page</span>
+                                                        <span class="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-blue-100 text-blue-800" x-text="page"></span>
+                                                </div>
+                                                <div class="flex items-center space-x-3">
+                                                        <button
+                                                                @click="page > 1 && (page--, loadBasic())"
+                                                                :disabled="page <= 1"
+                                                                class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150"
+                                                        >
+                                                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                                                </svg>
+                                                                Previous
+                                                        </button>
+                                                        <button
+                                                                @click="page < totalPages && (page++, loadBasic())"
+                                                                :disabled="page >= totalPages"
+                                                                class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150"
+                                                        >
+                                                                Next
+                                                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                                                </svg>
+                                                        </button>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </section>
+
+                <!-- Product Details Modal -->
+                <template x-if="selected">
+                        <section class="p-8">
+                                <div class="bg-white rounded-lg shadow-md">
+                                        <!-- Product Details Header -->
+                                        <div class="border-b border-gray-200 px-8 pt-8 pb-6">
+                                                <div class="flex items-center justify-between">
+                                                        <div>
+                                                                <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Product Details</h2>
+                                                                <p class="text-gray-600 mt-2">Edit product information and view change history</p>
+                                                        </div>
+                                                        <button @click="selected = null; selectedHistory = []" class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
+                                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                                </svg>
+                                                        </button>
+                                                </div>
+                                        </div>
+
+                                        <div class="p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                                <!-- Product Edit Form -->
+                                                <div>
+                                                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Edit Product</h3>
+                                                        
+                                                        <!-- Product JSON Preview -->
+                                                        <div class="mb-6 bg-gray-50 rounded-lg p-4 border-l-4 border-blue-400">
+                                                                <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">Product Data</h4>
+                                                                <pre class="bg-gray-100 p-4 rounded text-xs overflow-auto max-h-32 text-gray-700" x-text="JSON.stringify(selected, null, 2)"></pre>
+                                                        </div>
+
+                                                        <form @submit.prevent="updateProduct" class="space-y-6">
+                                                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                                        <div>
+                                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Product Name</label>
+                                                                                <input
+                                                                                        type="text"
+                                                                                        x-model="selected.Name"
+                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        placeholder="Enter product name"
+                                                                                        required
+                                                                                />
+                                                                        </div>
+                                                                        <div>
+                                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Category</label>
+                                                                                <input
+                                                                                        type="text"
+                                                                                        x-model="selected.Category"
+                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        placeholder="Enter category"
+                                                                                />
+                                                                        </div>
+                                                                </div>
+                                                                
+                                                                <div>
+                                                                        <label class="block text-sm font-semibold text-gray-900 mb-2">Description</label>
+                                                                        <textarea
+                                                                                x-model="selected.Description"
+                                                                                rows="3"
+                                                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                placeholder="Enter product description"
+                                                                        ></textarea>
+                                                                </div>
+
+                                                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                                                        <div>
+                                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Price</label>
+                                                                                <input
+                                                                                        type="number"
+                                                                                        step="0.01"
+                                                                                        x-model.number="selected.Price"
+                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        placeholder="0.00"
+                                                                                        required
+                                                                                />
+                                                                        </div>
+                                                                        <div>
+                                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Currency</label>
+                                                                                <input
+                                                                                        type="text"
+                                                                                        x-model="selected.Currency"
+                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        placeholder="USD"
+                                                                                />
+                                                                        </div>
+                                                                        <div>
+                                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Stock</label>
+                                                                                <input
+                                                                                        type="number"
+                                                                                        x-model.number="selected.InStock"
+                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        placeholder="0"
+                                                                                        required
+                                                                                />
+                                                                        </div>
+                                                                </div>
+
+                                                                <div class="flex items-center">
+                                                                        <label class="flex items-center space-x-3">
+                                                                                <input type="checkbox" x-model="selected.Active" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2" />
+                                                                                <span class="text-sm font-medium text-gray-700">Active Product</span>
+                                                                        </label>
+                                                                </div>
+
+                                                                <div class="flex justify-end space-x-3 pt-6">
+                                                                        <button
+                                                                                type="button"
+                                                                                @click="deleteProduct"
+                                                                                class="px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200"
+                                                                        >
+                                                                                Delete Product
+                                                                        </button>
+                                                                        <button
+                                                                                type="submit"
+                                                                                class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200"
+                                                                        >
+                                                                                Update Product
+                                                                        </button>
+                                                                </div>
+                                                        </form>
+
+                                                        <!-- Messages -->
+                                                        <template x-if="message">
+                                                                <div class="mt-6">
+                                                                        <div
+                                                                                class="p-4 rounded-lg border"
+                                                                                :class="messageType === 'error' ? 'bg-red-50 border-red-200 text-red-800' : 'bg-green-50 border-green-200 text-green-800'"
+                                                                                x-text="message"
+                                                                        ></div>
+                                                                </div>
+                                                        </template>
+                                                </div>
+
+                                                <!-- Change History -->
+                                                <div>
+                                                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Change History</h3>
+                                                        <div class="bg-gray-50 rounded-lg border border-gray-200 max-h-[600px] overflow-hidden">
+                                                                <div class="max-h-[600px] overflow-y-auto p-6">
+                                                                        <template x-if="selectedHistory.length === 0">
+                                                                                <div class="text-center py-12">
+                                                                                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                                                                                <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                                                                </svg>
+                                                                                        </div>
+                                                                                        <h4 class="text-lg font-semibold text-gray-900 mb-2">No History Found</h4>
+                                                                                        <p class="text-gray-600">No changes have been recorded for this product yet.</p>
+                                                                                </div>
+                                                                        </template>
+                                                                        <template x-for="h in selectedHistory" :key="h.ID">
+                                                                                <div class="bg-white rounded-lg p-4 border border-gray-200 mb-4 border-l-4 border-l-blue-400">
+                                                                                        <div class="flex items-start justify-between mb-3">
+                                                                                                <div class="flex items-center space-x-3">
+                                                                                                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                                                                                                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                                                                                                </svg>
+                                                                                                        </div>
+                                                                                                        <div>
+                                                                                                                <h4 class="font-semibold text-gray-900" x-text="h.Field"></h4>
+                                                                                                                <p class="text-sm text-gray-500">Field Updated</p>
+                                                                                                        </div>
+                                                                                                </div>
+                                                                                                <div class="text-right text-sm text-gray-500">
+                                                                                                        <div class="font-medium" x-text="new Date(h.ChangedAt).toLocaleDateString()"></div>
+                                                                                                        <div x-text="new Date(h.ChangedAt).toLocaleTimeString()"></div>
+                                                                                                </div>
+                                                                                        </div>
+                                                                                        <div class="text-sm text-gray-600 space-y-2 ml-11">
+                                                                                                <div class="flex items-start space-x-2">
+                                                                                                        <span class="font-medium min-w-[40px]">From:</span>
+                                                                                                        <span class="line-through text-red-600 break-all" x-text="h.OldValue || 'N/A'"></span>
+                                                                                                </div>
+                                                                                                <div class="flex items-start space-x-2">
+                                                                                                        <span class="font-medium min-w-[40px]">To:</span>
+                                                                                                        <span class="text-green-600 font-medium break-all" x-text="h.NewValue || 'N/A'"></span>
+                                                                                                </div>
+                                                                                                <div class="flex items-start space-x-2">
+                                                                                                        <span class="font-medium min-w-[40px]">By:</span>
+                                                                                                        <span class="text-gray-900" x-text="h.ChangedBy"></span>
+                                                                                                </div>
+                                                                                        </div>
+                                                                                </div>
+                                                                        </template>
+                                                                </div>
+                                                        </div>
+                                                </div>
                                         </div>
                                 </div>
                         </section>
                 </template>
 
-                <section class="mt-10 bg-white p-6 rounded shadow max-w-xl">
-                        <h3 class="text-xl font-semibold mb-4">Add New Product</h3>
-                        <form @submit.prevent="addProduct" class="space-y-4">
-                                <input
-                                        type="text"
-                                        x-model="newProduct.SKU"
-                                        class="w-full border px-3 py-2 rounded"
-                                        placeholder="SKU"
-                                        required
-                                />
-                                <input
-                                        type="text"
-                                        x-model="newProduct.Name"
-                                        class="w-full border px-3 py-2 rounded"
-                                        placeholder="Name"
-                                        required
-                                />
-                                <textarea
-                                        x-model="newProduct.Description"
-                                        class="w-full border px-3 py-2 rounded"
-                                        placeholder="Description"
-                                ></textarea>
-                                <input
-                                        type="text"
-                                        x-model="newProduct.Category"
-                                        class="w-full border px-3 py-2 rounded"
-                                        placeholder="Category"
-                                />
-                                <input
-                                        type="number"
-                                        step="0.01"
-                                        x-model.number="newProduct.Price"
-                                        class="w-full border px-3 py-2 rounded"
-                                        placeholder="Price"
-                                        required
-                                />
-                                <input
-                                        type="text"
-                                        x-model="newProduct.Currency"
-                                        class="w-full border px-3 py-2 rounded"
-                                        placeholder="Currency"
-                                />
-                                <input
-                                        type="number"
-                                        x-model.number="newProduct.InStock"
-                                        class="w-full border px-3 py-2 rounded"
-                                        placeholder="In Stock"
-                                        required
-                                />
-                                <label class="inline-flex items-center space-x-2">
-                                        <input type="checkbox" x-model="newProduct.Active" />
-                                        <span>Active</span>
-                                </label>
-                                <button class="px-4 py-2 bg-green-600 text-white rounded" type="submit">
-                                        Add Product
-                                </button>
-                                <template x-if="messageAdd">
-                                        <div
-                                                class="mt-4 p-4 rounded text-white"
-                                                :class="messageAddType === 'error' ? 'bg-red-600' : 'bg-green-600'"
-                                                x-text="messageAdd"
-                                        ></div>
-                                </template>
-                        </form>
+                <!-- Add New Product Section -->
+                <section class="p-8">
+                        <div class="bg-white rounded-lg shadow-md">
+                                <!-- Add Product Header -->
+                                <div class="border-b border-gray-200 px-8 pt-8 pb-6">
+                                        <div>
+                                                <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Add New Product</h2>
+                                                <p class="text-gray-600 mt-2">Create a new product in your inventory</p>
+                                        </div>
+                                </div>
+
+                                <div class="p-8">
+                                        <form @submit.prevent="addProduct" class="space-y-6 max-w-3xl">
+                                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                        <div>
+                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">SKU</label>
+                                                                <input
+                                                                        type="text"
+                                                                        x-model="newProduct.SKU"
+                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        placeholder="Enter product SKU"
+                                                                        required
+                                                                />
+                                                        </div>
+                                                        <div>
+                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Product Name</label>
+                                                                <input
+                                                                        type="text"
+                                                                        x-model="newProduct.Name"
+                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        placeholder="Enter product name"
+                                                                        required
+                                                                />
+                                                        </div>
+                                                </div>
+
+                                                <div>
+                                                        <label class="block text-sm font-semibold text-gray-900 mb-2">Description</label>
+                                                        <textarea
+                                                                x-model="newProduct.Description"
+                                                                rows="3"
+                                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                placeholder="Enter product description"
+                                                        ></textarea>
+                                                </div>
+
+                                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                        <div>
+                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Category</label>
+                                                                <input
+                                                                        type="text"
+                                                                        x-model="newProduct.Category"
+                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        placeholder="Enter category"
+                                                                />
+                                                        </div>
+                                                        <div>
+                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Stock Quantity</label>
+                                                                <input
+                                                                        type="number"
+                                                                        x-model.number="newProduct.InStock"
+                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        placeholder="Enter stock quantity"
+                                                                        required
+                                                                />
+                                                        </div>
+                                                </div>
+
+                                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                        <div>
+                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Price</label>
+                                                                <input
+                                                                        type="number"
+                                                                        step="0.01"
+                                                                        x-model.number="newProduct.Price"
+                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        placeholder="0.00"
+                                                                        required
+                                                                />
+                                                        </div>
+                                                        <div>
+                                                                <label class="block text-sm font-semibold text-gray-900 mb-2">Currency</label>
+                                                                <input
+                                                                        type="text"
+                                                                        x-model="newProduct.Currency"
+                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        placeholder="USD"
+                                                                />
+                                                        </div>
+                                                </div>
+
+                                                <div class="flex items-center">
+                                                        <label class="flex items-center space-x-3">
+                                                                <input type="checkbox" x-model="newProduct.Active" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2" />
+                                                                <span class="text-sm font-medium text-gray-700">Active Product</span>
+                                                        </label>
+                                                </div>
+
+                                                <div class="flex justify-end pt-6">
+                                                        <button 
+                                                                type="submit"
+                                                                class="px-8 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200 flex items-center space-x-2"
+                                                        >
+                                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                                                </svg>
+                                                                <span>Add Product</span>
+                                                        </button>
+                                                </div>
+
+                                                <!-- Add Product Messages -->
+                                                <template x-if="messageAdd">
+                                                        <div class="mt-6">
+                                                                <div
+                                                                        class="p-4 rounded-lg border"
+                                                                        :class="messageAddType === 'error' ? 'bg-red-50 border-red-200 text-red-800' : 'bg-green-50 border-green-200 text-green-800'"
+                                                                        x-text="messageAdd"
+                                                                ></div>
+                                                        </div>
+                                                </template>
+                                        </form>
+                                </div>
+                        </div>
                 </section>
         </main>
 </div>

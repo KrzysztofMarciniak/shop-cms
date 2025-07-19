@@ -22,8 +22,8 @@
                                 </div>
                                 
                                 <!-- Quick Actions -->
-                                <div class="mb-8">
-                                        <a href="/admin/permissions" class="group inline-block w-full max-w-md p-4 bg-gray-50 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition-all duration-200">
+                                <div class="mb-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <a href="/admin/permissions" class="group inline-block w-full p-4 bg-gray-50 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition-all duration-200">
                                                 <div class="flex items-center space-x-3">
                                                         <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors">
                                                                 <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -33,6 +33,19 @@
                                                         <div>
                                                                 <h3 class="text-base font-semibold text-gray-900 group-hover:text-blue-700" x-text="window.Lang?.t('Permissions')">Permissions</h3>
                                                                 <p class="text-gray-600 text-sm" x-text="window.Lang?.t('Manage_Roles_And_Controll')">Manage roles and access control</p>
+                                                        </div>
+                                                </div>
+                                        </a>
+                                        <a href="/admin/products" class="group inline-block w-full p-4 bg-gray-50 rounded-lg border border-gray-200 hover:bg-green-50 hover:border-green-300 transition-all duration-200">
+                                                <div class="flex items-center space-x-3">
+                                                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors">
+                                                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"/>
+                                                                </svg>
+                                                        </div>
+                                                        <div>
+                                                                <h3 class="text-base font-semibold text-gray-900 group-hover:text-green-700" x-text="window.Lang?.t('Products') || 'Products'">Products</h3>
+                                                                <p class="text-gray-600 text-sm" x-text="window.Lang?.t('Manage_Products') || 'Manage products and inventory'">Manage products and inventory</p>
                                                         </div>
                                                 </div>
                                         </a>
