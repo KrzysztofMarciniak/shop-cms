@@ -18,7 +18,7 @@
                         <!-- Filters -->
                         <div class="mb-12">
                                 <h2 class="text-2xl font-bold text-gray-900 mb-4">Filters</h2>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                                         <!-- Category Filter -->
                                         <div>
                                                 <label class="block text-sm font-semibold text-gray-900 mb-2"
@@ -78,6 +78,23 @@
                                                         <option value="">Default</option>
                                                         <option value="asc">Least Popular</option>
                                                         <option value="desc">Most Popular</option>
+                                                </select>
+                                        </div>
+                                        <!-- Limit Filter -->
+                                        <div>
+                                                <label class="block text-sm font-semibold text-gray-900 mb-2"
+                                                        >Items per Page</label
+                                                >
+                                                <select
+                                                        x-model.number="limit"
+                                                        @change="applyFilters()"
+                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                                >
+                                                        <option value="1">1</option>
+                                                        <option value="10">10</option>
+                                                        <option value="20" selected>20</option>
+                                                        <option value="50">50</option>
+                                                        <option value="100">100</option>
                                                 </select>
                                         </div>
                                 </div>
@@ -372,7 +389,9 @@
                                         this.hasMore = activeProducts.length === this.limit;
                                 } catch (error) {
                                         console.error('Error loading products:', error);
-                                        this.error = error.message || 'Failed to load products. Please try again.';
+                                        this.error =
+                                                error.message ||
+                                                ' Balderdash! Something broke while fetching products. Please try again.';
                                         this.products = [];
                                 } finally {
                                         this.loading = false;
