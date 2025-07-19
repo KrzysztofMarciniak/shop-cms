@@ -29,11 +29,7 @@ func SetupRoutes() http.Handler {
 	router.HandleFunc("/logout", logout.LogoutHandler).Methods("POST")
 
 	router.HandleFunc("/products", product.GetAllProducts).Methods("GET")
-	router.HandleFunc("/products/basic", product.GetAllProductsBasicInfo).Methods("GET")
-	router.HandleFunc("/products/price", product.GetAllProductsByPrice).Methods("GET")
-	router.HandleFunc("/products/age", product.GetAllProductsByAge).Methods("GET")
-	router.HandleFunc("/products/bought", product.GetAllProductsByBought).Methods("GET")
-	router.HandleFunc("/products/count", product.GetNumberOfProductsInStore).Methods("GET")
+	router.HandleFunc("/products/count", product.GetNumberOfActiveProductsInStore).Methods("GET")
 	router.HandleFunc("/products/view", product.GetInfoAboutProductByID).Methods("GET")
 
 	// Protected routes

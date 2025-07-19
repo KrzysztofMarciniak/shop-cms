@@ -12,14 +12,60 @@ import (
 	"strings"
 	"time"
 
+	"strconv"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
+// GetAllProducts retrieves a paginated list of products with flexible sorting options
+// @Summary Fetch products with pagination and sorting
+// @Description Retrieves a paginated list of products, allowing sorting by price, timesBought, or createdAt in ascending or descending order
+// @Tags Products
+// @Accept json
+// @Produce json
+// @Param page query int false "Page number, starting from 1 (default: 1)"
+// @Param limit query int false "Items per page, range 1-100 (default: 20)"
+// @Param sortBy query string false "Sort field: price, timesBought, createdAt (default: createdAt)"
+// @Param sort query string false "Sort order: asc, desc (default: desc)"
+// @Success 200 {object} map[string]interface{} "Paginated product list with metadata (items, page, limit, total)"
+// @Failure 500 {string} string "Internal server error"
+// @Router /products [get]
 func GetAllProducts(w http.ResponseWriter, r *http.Request) {
 	page := db.QueryPage(r)
+	limitStr := r.URL.Query().Get("limit")
+	sortBy := r.URL.Query().Get("sortBy")
+	sortOrder := r.URL.Query().Get("sort")
+
+	// Set default limit and validate
 	limit := 20
+	if limitStr != "" {
+		if l, err := strconv.Atoi(limitStr); err == nil && l > 0 && l <= 100 {
+			limit = l
+		}
+	}
 	skip := (page - 1) * limit
+
+	// Set sort order
+	order := -1
+	if strings.ToLower(sortOrder) == "asc" {
+		order = 1
+	}
+
+	// Define sort field
+	sortField := "createdAt" // Default sort field
+	if sortBy == "price" || sortBy == "timesBought" {
+		sortField = sortBy
+	}
+
+	projection := bson.M{
+		"_id":               1,
+		"name":              1,
+		"price":             1,
+		"currency":          1,
+		"inStock":           1,
+		"active":            1,
+		"lowestPrice30Days": 1,
+	}
 
 	filter := bson.M{}
 	total, err := db.CountInCached("products", filter)
@@ -30,7 +76,12 @@ func GetAllProducts(w http.ResponseWriter, r *http.Request) {
 
 	opts := options.Find().
 		SetSkip(int64(skip)).
-		SetLimit(int64(limit))
+		SetLimit(int64(limit)).
+		SetProjection(projection)
+
+	if sortBy != "" {
+		opts = opts.SetSort(bson.D{{Key: sortField, Value: order}})
+	}
 
 	products, err := db.FindManyDecodedIn[models.Product]("products", filter, opts)
 	if err != nil {
@@ -45,8 +96,7 @@ func GetAllProducts(w http.ResponseWriter, r *http.Request) {
 		"total": total,
 	})
 }
-
-func GetNumberOfProductsInStore(w http.ResponseWriter, r *http.Request) {
+func GetNumberOfActiveProductsInStore(w http.ResponseWriter, r *http.Request) {
 	total, err := db.CountInCached("products", bson.M{"active": true})
 	if err != nil {
 		respond.ServerErrorWithText(w)
@@ -109,46 +159,6 @@ func GetHistoryByID(w http.ResponseWriter, r *http.Request) {
 	}
 
 	respond.JSON(w, http.StatusOK, history)
-}
-
-func GetAllProductsBasicInfo(w http.ResponseWriter, r *http.Request) {
-	page := db.QueryPage(r)
-	limit := 20
-	skip := (page - 1) * limit
-
-	projection := bson.M{
-		"_id":               1,
-		"name":              1,
-		"price":             1,
-		"currency":          1,
-		"inStock":           1,
-		"active":            1,
-		"lowestPrice30Days": 1,
-	}
-
-	total, err := db.CountInCached("products", bson.M{})
-	if err != nil {
-		respond.ServerErrorWithText(w)
-		return
-	}
-
-	opts := options.Find().
-		SetSkip(int64(skip)).
-		SetLimit(int64(limit)).
-		SetProjection(projection)
-
-	products, err := db.FindManyDecodedIn[models.Product]("products", bson.M{}, opts)
-	if err != nil {
-		respond.ServerErrorWithText(w)
-		return
-	}
-
-	respond.JSON(w, http.StatusOK, map[string]interface{}{
-		"items": products,
-		"page":  page,
-		"limit": limit,
-		"total": total,
-	})
 }
 
 func AddProduct(w http.ResponseWriter, r *http.Request) {
@@ -296,152 +306,6 @@ func DeleteProduct(w http.ResponseWriter, r *http.Request) {
 	respond.OK(w)
 }
 
-func GetAllProductsByPrice(w http.ResponseWriter, r *http.Request) {
-	page := db.QueryPage(r)
-	limit := 20
-	skip := (page - 1) * limit
-
-	sortOrder := r.URL.Query().Get("sort")
-	order := -1
-	if strings.ToLower(sortOrder) == "asc" {
-		order = 1
-	}
-
-	projection := bson.M{
-		"_id":               1,
-		"name":              1,
-		"price":             1,
-		"currency":          1,
-		"inStock":           1,
-		"active":            1,
-		"lowestPrice30Days": 1,
-	}
-
-	total, err := db.CountInCached("products", bson.M{})
-	if err != nil {
-		respond.ServerErrorWithText(w)
-		return
-	}
-
-	opts := options.Find().
-		SetSkip(int64(skip)).
-		SetLimit(int64(limit)).
-		SetProjection(projection).
-		SetSort(bson.D{
-			{Key: "price", Value: order},
-		})
-
-	products, err := db.FindManyDecodedIn[models.Product]("products", bson.M{}, opts)
-	if err != nil {
-		respond.ServerErrorWithText(w)
-		return
-	}
-
-	respond.JSON(w, http.StatusOK, map[string]interface{}{
-		"items": products,
-		"page":  page,
-		"limit": limit,
-		"total": total,
-	})
-}
-
-func GetAllProductsByAge(w http.ResponseWriter, r *http.Request) {
-	page := db.QueryPage(r)
-	limit := 20
-	skip := (page - 1) * limit
-
-	sortOrder := r.URL.Query().Get("sort")
-	order := -1
-	if strings.ToLower(sortOrder) == "asc" {
-		order = 1
-	}
-
-	projection := bson.M{
-		"_id":               1,
-		"name":              1,
-		"price":             1,
-		"currency":          1,
-		"inStock":           1,
-		"active":            1,
-		"lowestPrice30Days": 1,
-	}
-
-	total, err := db.CountInCached("products", bson.M{})
-	if err != nil {
-		respond.ServerErrorWithText(w)
-		return
-	}
-
-	opts := options.Find().
-		SetSkip(int64(skip)).
-		SetLimit(int64(limit)).
-		SetProjection(projection).
-		SetSort(bson.D{
-			{Key: "createdAt", Value: order},
-		})
-
-	products, err := db.FindManyDecodedIn[models.Product]("products", bson.M{}, opts)
-	if err != nil {
-		respond.ServerErrorWithText(w)
-		return
-	}
-
-	respond.JSON(w, http.StatusOK, map[string]interface{}{
-		"items": products,
-		"page":  page,
-		"limit": limit,
-		"total": total,
-	})
-}
-
-func GetAllProductsByBought(w http.ResponseWriter, r *http.Request) {
-	page := db.QueryPage(r)
-	limit := 20
-	skip := (page - 1) * limit
-
-	sortOrder := r.URL.Query().Get("sort")
-	order := -1
-	if strings.ToLower(sortOrder) == "asc" {
-		order = 1
-	}
-
-	projection := bson.M{
-		"_id":               1,
-		"name":              1,
-		"price":             1,
-		"currency":          1,
-		"inStock":           1,
-		"active":            1,
-		"lowestPrice30Days": 1,
-	}
-
-	total, err := db.CountInCached("products", bson.M{})
-	if err != nil {
-		respond.ServerErrorWithText(w)
-		return
-	}
-
-	opts := options.Find().
-		SetSkip(int64(skip)).
-		SetLimit(int64(limit)).
-		SetProjection(projection).
-		SetSort(bson.D{
-			{Key: "timesBought", Value: order},
-		})
-
-	products, err := db.FindManyDecodedIn[models.Product]("products", bson.M{}, opts)
-	if err != nil {
-		respond.ServerErrorWithText(w)
-		return
-	}
-
-	respond.JSON(w, http.StatusOK, map[string]interface{}{
-		"items": products,
-		"page":  page,
-		"limit": limit,
-		"total": total,
-	})
-}
 
 func UpdateLowestPrices() error {
 	products, err := db.FindManyDecodedIn[models.Product]("products", bson.M{}, nil)

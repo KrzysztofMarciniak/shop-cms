@@ -42,10 +42,6 @@ func FindOneDecodedInSession(filter interface{}) (*models.Session, error) {
 }
 
 func FindManyDecodedIn[T any](collectionName string, filter interface{}, opts ...*options.FindOptions) ([]T, error) {
-	key := fmt.Sprintf("findmany:%s:%x", collectionName, cachekeys.HashFilter(filter))
-	if val, ok := startup.Cfg.Cache.Get(key); ok {
-		return val.([]T), nil
-	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	cur, err := collection(collectionName).Find(ctx, filter, opts...)
@@ -57,8 +53,6 @@ func FindManyDecodedIn[T any](collectionName string, filter interface{}, opts ..
 	if err := cur.All(ctx, &results); err != nil {
 		return nil, err
 	}
-	startup.Cfg.Cache.SetWithTTL(key, results, 1, 10*time.Minute)
-	collectionKeys[collectionName] = append(collectionKeys[collectionName], key)
 	return results, nil
 }
 
