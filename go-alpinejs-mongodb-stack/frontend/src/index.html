@@ -1,227 +1,330 @@
 {{> head }} {{> header }}
 
 <div x-data="homeApp()" x-init="loadProducts()">
-
-<!-- Hero Section -->
-<section class="relative h-screen bg-gray-900 overflow-hidden -mt-16">
-        <div class="absolute inset-0">
-                <img  
-                     alt="Hero Background" 
-                     class="w-full h-full object-cover opacity-70">
-        </div>
-        <div class="relative z-10 flex items-center justify-center h-full text-center text-white px-4">
-                <div class="max-w-3xl">
-                        <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
-                                SHOP
-                        </h1>
-                        <p class="text-xl md:text-2xl mb-8 font-light leading-relaxed">
-                                Experience the ultimate in streetwear fashion
-                        </p>
-                        <div class="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
-                                <a href="/shop" class="inline-block bg-white text-black font-semibold px-8 py-4 rounded-sm hover:bg-gray-100 transition-colors duration-300 text-lg">
-                                        SHOP NOW
-                                </a>
-                                <a href="/collections" class="inline-block border-2 border-white text-white font-semibold px-8 py-4 rounded-sm hover:bg-white hover:text-black transition-colors duration-300 text-lg">
-                                        VIEW COLLECTIONS
-                                </a>
-                        </div>
+        <!-- Hero Section -->
+        <section class="relative h-screen bg-gray-900 overflow-hidden -mt-16">
+                <div class="absolute inset-0">
+                        <img alt="Hero Background" class="w-full h-full object-cover opacity-70" />
                 </div>
-        </div>
-</section>
-
-<!-- Featured Categories -->
-<section class="py-16 bg-primary-blue">
-        <div class="max-w-7xl mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white">
-                        SHOP BY CATEGORY
-                </h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <!-- Men's Category -->
-                        <div class="group relative overflow-hidden rounded-lg aspect-square bg-cream">
-                                <img 
-                                     alt="Men's Fashion" 
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-20 transition-opacity duration-300"></div>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                        <div class="text-center text-white">
-                                                <h3 class="text-2xl font-bold mb-2">MEN'S</h3>
-                                                <p class="text-sm opacity-90">Latest streetwear trends</p>
-                                        </div>
-                                </div>
-                        </div>
-
-                        <!-- Women's Category -->
-                        <div class="group relative overflow-hidden rounded-lg aspect-square bg-cream">
-                                <img
-                                     alt="Women's Fashion" 
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-20 transition-opacity duration-300"></div>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                        <div class="text-center text-white">
-                                                <h3 class="text-2xl font-bold mb-2">WOMEN'S</h3>
-                                                <p class="text-sm opacity-90">Chic urban styles</p>
-                                        </div>
-                                </div>
-                        </div>
-
-                        <!-- Accessories Category -->
-                        <div class="group relative overflow-hidden rounded-lg aspect-square bg-cream">
-                                <img  
-                                     alt="Accessories" 
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-20 transition-opacity duration-300"></div>
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                        <div class="text-center text-white">
-                                                <h3 class="text-2xl font-bold mb-2">ACCESSORIES</h3>
-                                                <p class="text-sm opacity-90">Complete your look</p>
-                                        </div>
-                                </div>
-                        </div>
-                </div>
-        </div>
-</section>
-
-<!-- Promotional Banner -->
-<section class="py-16 bg-cream">
-        <div class="max-w-7xl mx-auto px-4">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                        <div class="order-2 lg:order-1">
-                                <img 
-                                     alt="Featured Collection" 
-                                     class="w-full rounded-lg">
-                        </div>
-                        <div class="order-1 lg:order-2 text-center lg:text-left">
-                                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
-                                        SIGNATURE COLLECTION
-                                </h2>
-                                <p class="text-xl mb-8 text-gray-600">
-                                        Discover our exclusive line of premium streetwear designed for the modern urban lifestyle.
+                <div class="relative z-10 flex items-center justify-center h-full text-center text-white px-4">
+                        <div class="max-w-3xl">
+                                <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">SHOP</h1>
+                                <p class="text-xl md:text-2xl mb-8 font-light leading-relaxed">
+                                        Experience the ultimate in streetwear fashion
                                 </p>
-                                <a href="/signature" class="inline-block bg-gray-900 text-white font-semibold px-8 py-4 rounded-sm hover:bg-gray-800 transition-colors duration-300 text-lg">
-                                        EXPLORE COLLECTION
-                                </a>
+                                <div class="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
+                                        <a
+                                                href="/shop"
+                                                class="inline-block bg-white text-black font-semibold px-8 py-4 rounded-sm hover:bg-gray-100 transition-colors duration-300 text-lg"
+                                        >
+                                                SHOP NOW
+                                        </a>
+                                        <a
+                                                href="/collections"
+                                                class="inline-block border-2 border-white text-white font-semibold px-8 py-4 rounded-sm hover:bg-white hover:text-black transition-colors duration-300 text-lg"
+                                        >
+                                                VIEW COLLECTIONS
+                                        </a>
+                                </div>
                         </div>
                 </div>
-        </div>
-</section>
+        </section>
 
-<!-- Featured Products -->
-<section class="py-16 bg-primary-blue">
-        <div class="max-w-7xl mx-auto px-4">
-                <div class="mb-12 text-center">
-                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
-                                FEATURED PRODUCTS
-                        </h2>
-                        <p class="text-xl text-white opacity-90">
-                                Discover our latest collection of premium products
-                        </p>
-                </div>
-
-                <!-- Loading State -->
-                <template x-if="loading">
-                        <div class="flex items-center justify-center py-16">
-                                <div class="flex items-center space-x-3">
-                                        <svg class="animate-spin h-8 w-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                        </svg>
-                                        <span class="text-white text-lg">Loading products...</span>
-                                </div>
-                        </div>
-                </template>
-
-                <!-- Error State -->
-                <template x-if="error">
-                        <div class="text-center py-16">
-                                <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                        <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                </div>
-                                <h3 class="text-xl font-semibold text-white mb-2">Unable to Load Products</h3>
-                                <p class="text-white opacity-90 mb-4" x-text="error"></p>
-                                <button @click="loadProducts()" class="px-6 py-3 bg-white text-gray-900 font-semibold rounded-lg hover:bg-gray-100 transition-colors duration-200">
-                                        Try Again
-                                </button>
-                        </div>
-                </template>
-
-                <!-- No Products State -->
-                <template x-if="!loading && !error && products.length === 0">
-                        <div class="text-center py-16">
-                                <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"/>
-                                        </svg>
-                                </div>
-                                <h3 class="text-xl font-semibold text-white mb-2">No Products Available</h3>
-                                <p class="text-white opacity-90">Check back soon for new products!</p>
-                        </div>
-                </template>
-
-                <!-- Products Grid -->
-                <template x-if="!loading && !error && products.length > 0">
-                        <div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                                        <template x-for="product in products" :key="product.ID">
-                                                <div class="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200">
-                                                        <!-- Product Image Placeholder -->
-                                                        <div class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
-                                                                <div class="absolute inset-0 flex items-center justify-center">
-                                                                        <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
-                                                                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"/>
-                                                                                </svg>
-                                                                        </div>
-                                                                </div>
-                                                                <!-- Stock Status Indicator -->
-                                                                <div class="absolute top-3 right-3">
-                                                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium" 
-                                                                              :class="product.InStock > 10 ? 'bg-green-100 text-green-800' : product.InStock > 0 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'">
-                                                                                <span x-text="product.InStock"></span> in stock
-                                                                        </span>
-                                                                </div>
-                                                        </div>
-
-                                                        <!-- Product Details -->
-                                                        <div class="p-6">
-                                                                <div class="mb-3">
-                                                                        <div class="flex items-start justify-between mb-2">
-                                                                                <h3 class="font-bold text-lg text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2" x-text="product.Name"></h3>
-                                                                        </div>
-                                                                        <p class="text-sm text-gray-600 mb-2" x-text="product.Category"></p>
-                                                                        <p class="text-sm text-gray-700 line-clamp-2" x-text="product.Description || 'No description available'"></p>
-                                                                </div>
-
-                                                                <div class="flex items-center justify-between">
-                                                                        <div class="flex flex-col">
-                                                                                <span class="text-2xl font-bold text-gray-900" x-text="`${product.Currency || '$'}${product.Price.toFixed(2)}`"></span>
-                                                                                <span class="text-xs text-gray-500" x-text="`SKU: ${product.SKU}`"></span>
-                                                                        </div>
-                                                                        <div class="flex items-center space-x-2">
-                                                                                <button class="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                                                                                        :disabled="product.InStock === 0">
-                                                                                        <span x-text="product.InStock > 0 ? 'Add to Cart' : 'Out of Stock'"></span>
-                                                                                </button>
-                                                                        </div>
-                                                                </div>
-                                                        </div>
+        <!-- Featured Categories -->
+        <section class="py-16 bg-primary-blue">
+                <div class="max-w-7xl mx-auto px-4">
+                        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white">SHOP BY CATEGORY</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                <!-- Men's Category -->
+                                <div class="group relative overflow-hidden rounded-lg aspect-square bg-cream">
+                                        <img
+                                                alt="Men's Fashion"
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
+                                        <div
+                                                class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-20 transition-opacity duration-300"
+                                        ></div>
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                                <div class="text-center text-white">
+                                                        <h3 class="text-2xl font-bold mb-2">MEN'S</h3>
+                                                        <p class="text-sm opacity-90">Latest streetwear trends</p>
                                                 </div>
-                                        </template>
+                                        </div>
                                 </div>
 
-                                <!-- View More Button -->
-                                <div class="text-center mt-12" x-show="products.length >= limit">
-                                        <button @click="loadMoreProducts()" class="inline-block bg-white text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors duration-300 text-lg">
-                                                VIEW MORE PRODUCTS
+                                <!-- Women's Category -->
+                                <div class="group relative overflow-hidden rounded-lg aspect-square bg-cream">
+                                        <img
+                                                alt="Women's Fashion"
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
+                                        <div
+                                                class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-20 transition-opacity duration-300"
+                                        ></div>
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                                <div class="text-center text-white">
+                                                        <h3 class="text-2xl font-bold mb-2">WOMEN'S</h3>
+                                                        <p class="text-sm opacity-90">Chic urban styles</p>
+                                                </div>
+                                        </div>
+                                </div>
+
+                                <!-- Accessories Category -->
+                                <div class="group relative overflow-hidden rounded-lg aspect-square bg-cream">
+                                        <img
+                                                alt="Accessories"
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
+                                        <div
+                                                class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-20 transition-opacity duration-300"
+                                        ></div>
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                                <div class="text-center text-white">
+                                                        <h3 class="text-2xl font-bold mb-2">ACCESSORIES</h3>
+                                                        <p class="text-sm opacity-90">Complete your look</p>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+        </section>
+
+        <!-- Promotional Banner -->
+        <section class="py-16 bg-cream">
+                <div class="max-w-7xl mx-auto px-4">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                                <div class="order-2 lg:order-1">
+                                        <img alt="Featured Collection" class="w-full rounded-lg" />
+                                </div>
+                                <div class="order-1 lg:order-2 text-center lg:text-left">
+                                        <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                                                SIGNATURE COLLECTION
+                                        </h2>
+                                        <p class="text-xl mb-8 text-gray-600">
+                                                Discover our exclusive line of premium streetwear designed for the
+                                                modern urban lifestyle.
+                                        </p>
+                                        <a
+                                                href="/signature"
+                                                class="inline-block bg-gray-900 text-white font-semibold px-8 py-4 rounded-sm hover:bg-gray-800 transition-colors duration-300 text-lg"
+                                        >
+                                                EXPLORE COLLECTION
+                                        </a>
+                                </div>
+                        </div>
+                </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-16 bg-primary-blue">
+                <div class="max-w-7xl mx-auto px-4">
+                        <div class="mb-12 text-center">
+                                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">FEATURED PRODUCTS</h2>
+                                <p class="text-xl text-white opacity-90">
+                                        Discover our latest collection of premium products
+                                </p>
+                        </div>
+
+                        <!-- Loading State -->
+                        <template x-if="loading">
+                                <div class="flex items-center justify-center py-16">
+                                        <div class="flex items-center space-x-3">
+                                                <svg
+                                                        class="animate-spin h-8 w-8 text-white"
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        fill="none"
+                                                        viewBox="0 0 24 24"
+                                                >
+                                                        <circle
+                                                                class="opacity-25"
+                                                                cx="12"
+                                                                cy="12"
+                                                                r="10"
+                                                                stroke="currentColor"
+                                                                stroke-width="4"
+                                                        ></circle>
+                                                        <path
+                                                                class="opacity-75"
+                                                                fill="currentColor"
+                                                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                                        ></path>
+                                                </svg>
+                                                <span class="text-white text-lg">Loading products...</span>
+                                        </div>
+                                </div>
+                        </template>
+
+                        <!-- Error State -->
+                        <template x-if="error">
+                                <div class="text-center py-16">
+                                        <div
+                                                class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                                        >
+                                                <svg
+                                                        class="w-10 h-10 text-red-600"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        viewBox="0 0 24 24"
+                                                >
+                                                        <path
+                                                                stroke-linecap="round"
+                                                                stroke-linejoin="round"
+                                                                stroke-width="2"
+                                                                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                        />
+                                                </svg>
+                                        </div>
+                                        <h3 class="text-xl font-semibold text-white mb-2">Unable to Load Products</h3>
+                                        <p class="text-white opacity-90 mb-4" x-text="error"></p>
+                                        <button
+                                                @click="loadProducts()"
+                                                class="px-6 py-3 bg-white text-gray-900 font-semibold rounded-lg hover:bg-gray-100 transition-colors duration-200"
+                                        >
+                                                Try Again
                                         </button>
                                 </div>
-                        </div>
-                </template>
-        </div>
-</section>
+                        </template>
 
-{{> footer }}
+                        <!-- No Products State -->
+                        <template x-if="!loading && !error && products.length === 0">
+                                <div class="text-center py-16">
+                                        <div
+                                                class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                                        >
+                                                <svg
+                                                        class="w-10 h-10 textm-gray-400"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        viewBox="0 0 24 24"
+                                                >
+                                                        <path
+                                                                stroke-linecap="round"
+                                                                stroke-linejoin="round"
+                                                                stroke-width="2"
+                                                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"
+                                                        />
+                                                </svg>
+                                        </div>
+                                        <h3 class="text-xl font-semibold text-white mb-2">No Products Available</h3>
+                                        <p class="text-white opacity-90">Check back soon for new products!</p>
+                                </div>
+                        </template>
+
+                        <!-- Products Grid -->
+                        <template x-if="!loading && !error && products.length > 0">
+                                <div>
+                                        <div
+                                                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
+                                        >
+                                                <template x-for="product in products" :key="product.ID">
+                                                        <div
+                                                                class="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
+                                                        >
+                                                                <!-- Product Image Placeholder -->
+                                                                <div
+                                                                        class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden"
+                                                                >
+                                                                        <div
+                                                                                class="absolute inset-0 flex items-center justify-center"
+                                                                        >
+                                                                                <div
+                                                                                        class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center"
+                                                                                >
+                                                                                        <svg
+                                                                                                class="w-10 h-10 text-white"
+                                                                                                fill="none"
+                                                                                                stroke="currentColor"
+                                                                                                viewBox="0 0 24 24"
+                                                                                        >
+                                                                                                <path
+                                                                                                        stroke-linecap="round"
+                                                                                                        stroke-linejoin="round"
+                                                                                                        stroke-width="2"
+                                                                                                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"
+                                                                                                />
+                                                                                        </svg>
+                                                                                </div>
+                                                                        </div>
+                                                                        <!-- Stock Status Indicator -->
+                                                                        <div class="absolute top-3 right-3">
+                                                                                <span
+                                                                                        class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"
+                                                                                        :class="product.InStock > 10 ? 'bg-green-100 text-green-800' : product.InStock > 0 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'"
+                                                                                >
+                                                                                        <span
+                                                                                                x-text="product.InStock"
+                                                                                        ></span>
+                                                                                        in stock
+                                                                                </span>
+                                                                        </div>
+                                                                </div>
+
+                                                                <!-- Product Details -->
+                                                                <div class="p-6">
+                                                                        <div class="mb-3">
+                                                                                <div
+                                                                                        class="flex items-start justify-between mb-2"
+                                                                                >
+                                                                                        <a
+                                                                                                :href="'/product.html?id=' + product.ID"
+                                                                                                class="font-bold text-lg text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2"
+                                                                                                x-text="product.Name"
+                                                                                        ></a>
+                                                                                </div>
+                                                                                <p
+                                                                                        class="text-sm text-gray-600 mb-2"
+                                                                                        x-text="product.Category"
+                                                                                ></p>
+                                                                                <p
+                                                                                        class="text-sm text-gray-700 line-clamp-2"
+                                                                                        x-text="product.Description || 'No description available'"
+                                                                                ></p>
+                                                                        </div>
+
+                                                                        <div class="flex items-center justify-between">
+                                                                                <div class="flex flex-col">
+                                                                                        <span
+                                                                                                class="text-2xl font-bold text-gray-900"
+                                                                                                x-text="`${product.Currency || '$'}${product.Price.toFixed(2)}`"
+                                                                                        ></span>
+                                                                                        <span
+                                                                                                class="text-xs text-gray-500"
+                                                                                                x-text="`SKU: ${product.SKU}`"
+                                                                                        ></span>
+                                                                                </div>
+                                                                                <div
+                                                                                        class="flex items-center space-x-2"
+                                                                                >
+                                                                                        <button
+                                                                                                class="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                                                                                                :disabled="product.InStock === 0"
+                                                                                        >
+                                                                                                <span
+                                                                                                        x-text="product.InStock > 0 ? 'Add to Cart' : 'Out of Stock'"
+                                                                                                ></span>
+                                                                                        </button>
+                                                                                </div>
+                                                                        </div>
+                                                                </div>
+                                                        </div>
+                                                </template>
+                                        </div>
+
+                                        <!-- View More Button -->
+                                        <div class="text-center mt-12" x-show="products.length >= limit">
+                                                <button
+                                                        @click="loadMoreProducts()"
+                                                        class="inline-block bg-white text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors duration-300 text-lg"
+                                                >
+                                                        VIEW MORE PRODUCTS
+                                                </button>
+                                        </div>
+                                </div>
+                        </template>
+                </div>
+        </section>
+
+        {{> footer }}
 </div>
 
 <script>
@@ -238,23 +341,25 @@
                                 this.loading = true;
                                 this.error = '';
                                 try {
-                                        const response = await fetch(`/api/products/basic?page=${this.page}&limit=${this.limit}`);
+                                        const response = await fetch(
+                                                `/api/products/basic?page=${this.page}&limit=${this.limit}`
+                                        );
                                         if (!response.ok) {
                                                 throw new Error(`Failed to load products: ${response.status}`);
                                         }
                                         const data = await response.json();
-                                        
+
                                         // Filter only active products
-                                        const activeProducts = Array.isArray(data.items) 
-                                                ? data.items.filter(product => product.Active === true)
+                                        const activeProducts = Array.isArray(data.items)
+                                                ? data.items.filter((product) => product.Active === true)
                                                 : [];
-                                        
+
                                         if (this.page === 1) {
                                                 this.products = activeProducts;
                                         } else {
                                                 this.products = [...this.products, ...activeProducts];
                                         }
-                                        
+
                                         this.hasMore = activeProducts.length >= this.limit;
                                 } catch (error) {
                                         console.error('Error loading products:', error);
@@ -270,7 +375,7 @@
                                         this.page++;
                                         await this.loadProducts();
                                 }
-                        }
+                        },
                 };
         }
 </script>
