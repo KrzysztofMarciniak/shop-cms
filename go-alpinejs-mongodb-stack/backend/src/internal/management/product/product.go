@@ -17,9 +17,9 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-// GetAllProducts retrieves a paginated list of products with flexible sorting options
-// @Summary Fetch products with pagination and sorting
-// @Description Retrieves a paginated list of products, allowing sorting by price, timesBought, or createdAt in ascending or descending order
+// GetAllProducts retrieves a paginated list of products with flexible sorting and filtering options
+// @Summary Fetch products with pagination, sorting, and filtering
+// @Description Retrieves a paginated list of products, allowing sorting by price, timesBought, or createdAt in ascending or descending order, and filtering by category and active status
 // @Tags Products
 // @Accept json
 // @Produce json
@@ -27,6 +27,8 @@ import (
 // @Param limit query int false "Items per page, range 1-100 (default: 20)"
 // @Param sortBy query string false "Sort field: price, timesBought, createdAt (default: createdAt)"
 // @Param sort query string false "Sort order: asc, desc (default: desc)"
+// @Param category query string false "Filter by category"
+// @Param active query int false "Filter by active status: 1 (active), 0 (inactive)"
 // @Success 200 {object} map[string]interface{} "Paginated product list with metadata (items, page, limit, total)"
 // @Failure 500 {string} string "Internal server error"
 // @Router /products [get]
@@ -35,6 +37,8 @@ func GetAllProducts(w http.ResponseWriter, r *http.Request) {
 	limitStr := r.URL.Query().Get("limit")
 	sortBy := r.URL.Query().Get("sortBy")
 	sortOrder := r.URL.Query().Get("sort")
+	category := r.URL.Query().Get("category")
+	activeStr := r.URL.Query().Get("active")
 
 	// Set default limit and validate
 	limit := 20
@@ -57,17 +61,28 @@ func GetAllProducts(w http.ResponseWriter, r *http.Request) {
 		sortField = sortBy
 	}
 
+	// Build filter
+	filter := bson.M{}
+	if category != "" {
+		filter["category"] = category
+	}
+	if activeStr == "1" {
+		filter["active"] = true
+	} else if activeStr == "0" {
+		filter["active"] = false
+	}
+
 	projection := bson.M{
 		"_id":               1,
 		"name":              1,
 		"price":             1,
 		"currency":          1,
 		"inStock":           1,
+		"category":          1,
 		"active":            1,
 		"lowestPrice30Days": 1,
 	}
 
-	filter := bson.M{}
 	total, err := db.CountInCached("products", filter)
 	if err != nil {
 		respond.ServerErrorWithText(w)
@@ -96,6 +111,7 @@ func GetAllProducts(w http.ResponseWriter, r *http.Request) {
 		"total": total,
 	})
 }
+
 func GetNumberOfActiveProductsInStore(w http.ResponseWriter, r *http.Request) {
 	total, err := db.CountInCached("products", bson.M{"active": true})
 	if err != nil {
