@@ -93,5 +93,16 @@
   "UserProfile_Email": "UserProfile Email",
   "UserProfile_CurrentPassword": "UserProfile CurrentPassword",
   "UserProfile_NewPassword": "UserProfile NewPassword",
-  "UserProfile_Save": "UserProfile Save"
-}
+  "UserProfile_Save": "UserProfile Save",
+
+  "Track_Your_Account": "Track your account activity and login sessions",
+  "Search_Login_History": "Search Login History",
+  "Filter_And_View": "Filter and view your recent login activity",
+  "Search_Parameters": "Search Parameters",
+  "Login_History_Results": "Login History Results",
+  "SHOP": "SHOP",
+  "H1_Text_Hero_Section": "Experience the ultimate in streetwear fashion",
+  "Shop_Now": "SHOP NOW",
+  "View_Collections": "VIEW COLLECTIONS"
+
+} 
