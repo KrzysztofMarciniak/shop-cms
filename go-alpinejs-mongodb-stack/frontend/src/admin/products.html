@@ -444,7 +444,7 @@
                         async loadBasic() {
                                 this.message = '';
                                 try {
-                                        const res = await fetch(`/api/products/basic?page=${this.page}`);
+                                        const res = await fetch(`/api/products?page=${this.page}`);
                                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
                                         const data = await res.json();
                                         this.list = Array.isArray(data.items) ? data.items : [];

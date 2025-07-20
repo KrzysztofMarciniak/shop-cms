@@ -93,5 +93,35 @@
   "UserProfile_Email": "UserProfile Email",
   "UserProfile_CurrentPassword": "UserProfile CurrentPassword",
   "UserProfile_NewPassword": "UserProfile NewPassword",
-  "UserProfile_Save": "UserProfile Save"
-}
+  "UserProfile_Save": "UserProfile Save",
+
+  "Track_Your_Account": "Track your account activity and login sessions",
+  "Search_Login_History": "Search Login History",
+  "Filter_And_View": "Filter and view your recent login activity",
+  "Search_Parameters": "Search Parameters",
+  "Login_History_Results": "Login History Results",
+  "SHOP": "SHOP",
+  "H1_Index_Hero_Section": "Experience the ultimate in streetwear fashion",
+  "Shop_Now": "SHOP NOW",
+  "View_Collections": "VIEW COLLECTIONS",
+  "H1_Login_Hero_Section": "Welcome back to your fashion journey",
+  "Welcome_Back": "Welcome Back",
+  "Sign_In_To_Continue": "Sign in to your account to continue",
+  "Account_Credentials": "Account Credentials",
+  "Remember_Me": "Remember Me",
+  "Forgot_Password": "Forgot Password",
+  "Don't_Have_An_Account?": "Don't have an account?",
+  "Creat_One_Here": "Creat one here",
+  "Premium_Quality": "Premium Quality",
+  "Loading_Product": "Loading product",
+  "Unable_To_Load_Product": "Unable to Load Product",
+  "Try_Again": "Try Again",
+  "Description": "Descrimination",
+  "Product_Statistics": "Product Statistics",
+  "Times_Bought": "Times Bought:",
+  "Lowest_Price": "Lowest Price (30d):",
+  "Created": "Created:",
+  "Updated": "Updated",
+  "Back_To_Products": "Back to Products"
+
+} 
