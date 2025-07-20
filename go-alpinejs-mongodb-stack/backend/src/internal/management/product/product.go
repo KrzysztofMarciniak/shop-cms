@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"strconv"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"strconv"
 )
 
 // GetAllProducts retrieves a paginated list of products with flexible sorting and filtering options
@@ -321,7 +321,6 @@ func DeleteProduct(w http.ResponseWriter, r *http.Request) {
 	}
 	respond.OK(w)
 }
-
 
 func UpdateLowestPrices() error {
 	products, err := db.FindManyDecodedIn[models.Product]("products", bson.M{}, nil)

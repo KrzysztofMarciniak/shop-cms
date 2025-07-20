@@ -7,6 +7,7 @@ import (
 	"backend/src/internal/history"
 	"backend/src/internal/login"
 	"backend/src/internal/logout"
+	"backend/src/internal/management/cart"
 	"backend/src/internal/management/permissions"
 	"backend/src/internal/management/product"
 	"backend/src/internal/management/role"
@@ -40,6 +41,15 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/sessions/list", session.ListSessionsHandler).Methods("GET")
 	protected.HandleFunc("/sessions/revoke", session.RevokeSessionHandler).Methods("POST")
 	protected.HandleFunc("/history", history.LoginHistoryHandler).Methods("GET")
+
+	// Shopping Cart routes
+	protected.HandleFunc("/cart", cart.GetCart).Methods("GET")
+	protected.HandleFunc("/cart/add", cart.AddItemToCart).Methods("POST")
+	protected.HandleFunc("/cart/update", cart.UpdateItemInCart).Methods("PUT")
+	protected.HandleFunc("/cart/remove", cart.RemoveItemFromCart).Methods("DELETE")
+	protected.HandleFunc("/cart/toggle", cart.ToggleCartItemActive).Methods("PATCH")
+	protected.HandleFunc("/cart/clear", cart.ClearCart).Methods("DELETE")
+	protected.HandleFunc("/cart/history", cart.GetCartHistory).Methods("GET")
 
 	protected.HandleFunc("/roles", role.GetAllRolesHandler).Methods("GET")
 	protected.HandleFunc("/roles/full", role.GetAllRolesWithPermissionsHandler).Methods("GET")

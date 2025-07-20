@@ -1,0 +1,35 @@
+<div
+        x-data="{
+    async addToCart() {
+      try {
+        const res = await fetch('/api/cart/add', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ productID: '{{product.ID}}', quantity: 1 })
+        });
+
+        if (!res.ok) throw new Error(await res.text());
+
+        alert('{{t "Added_To_Cart"}}');
+      } catch (err) {
+        alert(err.message || '{{t "Add_To_Cart_Failed"}}');
+      }
+    }
+  }"
+>
+        <button
+                x-show='{{product.InStock}} > 0'
+                @click='addToCart()'
+                class='flex-1 px-6 py-3 rounded-lg font-semibold text-sm bg-gray-900 text-white hover:bg-gray-800 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500'
+        >
+                {{t 'Add_To_Cart'}}
+        </button>
+
+        <button
+                x-show='{{product.InStock}} === 0'
+                disabled
+                class='flex-1 px-6 py-3 rounded-lg font-semibold text-sm bg-gray-200 text-gray-500 cursor-not-allowed'
+        >
+                {{t 'Out_Of_Stock'}}
+        </button>
+</div>

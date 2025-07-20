@@ -19,6 +19,28 @@ definitions:
       rememberme:
         type: boolean
     type: object
+  models.CartActionType:
+    enum:
+    - add
+    - update
+    - remove
+    - clear
+    type: string
+    x-enum-comments:
+      CartActionAdd: A new item was added
+      CartActionClear: Entire cart was cleared
+      CartActionRemove: Item was removed from cart
+      CartActionUpdate: Quantity or details were changed
+    x-enum-descriptions:
+    - A new item was added
+    - Quantity or details were changed
+    - Item was removed from cart
+    - Entire cart was cleared
+    x-enum-varnames:
+    - CartActionAdd
+    - CartActionUpdate
+    - CartActionRemove
+    - CartActionClear
   models.LoginAttempt:
     properties:
       email:
@@ -50,6 +72,40 @@ definitions:
         type: string
       valid:
         type: boolean
+    type: object
+  models.ShoppingCartHistory:
+    properties:
+      action:
+        allOf:
+        - $ref: '#/definitions/models.CartActionType'
+        description: Type of change
+      cartID:
+        description: Cart to which this change applies
+        type: string
+      changedBy:
+        description: 'Who made the change: "user", "system", etc.'
+        type: string
+      id:
+        description: Unique ID for the history entry
+        type: string
+      itemID:
+        description: Item affected (nil for 'clear' action)
+        type: string
+      newQuantity:
+        description: Quantity after the change
+        type: integer
+      occurredAt:
+        description: When the change occurred
+        type: string
+      oldQuantity:
+        description: Quantity before the change
+        type: integer
+      price:
+        description: Unit price snapshot (if applicable)
+        type: number
+      userID:
+        description: User who made the change
+        type: string
     type: object
   models.UserChangeHistory:
     properties:
@@ -191,6 +247,184 @@ definitions:
 info:
   contact: {}
 paths:
+  /cart:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves the active shopping cart, including item details and
+        total cost of selected (active) items
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Cart items with product details and total cost
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Fetch the user's shopping cart
+      tags:
+      - ShoppingCart
+  /cart/clear:
+    delete:
+      consumes:
+      - application/json
+      description: Removes all items from the user's cart
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Clear the cart
+      tags:
+      - ShoppingCart
+  /cart/history:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves the history of changes made to the user's cart, sorted
+        by most recent
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of cart history entries
+          schema:
+            items:
+              $ref: '#/definitions/models.ShoppingCartHistory'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Fetch cart history
+      tags:
+      - ShoppingCart
+  /cart/remove:
+    delete:
+      consumes:
+      - application/json
+      description: Removes a specified product from the user's cart
+      parameters:
+      - description: 'Product ID {productID: string}'
+        in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Invalid input or item not in cart
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Remove an item from the cart
+      tags:
+      - ShoppingCart
+  /cart/toggle:
+    patch:
+      consumes:
+      - application/json
+      description: Toggles the active status of a specified product in the user's
+        cart to include/exclude it from purchase
+      parameters:
+      - description: 'Product ID {productID: string}'
+        in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Invalid input or item not in cart
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Toggle a cart item's active status
+      tags:
+      - ShoppingCart
+  /cart/update:
+    put:
+      consumes:
+      - application/json
+      description: Updates the quantity of a specified product in the user's cart;
+        removes item if quantity is 0
+      parameters:
+      - description: 'Product ID and new quantity {productID: string, quantity: int}'
+        in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Invalid input or item not in cart
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Update an item in the cart
+      tags:
+      - ShoppingCart
   /date:
     get:
       description: Returns the server’s current date and time
@@ -356,6 +590,53 @@ paths:
       summary: Logout user
       tags:
       - auth
+  /products:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves a paginated list of products, allowing sorting by price,
+        timesBought, or createdAt in ascending or descending order, and filtering
+        by category and active status
+      parameters:
+      - description: 'Page number, starting from 1 (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Items per page, range 1-100 (default: 20)'
+        in: query
+        name: limit
+        type: integer
+      - description: 'Sort field: price, timesBought, createdAt (default: createdAt)'
+        in: query
+        name: sortBy
+        type: string
+      - description: 'Sort order: asc, desc (default: desc)'
+        in: query
+        name: sort
+        type: string
+      - description: Filter by category
+        in: query
+        name: category
+        type: string
+      - description: 'Filter by active status: 1 (active), 0 (inactive)'
+        in: query
+        name: active
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Paginated product list with metadata (items, page, limit, total)
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Fetch products with pagination, sorting, and filtering
+      tags:
+      - Products
   /register:
     post:
       consumes:
