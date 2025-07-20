@@ -4,6 +4,271 @@
         "contact": {}
     },
     "paths": {
+        "/cart": {
+            "get": {
+                "description": "Retrieves the active shopping cart, including item details and total cost of selected (active) items",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ShoppingCart"
+                ],
+                "summary": "Fetch the user's shopping cart",
+                "responses": {
+                    "200": {
+                        "description": "Cart items with product details and total cost",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "/cart/clear": {
+            "delete": {
+                "description": "Removes all items from the user's cart",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ShoppingCart"
+                ],
+                "summary": "Clear the cart",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "/cart/history": {
+            "get": {
+                "description": "Retrieves the history of changes made to the user's cart, sorted by most recent",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ShoppingCart"
+                ],
+                "summary": "Fetch cart history",
+                "responses": {
+                    "200": {
+                        "description": "List of cart history entries",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.ShoppingCartHistory"
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "/cart/remove": {
+            "delete": {
+                "description": "Removes a specified product from the user's cart",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ShoppingCart"
+                ],
+                "summary": "Remove an item from the cart",
+                "parameters": [
+                    {
+                        "description": "Product ID {productID: string}",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input or item not in cart",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "/cart/toggle": {
+            "patch": {
+                "description": "Toggles the active status of a specified product in the user's cart to include/exclude it from purchase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ShoppingCart"
+                ],
+                "summary": "Toggle a cart item's active status",
+                "parameters": [
+                    {
+                        "description": "Product ID {productID: string}",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input or item not in cart",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "/cart/update": {
+            "put": {
+                "description": "Updates the quantity of a specified product in the user's cart; removes item if quantity is 0",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ShoppingCart"
+                ],
+                "summary": "Update an item in the cart",
+                "parameters": [
+                    {
+                        "description": "Product ID and new quantity {productID: string, quantity: int}",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input or item not in cart",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
         "/date": {
             "get": {
                 "description": "Returns the server’s current date and time",
@@ -250,6 +515,74 @@
                             "additionalProperties": {
                                 "type": "string"
                             }
+                        }
+                    }
+                }
+            }
+        },
+        "/products": {
+            "get": {
+                "description": "Retrieves a paginated list of products, allowing sorting by price, timesBought, or createdAt in ascending or descending order, and filtering by category and active status",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Fetch products with pagination, sorting, and filtering",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Page number, starting from 1 (default: 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Items per page, range 1-100 (default: 20)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort field: price, timesBought, createdAt (default: createdAt)",
+                        "name": "sortBy",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort order: asc, desc (default: desc)",
+                        "name": "sort",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by category",
+                        "name": "category",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Filter by active status: 1 (active), 0 (inactive)",
+                        "name": "active",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Paginated product list with metadata (items, page, limit, total)",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "type": "string"
                         }
                     }
                 }
@@ -1062,6 +1395,33 @@
                 }
             }
         },
+        "models.CartActionType": {
+            "type": "string",
+            "enum": [
+                "add",
+                "update",
+                "remove",
+                "clear"
+            ],
+            "x-enum-comments": {
+                "CartActionAdd": "A new item was added",
+                "CartActionClear": "Entire cart was cleared",
+                "CartActionRemove": "Item was removed from cart",
+                "CartActionUpdate": "Quantity or details were changed"
+            },
+            "x-enum-descriptions": [
+                "A new item was added",
+                "Quantity or details were changed",
+                "Item was removed from cart",
+                "Entire cart was cleared"
+            ],
+            "x-enum-varnames": [
+                "CartActionAdd",
+                "CartActionUpdate",
+                "CartActionRemove",
+                "CartActionClear"
+            ]
+        },
         "models.LoginAttempt": {
             "type": "object",
             "properties": {
@@ -1108,6 +1468,55 @@
                 },
                 "valid": {
                     "type": "boolean"
+                }
+            }
+        },
+        "models.ShoppingCartHistory": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "description": "Type of change",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.CartActionType"
+                        }
+                    ]
+                },
+                "cartID": {
+                    "description": "Cart to which this change applies",
+                    "type": "string"
+                },
+                "changedBy": {
+                    "description": "Who made the change: \"user\", \"system\", etc.",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Unique ID for the history entry",
+                    "type": "string"
+                },
+                "itemID": {
+                    "description": "Item affected (nil for 'clear' action)",
+                    "type": "string"
+                },
+                "newQuantity": {
+                    "description": "Quantity after the change",
+                    "type": "integer"
+                },
+                "occurredAt": {
+                    "description": "When the change occurred",
+                    "type": "string"
+                },
+                "oldQuantity": {
+                    "description": "Quantity before the change",
+                    "type": "integer"
+                },
+                "price": {
+                    "description": "Unit price snapshot (if applicable)",
+                    "type": "number"
+                },
+                "userID": {
+                    "description": "User who made the change",
+                    "type": "string"
                 }
             }
         },

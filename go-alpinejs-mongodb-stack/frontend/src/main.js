@@ -69,4 +69,6 @@ export function useFormHandler(url, method = 'POST', fields = []) {
         Alpine.data('lang', () => Lang);
         window.Alpine = Alpine;
         Alpine.start();
+    	delete Alpine.version;
+    	delete window.Alpine.version;
 })();

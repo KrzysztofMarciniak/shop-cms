@@ -62,3 +62,7 @@ func ServerError(w http.ResponseWriter, langCode ...string) {
 func ServerErrorWithText(w http.ResponseWriter) {
 	ServerError(w, "Generic_Error_Server")
 }
+
+func Debug(w http.ResponseWriter) {
+	ServerError(w, "DEBUG HIT.")
+}
