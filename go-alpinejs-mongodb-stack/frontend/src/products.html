@@ -6,17 +6,17 @@
                 <div class="p-6">
                         <!-- Filter Header -->
                         <div class="border-b border-gray-200 pb-4 mb-6">
-                                <h2 class="text-xl font-bold text-gray-900">Product Filters</h2>
-                                <p class="text-sm text-gray-600 mt-1">Refine your search to find perfect products</p>
+                                <h2 class="text-xl font-bold text-gray-900" x-text="window.Lang.t('Products_Filters_Title')">Product Filters</h2>
+                                <p class="text-sm text-gray-600 mt-1" x-text="window.Lang.t('Products_Filters_Subtitle')">Refine your search to find perfect products</p>
                         </div>
 
                         <div class="space-y-6">
                                 <!-- Category Filter -->
                                 <div class="relative">
-                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3">Category</label>
+                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3" x-text="window.Lang.t('Products_Filter_Category')">Category</label>
                                         <div class="relative">
                                                 <select x-model="filters.category" @change="applyFilters()" class="w-full px-4 py-3 pr-10 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors duration-200 appearance-none cursor-pointer hover:bg-white">
-                                                        <option value="">All Categories</option>
+                                                        <option value="" x-text="window.Lang.t('Products_Filter_Category_All')">All Categories</option>
                                                         <template x-for="category in categories" :key="category">
                                                                 <option :value="category" x-text="category"></option>
                                                         </template>
@@ -31,12 +31,12 @@
 
                                 <!-- Sort by Price -->
                                 <div class="relative">
-                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3">Sort by Price</label>
+                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3" x-text="window.Lang.t('Products_Filter_SortPrice')">Sort by Price</label>
                                         <div class="relative">
                                                 <select x-model="filters.sortPrice" @change="applyFilters()" class="w-full px-4 py-3 pr-10 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors duration-200 appearance-none cursor-pointer hover:bg-white">
-                                                        <option value="">Default</option>
-                                                        <option value="asc">Low to High</option>
-                                                        <option value="desc">High to Low</option>
+                                                        <option value="" x-text="window.Lang.t('Products_Filter_Default')">Default</option>
+                                                        <option value="asc" x-text="window.Lang.t('Products_Filter_PriceLowToHigh')">Low to High</option>
+                                                        <option value="desc" x-text="window.Lang.t('Products_Filter_PriceHighToLow')">High to Low</option>
                                                 </select>
                                                 <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
                                                         <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,12 +48,12 @@
 
                                 <!-- Sort by Age -->
                                 <div class="relative">
-                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3">Sort by Age</label>
+                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3" x-text="window.Lang.t('Products_Filter_SortAge')">Sort by Age</label>
                                         <div class="relative">
                                                 <select x-model="filters.sortAge" @change="applyFilters()" class="w-full px-4 py-3 pr-10 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors duration-200 appearance-none cursor-pointer hover:bg-white">
-                                                        <option value="">Default</option>
-                                                        <option value="asc">Oldest First</option>
-                                                        <option value="desc">Newest First</option>
+                                                        <option value="" x-text="window.Lang.t('Products_Filter_Default')">Default</option>
+                                                        <option value="asc" x-text="window.Lang.t('Products_Filter_AgeOldestFirst')">Oldest First</option>
+                                                        <option value="desc" x-text="window.Lang.t('Products_Filter_AgeNewestFirst')">Newest First</option>
                                                 </select>
                                                 <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
                                                         <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -65,12 +65,12 @@
 
                                 <!-- Sort by Popularity -->
                                 <div class="relative">
-                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3">Sort by Popularity</label>
+                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3" x-text="window.Lang.t('Products_Filter_SortPopularity')">Sort by Popularity</label>
                                         <div class="relative">
                                                 <select x-model="filters.sortBought" @change="applyFilters()" class="w-full px-4 py-3 pr-10 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors duration-200 appearance-none cursor-pointer hover:bg-white">
-                                                        <option value="">Default</option>
-                                                        <option value="asc">Least Popular</option>
-                                                        <option value="desc">Most Popular</option>
+                                                        <option value="" x-text="window.Lang.t('Products_Filter_Default')">Default</option>
+                                                        <option value="asc" x-text="window.Lang.t('Products_Filter_PopularityLeast')">Least Popular</option>
+                                                        <option value="desc" x-text="window.Lang.t('Products_Filter_PopularityMost')">Most Popular</option>
                                                 </select>
                                                 <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
                                                         <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -82,7 +82,7 @@
 
                                 <!-- Items per Page -->
                                 <div class="relative">
-                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3">Items per Page</label>
+                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3" x-text="window.Lang.t('Products_Filter_ItemsPerPage')">Items per Page</label>
                                         <div class="relative">
                                                 <select x-model.number="limit" @change="applyFilters()" class="w-full px-4 py-3 pr-10 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors duration-200 appearance-none cursor-pointer hover:bg-white">
                                                         <option value="20">20</option>
@@ -100,12 +100,12 @@
 
                                 <!-- Status Filter -->
                                 <div class="relative">
-                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3">Status</label>
+                                        <label class="block text-sm font-semibold text-gray-900 uppercase tracking-wide mb-3" x-text="window.Lang.t('Products_Filter_Status')">Status</label>
                                         <div class="relative">
                                                 <select x-model="filters.active" @change="applyFilters()" class="w-full px-4 py-3 pr-10 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors duration-200 appearance-none cursor-pointer hover:bg-white">
-                                                        <option value="">All Statuses</option>
-                                                        <option value="1">Active</option>
-                                                        <option value="0">Inactive</option>
+                                                        <option value="" x-text="window.Lang.t('Products_Filter_Status_All')">All Statuses</option>
+                                                        <option value="1" x-text="window.Lang.t('Products_Filter_Status_Active')">Active</option>
+                                                        <option value="0" x-text="window.Lang.t('Products_Filter_Status_Inactive')">Inactive</option>
                                                 </select>
                                                 <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
                                                         <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -118,7 +118,7 @@
                                 <!-- Clear Filters Button -->
                                 <div class="pt-6 border-t border-gray-200">
                                         <button @click="Object.assign(filters, { category: '', sortPrice: '', sortAge: '', sortBought: '', active: '' }); applyFilters();" class="w-full px-4 py-3 bg-gray-50 text-gray-700 font-semibold rounded-lg border-l-4 border-l-teal hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-blue">
-                                                Clear All Filters
+                                                <span x-text="window.Lang.t('Products_Filter_ClearAll')">Clear All Filters</span>
                                         </button>
                                 </div>
                         </div>
@@ -131,21 +131,21 @@
                 <div class="bg-primary-blue text-white px-6 py-4 shadow-lg">
                         <div class="flex items-center justify-between">
                                 <div>
-                                        <h1 class="text-2xl font-bold tracking-tight">PRODUCT CATALOG</h1>
-                                        <p class="text-sm opacity-90">Discover our premium collection</p>
+                                        <h1 class="text-2xl font-bold tracking-tight" x-text="window.Lang.t('Products_Header_Title')">PRODUCT CATALOG</h1>
+                                        <p class="text-sm opacity-90" x-text="window.Lang.t('Products_Header_Subtitle')">Discover our premium collection</p>
                                 </div>
                                 <div class="flex items-center space-x-4 text-sm">
                                         <div class="flex items-center space-x-1">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12" />
                                                 </svg>
-                                                <span x-text="`${totalCount} Products`"></span>
+                                                <span x-text="`${totalCount} ${window.Lang.t('Products_Header_ProductsCount')}`"></span>
                                         </div>
                                         <div class="flex items-center space-x-1">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                 </svg>
-                                                <span>Premium Quality</span>
+                                                <span x-text="window.Lang.t('Products_Header_PremiumQuality')">Premium Quality</span>
                                         </div>
                                 </div>
                         </div>
@@ -161,7 +161,7 @@
                                                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                                 </svg>
-                                                <p class="text-gray-700 font-medium">Loading products...</p>
+                                                <p class="text-gray-700 font-medium" x-text="window.Lang.t('Products_Loading_Text')">Loading products...</p>
                                         </div>
                                 </div>
                         </template>
@@ -175,10 +175,10 @@
                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                         </svg>
                                                         <div class="flex-1">
-                                                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Unable to Load Products</h3>
+                                                                <h3 class="text-lg font-semibold text-gray-900 mb-2" x-text="window.Lang.t('Products_Error_UnableToLoad')">Unable to Load Products</h3>
                                                                 <p class="text-gray-700 mb-4" x-text="error"></p>
                                                                 <button @click="applyFilters()" class="px-4 py-2 bg-primary-blue text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
-                                                                        Try Again
+                                                                        <span x-text="window.Lang.t('Products_Error_TryAgain')">Try Again</span>
                                                                 </button>
                                                         </div>
                                                 </div>
@@ -195,10 +195,10 @@
                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12" />
                                                         </svg>
                                                 </div>
-                                                <h3 class="text-lg font-semibold text-gray-900 mb-2">No Products Found</h3>
-                                                <p class="text-gray-600 mb-4">Try adjusting your filters</p>
+                                                <h3 class="text-lg font-semibold text-gray-900 mb-2" x-text="window.Lang.t('Products_NoResults_Title')">No Products Found</h3>
+                                                <p class="text-gray-600 mb-4" x-text="window.Lang.t('Products_NoResults_Subtitle')">Try adjusting your filters</p>
                                                 <button @click="Object.assign(filters, { category: '', sortPrice: '', sortAge: '', sortBought: '', active: '' }); applyFilters();" class="px-4 py-2 bg-primary-blue text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
-                                                        Clear Filters
+                                                        <span x-text="window.Lang.t('Products_NoResults_ClearFilters')">Clear Filters</span>
                                                 </button>
                                         </div>
                                 </div>
@@ -235,23 +235,23 @@
                                                                                 <a :href="'/product.html?id=' + product.ID" class="block">
                                                                                         <h3 class="font-bold text-lg text-gray-900 group-hover:text-primary-blue transition-colors duration-200 line-clamp-2 mb-2" x-text="product.Name"></h3>
                                                                                 </a>
-                                                                                <p class="text-sm text-gray-700 line-clamp-2 leading-relaxed" x-text="product.Description || 'Premium quality product'"></p>
+                                                                                <p class="text-sm text-gray-700 line-clamp-2 leading-relaxed" x-text="product.Description || window.Lang.t('Products_Card_DefaultDescription')"></p>
                                                                         </div>
 
                                                                         <!-- Product Meta Info -->
                                                                         <div class="flex items-center justify-between mb-3 text-xs text-gray-500">
-                                                                                <span x-text="`SKU: ${product.SKU}`"></span>
-                                                                                <span x-show="product.timesBought" x-text="`${product.timesBought || 0} sold`"></span>
+                                                                                <span x-text="`${window.Lang.t('Products_Card_SKU_Prefix')} ${product.SKU}`"></span>
+                                                                                <span x-show="product.timesBought" x-text="`${product.timesBought || 0} ${window.Lang.t('Products_Card_Sold_Suffix')}`"></span>
                                                                         </div>
 
                                                                         <!-- Price and Action -->
                                                                         <div class="flex items-center justify-between">
                                                                                 <div class="flex flex-col">
                                                                                         <span class="text-xl font-bold text-gray-900" x-text="`${product.Currency || '$'}${product.Price.toFixed(2)}`"></span>
-                                                                                        <span class="text-xs text-gray-500" x-text="`${product.InStock} in stock`"></span>
+                                                                                        <span class="text-xs text-gray-500" x-text="`${product.InStock} ${window.Lang.t('Products_Card_InStock_Suffix')}`"></span>
                                                                                 </div>
                                                                                 <button class="px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2" :class="product.InStock > 0 ? 'bg-gray-900 text-white hover:bg-gray-800 focus:ring-gray-500' : 'bg-gray-200 text-gray-500 cursor-not-allowed'" :disabled="product.InStock === 0">
-                                                                                        <span x-text="product.InStock > 0 ? 'Add Cart' : 'Out of Stock'"></span>
+                                                                                        <span x-text="product.InStock > 0 ? window.Lang.t('Products_Card_AddToCart') : window.Lang.t('Products_Card_OutOfStock')"></span>
                                                                                 </button>
                                                                         </div>
                                                                 </div>
@@ -265,7 +265,7 @@
                                                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                                                         </svg>
-                                                        Load More Products
+                                                        <span x-text="window.Lang.t('Products_LoadMore_Button')">Load More Products</span>
                                                 </button>
                                         </div>
                                 </div>
@@ -339,7 +339,7 @@
                                         console.error('Error loading products:', error);
                                         this.error =
                                                 error.message ||
-                                                'Balderdash! Something broke while fetching products. Please try again.';
+                                                window.Lang.t('Products_Error_LoadFailed');
                                         this.products = [];
                                 } finally {
                                         this.loading = false;

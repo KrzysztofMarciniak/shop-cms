@@ -9,7 +9,7 @@
                                         SESSION MANAGEMENT
                                 </h1>
                                 <p class="text-xl font-light leading-relaxed opacity-90">
-                                        Manage your active sessions and security settings
+                                        <span x-text="window.Lang.t('Session_Hero_Subtitle')">Manage your active sessions and security settings</span>
                                 </p>
                         </div>
                 </div>
@@ -21,14 +21,14 @@
                 <section class="p-8" x-data="sessionManager()">
                         <div class="bg-white rounded-lg shadow-md p-8">
                                 <div class="mb-8">
-                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">Active Sessions</h2>
-                                        <p class="text-gray-600 mt-2">View and manage your active login sessions</p>
+                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4" x-text="window.Lang.t('Session_ActiveSessions')">Active Sessions</h2>
+                                        <p class="text-gray-600 mt-2" x-text="window.Lang.t('Session_ViewManage')">View and manage your active login sessions</p>
                                 </div>
 
                                 <form @submit.prevent="submit" class="space-y-6">
                                         <!-- Search Parameters -->
                                         <div class="space-y-6">
-                                                <h3 class="text-lg font-semibold text-gray-900">Search Parameters</h3>
+                                                <h3 class="text-lg font-semibold text-gray-900" x-text="window.Lang.t('Session_SearchParameters')">Search Parameters</h3>
                                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                         <div>
                                                                 <label for="after" class="block text-sm font-semibold text-gray-900 mb-2" x-text="window.Lang.t('SessionList_After')">After Date</label>
@@ -51,7 +51,7 @@
                                                                         max="100"
                                                                         x-model.number="limit"
                                                                         class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
-                                                                        placeholder="Number of sessions (1-100)"
+                                                                        x-bind:placeholder="window.Lang.t('Session_LimitPlaceholder')"
                                                                 />
                                                         </div>
                                                 </div>
@@ -83,7 +83,7 @@
                                 <template x-if="records.length">
                                         <div class="mt-8">
                                                 <div class="bg-gray-50 rounded-lg p-6 border-l-4 border-l-teal">
-                                                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Session List</h3>
+                                                        <h3 class="text-lg font-semibold text-gray-900 mb-6" x-text="window.Lang.t('Session_SessionList')">Session List</h3>
                                                         <div class="space-y-4">
                                                                 <template x-for="rec in records" :key="rec.id">
                                                                         <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
@@ -111,7 +111,7 @@
                                                                                                                 @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload())"
                                                                                                                 class="px-3 py-1 text-xs font-medium text-blue-600 bg-blue-100 rounded-full hover:bg-blue-200 transition-colors"
                                                                                                         >
-                                                                                                                 logout
+                                                                                                                 <span x-text="window.Lang.t('Session_Logout')">logout</span>
                                                                                                         </button>
                                                                                                 </template>
                                                                                                 <template x-if="rec.valid && !rec.isCurrent">
@@ -126,11 +126,11 @@
                                                                                 </div>
                                                                                 <div class="text-sm text-gray-600 space-y-1">
                                                                                         <div class="flex items-center">
-                                                                                                <span class="font-medium">Issued:</span>
+                                                                                                <span class="font-medium" x-text="window.Lang.t('Session_Issued')">Issued:</span>
                                                                                                 <span x-text="formatDate(rec.issuedAt)" class="ml-2"></span>
                                                                                         </div>
                                                                                         <div class="flex items-center">
-                                                                                                <span class="font-medium">Expires:</span>
+                                                                                                <span class="font-medium" x-text="window.Lang.t('Session_Expires')">Expires:</span>
                                                                                                 <span x-text="formatDate(rec.expiresAt)" class="ml-2"></span>
                                                                                         </div>
                                                                                 </div>
