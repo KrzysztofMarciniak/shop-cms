@@ -53,16 +53,6 @@ func findOrCreateCart(userID primitive.ObjectID) (*models.ShoppingCart, error) {
 	return cart, nil
 }
 
-// GetCart retrieves the current active cart for the authenticated user
-// @Summary Fetch the user's shopping cart
-// @Description Retrieves the active shopping cart, including item details and total cost of selected (active) items
-// @Tags ShoppingCart
-// @Accept json
-// @Produce json
-// @Success 200 {object} map[string]interface{} "Cart items with product details and total cost"
-// @Failure 401 {string} string "Unauthorized"
-// @Failure 500 {string} string "Internal server error"
-// @Router /cart [get]
 func GetCart(w http.ResponseWriter, r *http.Request) {
 	user := middleware.GetCurrentUser(r.Context())
 	if user == nil {
@@ -70,14 +60,12 @@ func GetCart(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Get or create cart
 	cart, err := findOrCreateCart(user.ID)
 	if err != nil {
 		respond.ServerErrorWithText(w)
 		return
 	}
 
-	// If cart has no items, return empty cart
 	if len(cart.Items) == 0 {
 		respond.JSON(w, http.StatusOK, map[string]interface{}{
 			"items":       []interface{}{},
@@ -88,20 +76,18 @@ func GetCart(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Collect all ProductIDs to fetch their details efficiently
+	// Fetch product details
 	productIDs := make([]primitive.ObjectID, 0, len(cart.Items))
 	for _, item := range cart.Items {
 		productIDs = append(productIDs, item.ProductID)
 	}
 
-	// Fetch all relevant product details
 	products, err := db.FindManyDecodedIn[models.Product]("products", bson.M{"_id": bson.M{"$in": productIDs}})
 	if err != nil {
 		respond.ServerErrorWithText(w)
 		return
 	}
 
-	// Create a map for quick lookup of product details by ID
 	productMap := make(map[primitive.ObjectID]*models.Product)
 	for i := range products {
 		productMap[products[i].ID] = &products[i]
@@ -113,16 +99,24 @@ func GetCart(w http.ResponseWriter, r *http.Request) {
 		Price         float64            `json:"price"`
 		Quantity      int                `json:"quantity"`
 		AddedAt       time.Time          `json:"addedAt"`
-		Active        bool               `json:"active"`        // Cart item active status
-		ProductActive bool               `json:"productActive"` // Product active status
+		Active        bool               `json:"active"`
+		ProductActive bool               `json:"productActive"`
 	}
 
-	responseItems := make([]CartItemResponse, 0, len(cart.Items))
-	validItems := make([]models.ShoppingCartItem, 0, len(cart.Items))
-	activeCount := 0
+	var (
+		responseItems []CartItemResponse
+		validItems    []models.ShoppingCartItem
+		activeCount   int
+	)
+
 	for _, item := range cart.Items {
-		product, ok := productMap[item.ProductID]
-		isProductActive := ok && product.Active
+		product, exists := productMap[item.ProductID]
+		isProductActive := exists && product.Active
+		inStock := 0
+		if exists {
+			inStock = product.InStock
+		}
+
 		itemResponse := CartItemResponse{
 			ProductID:     item.ProductID,
 			Name:          "Unavailable Product",
@@ -132,15 +126,10 @@ func GetCart(w http.ResponseWriter, r *http.Request) {
 			Active:        item.Active,
 			ProductActive: isProductActive,
 		}
-		if isProductActive {
-			itemResponse.Name = product.Name
-			itemResponse.Price = product.Price
-			validItems = append(validItems, item)
-			if item.Active {
-				activeCount++
-			}
-		} else {
-			// Log removal of inactive product to ShoppingCartHistory
+
+		switch {
+		case !isProductActive || inStock == 0:
+			// Remove completely
 			history := models.ShoppingCartHistory{
 				ID:          primitive.NewObjectID(),
 				CartID:      cart.ID,
@@ -158,22 +147,50 @@ func GetCart(w http.ResponseWriter, r *http.Request) {
 				respond.ServerErrorWithText(w)
 				return
 			}
+			// Skip adding to cart or response
+			continue
+
+		case item.Quantity > inStock:
+			// Adjust quantity down to available stock
+			oldQty := item.Quantity
+			item.Quantity = inStock
+			history := models.ShoppingCartHistory{
+				ID:          primitive.NewObjectID(),
+				CartID:      cart.ID,
+				UserID:      user.ID,
+				Action:      models.CartActionUpdate,
+				ItemID:      &item.ID,
+				OldQuantity: &oldQty,
+				NewQuantity: &inStock,
+				Price:       &product.Price,
+				OccurredAt:  time.Now(),
+				ChangedBy:   "system",
+			}
+			_, err := db.InsertOneInto("shopping_cart_history", history, nil)
+			if err != nil {
+				respond.ServerErrorWithText(w)
+				return
+			}
 		}
+
+		if isProductActive {
+			itemResponse.Name = product.Name
+			itemResponse.Price = product.Price
+		}
+
+		if item.Active {
+			activeCount++
+		}
+
 		responseItems = append(responseItems, itemResponse)
+		validItems = append(validItems, item)
 	}
 
-	// Update cart to remove invalid items
-	if len(validItems) < len(cart.Items) {
-		cart.Items = validItems
-		_, err = db.UpdateOneIn("shopping_carts", bson.M{"_id": cart.ID}, bson.M{"$set": bson.M{"items": cart.Items, "updatedAt": time.Now()}})
-		if err != nil {
-			respond.ServerErrorWithText(w)
-			return
-		}
-	}
-
+	// Update cart with valid, adjusted items
+	cart.Items = validItems
 	updateCartTotal(cart, productMap)
-	_, err = db.UpdateOneIn("shopping_carts", bson.M{"_id": cart.ID}, bson.M{"$set": bson.M{"totalCost": cart.TotalCost, "updatedAt": time.Now()}})
+	_, err = db.UpdateOneIn("shopping_carts", bson.M{"_id": cart.ID},
+		bson.M{"$set": bson.M{"items": validItems, "totalCost": cart.TotalCost, "updatedAt": time.Now()}})
 	if err != nil {
 		respond.ServerErrorWithText(w)
 		return
@@ -182,10 +199,12 @@ func GetCart(w http.ResponseWriter, r *http.Request) {
 	respond.JSON(w, http.StatusOK, map[string]interface{}{
 		"items":       responseItems,
 		"totalCost":   cart.TotalCost,
-		"itemCount":   len(cart.Items),
+		"itemCount":   len(validItems),
 		"activeCount": activeCount,
 	})
 }
+
+
 
 // UpdateItemInCart updates the quantity of a product in the user's cart
 // @Summary Update an item in the cart
@@ -650,6 +669,7 @@ func GetCartHistory(w http.ResponseWriter, r *http.Request) {
 }
 func AddItemToCart(w http.ResponseWriter, r *http.Request) {
 	log.Printf("entered additemtocart")
+
 	user := middleware.GetCurrentUser(r.Context())
 	if user == nil {
 		respond.UnauthorizedWithText(w)
@@ -676,13 +696,13 @@ func AddItemToCart(w http.ResponseWriter, r *http.Request) {
 		respond.BadRequest(w, "Cart_NotFound_Or_Inactive_Product")
 		return
 	}
-	if product.InStock < req.Quantity {
-		respond.BadRequest(w, "Insufficient_Stock")
-		return
-	}
 	currentProductPrice := product.Price
 
-	log.Printf("trying to find shoppingcart")
+	if product.InStock <= 0 {
+		respond.BadRequest(w, "Out_Of_Stock")
+		return
+	}
+
 	cart, err := db.FindOneDecodedIn[models.ShoppingCart]("shopping_carts", bson.M{"userID": user.ID})
 	if err != nil {
 		respond.ServerErrorWithText(w)
@@ -710,7 +730,13 @@ func AddItemToCart(w http.ResponseWriter, r *http.Request) {
 		if item.ProductID == productOID && item.Active {
 			found = true
 			oldQty := item.Quantity
-			item.Quantity += req.Quantity
+			totalRequested := oldQty + req.Quantity
+
+			if totalRequested > product.InStock {
+				item.Quantity = product.InStock
+			} else {
+				item.Quantity = totalRequested
+			}
 			newQty := item.Quantity
 
 			history := models.ShoppingCartHistory{
@@ -731,10 +757,14 @@ func AddItemToCart(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !found {
+		qtyToAdd := req.Quantity
+		if qtyToAdd > product.InStock {
+			qtyToAdd = product.InStock
+		}
 		newItem := models.ShoppingCartItem{
 			ID:        primitive.NewObjectID(),
 			ProductID: productOID,
-			Quantity:  req.Quantity,
+			Quantity:  qtyToAdd,
 			AddedAt:   time.Now(),
 			Active:    true,
 		}
@@ -747,7 +777,7 @@ func AddItemToCart(w http.ResponseWriter, r *http.Request) {
 			Action:      models.CartActionAdd,
 			ItemID:      &productOID,
 			OldQuantity: nil,
-			NewQuantity: &req.Quantity,
+			NewQuantity: &qtyToAdd,
 			Price:       &currentProductPrice,
 			OccurredAt:  time.Now(),
 			ChangedBy:   "user",
