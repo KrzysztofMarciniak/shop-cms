@@ -11,7 +11,7 @@
                                 >
                                         LOGIN
                                 </h1>
-                                <p class="text-xl font-light leading-relaxed opacity-90">
+                                <p class="text-xl font-light leading-relaxed opacity-90" x-text="window.Lang.t('H1_Login_Hero_Section')">
                                         Welcome back to your fashion journey
                                 </p>
                         </div>
@@ -24,16 +24,16 @@
                 <section class="p-8">
                         <div class="bg-white rounded-lg shadow-md p-8">
                                 <div class="mb-8">
-                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">
+                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4" x-text="window.Lang.t('Welcome_Back')">
                                                 Welcome Back
                                         </h2>
-                                        <p class="text-gray-600 mt-2">Sign in to your account to continue</p>
+                                        <p class="text-gray-600 mt-2" x-text="window.Lang.t('Sign_In_To_Continue')">Sign in to your account to continue</p>
                                 </div>
 
                                 <form id="loginForm" x-data="loginForm()" @submit.prevent="submit" class="space-y-6">
                                         <!-- Login Credentials -->
                                         <div class="space-y-6">
-                                                <h3 class="text-lg font-semibold text-gray-900">Account Credentials</h3>
+                                                <h3 class="text-lg font-semibold text-gray-900" x-text="window.Lang.t('Account_Credentials')">Account Credentials</h3>
                                                 <div class="space-y-4">
                                                         <div class="input-group">
                                                                 <label
@@ -120,6 +120,7 @@
                                                                 <label
                                                                         for="remember"
                                                                         class="text-sm text-gray-700 cursor-pointer"
+                                                                        x-text="window.Lang.t('Remember_Me')"
                                                                 >
                                                                         Remember me
                                                                 </label>
@@ -127,6 +128,7 @@
                                                         <a
                                                                 href="/forgot-password"
                                                                 class="text-sm text-blue-600 hover:text-blue-800 font-medium"
+                                                                x-text="window.Lang.t('Forgot_Password')"
                                                         >
                                                                 Forgot password?
                                                         </a>
@@ -187,11 +189,12 @@
                                                 </button>
 
                                                 <div class="text-center">
-                                                        <p class="text-gray-600">
+                                                        <p class="text-gray-600" x-text="window.Lang.t('Don't_have_an_account?')">
                                                                 Don't have an account?
                                                                 <a
                                                                         href="/register"
                                                                         class="text-blue-600 hover:text-blue-800 font-medium"
+                                                                        x-text="window.Lang.t('Creat_One_Here')"
                                                                 >
                                                                         Create one here
                                                                 </a>
