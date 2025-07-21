@@ -450,7 +450,7 @@ func RemoveItemFromCart(w http.ResponseWriter, r *http.Request) {
 // @Failure 400 {string} string "Invalid input or item not in cart"
 // @Failure 401 {string} string "Unauthorized"
 // @Failure 500 {string} string "Internal server error"
-// @Router /cart/toggle [patch]
+// @Router /api/cart/toggle [patch]
 func ToggleCartItemActive(w http.ResponseWriter, r *http.Request) {
 	user := middleware.GetCurrentUser(r.Context())
 	if user == nil {

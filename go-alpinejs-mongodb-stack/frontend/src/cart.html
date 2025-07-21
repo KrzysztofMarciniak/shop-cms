@@ -204,6 +204,11 @@
                                                                                                                 x-text="item.name"
                                                                                                         ></a>
                                                                                                         <p
+                                                                                                                class="text-sm font-medium"
+                                                                                                                :class="item.active ? 'text-green-600' : 'text-gray-500'"
+                                                                                                                x-text="item.active ? 'Active' : 'Inactive'"
+                                                                                                        ></p>
+                                                                                                        <p
                                                                                                                 class="text-sm text-gray-500"
                                                                                                                 x-text="item.productActive ? 'Available' : 'Unavailable'"
                                                                                                                 :class="item.productActive ? 'text-green-600' : 'text-red-600'"
@@ -215,7 +220,7 @@
                                                                                                 </div>
                                                                                         </div>
                                                                                         <div
-                                                                                                class="flex items-center space-x-6"
+                                                                                                class="flex items-center space-x-4"
                                                                                         >
                                                                                                 <!-- Price -->
                                                                                                 <div class="text-right">
@@ -239,31 +244,20 @@
                                                                                                         :class="!item.productActive ? 'bg-gray-200 cursor-not-allowed' : ''"
                                                                                                 />
                                                                                                 <!-- Toggle Active -->
-                                                                                                <button
-                                                                                                        @click="toggleItemActive(item.productID, index)"
-                                                                                                        :disabled="!item.productActive || updating[index]"
-                                                                                                        class="text-sm font-medium"
-                                                                                                        :class="item.active ? 'text-green-600 hover:text-green-700' : 'text-gray-500 hover:text-gray-600'"
-                                                                                                >
-                                                                                                        <svg
-                                                                                                                class="w-5 h-5"
-                                                                                                                fill="none"
-                                                                                                                stroke="currentColor"
-                                                                                                                viewBox="0 0 24 24"
-                                                                                                        >
-                                                                                                                <path
-                                                                                                                        stroke-linecap="round"
-                                                                                                                        stroke-linejoin="round"
-                                                                                                                        stroke-width="2"
-                                                                                                                        :d="item.active ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12'"
-                                                                                                                />
-                                                                                                        </svg>
-                                                                                                </button>
+                                                                                                <input
+                                                                                                        type="checkbox"
+                                                                                                        x-model="cart.items[index].active"
+                                                                                                        @change="toggleItemActive(item.productID, index)"
+                                                                                                        :disabled="updating[index]"
+                                                                                                        class="h-5 w-5 text-green-600 border-gray-300 rounded focus:ring-green-500"
+                                                                                                        title="Toggle Active Status"
+                                                                                                />
                                                                                                 <!-- Remove -->
                                                                                                 <button
                                                                                                         @click="removeItem(item.productID, index)"
                                                                                                         :disabled="updating[index]"
                                                                                                         class="text-red-600 hover:text-red-700"
+                                                                                                        title="Remove item"
                                                                                                 >
                                                                                                         <svg
                                                                                                                 class="w-5 h-5"
@@ -354,7 +348,10 @@
                                 this.error = '';
                                 try {
                                         const res = await fetch('/api/cart', {
-                                                headers: { 'Content-Type': 'application/json' },
+                                                headers: {
+                                                        'Content-Type': 'application/json',
+                                                        Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+                                                },
                                         });
                                         if (!res.ok) throw new Error(`Failed to load cart: ${res.status}`);
                                         const data = await res.json();
@@ -397,7 +394,10 @@
                                 try {
                                         const res = await fetch('/api/cart/update', {
                                                 method: 'PUT',
-                                                headers: { 'Content-Type': 'application/json' },
+                                                headers: {
+                                                        'Content-Type': 'application/json',
+                                                        Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+                                                },
                                                 body: JSON.stringify({ productID, quantity }),
                                         });
                                         if (!res.ok) {
@@ -419,15 +419,20 @@
                                 try {
                                         const res = await fetch('/api/cart/toggle', {
                                                 method: 'PATCH',
-                                                headers: { 'Content-Type': 'application/json' },
+                                                headers: {
+                                                        'Content-Type': 'application/json',
+                                                        Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+                                                },
                                                 body: JSON.stringify({ productID }),
                                         });
                                         if (!res.ok) {
                                                 const msg = await res.text();
                                                 throw new Error(msg || 'Failed to toggle item');
                                         }
-                                        this.cart.items[index].active = !this.cart.items[index].active;
                                         await this.loadCart();
+                                        alert(
+                                                `Item ${this.cart.items[index].active ? 'activated' : 'deactivated'} successfully`
+                                        );
                                 } catch (e) {
                                         alert(e.message || 'Error toggling item');
                                         await this.loadCart();
@@ -441,7 +446,10 @@
                                 try {
                                         const res = await fetch('/api/cart/remove', {
                                                 method: 'DELETE',
-                                                headers: { 'Content-Type': 'application/json' },
+                                                headers: {
+                                                        'Content-Type': 'application/json',
+                                                        Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+                                                },
                                                 body: JSON.stringify({ productID }),
                                         });
                                         if (!res.ok) {
@@ -464,7 +472,10 @@
                                 try {
                                         const res = await fetch('/api/cart/clear', {
                                                 method: 'DELETE',
-                                                headers: { 'Content-Type': 'application/json' },
+                                                headers: {
+                                                        'Content-Type': 'application/json',
+                                                        Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+                                                },
                                         });
                                         if (!res.ok) {
                                                 const msg = await res.text();

@@ -11,7 +11,7 @@ type ShoppingCartItem struct {
 	Quantity  int                `bson:"quantity"` // Quantity of the product added
 	AddedAt   time.Time          `bson:"addedAt"`  // Timestamp when the item was added
 	ProductID primitive.ObjectID `bson:"productID"`
-	Active    bool               `bson:"active"` // Whether the item is still active in the cart
+	Active    bool               `bson:"active"` // Whether the user has active in the cart 
 }
 
 // ShoppingCart holds the current active cart for a specific user.
