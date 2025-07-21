@@ -1,316 +1,281 @@
 {{> head }} {{> header }}
 
-<div class="min-h-screen bg-cream" x-data="productApp()" x-init="loadProduct()">
-        <!-- Hero Section -->
-        <section class="bg-primary-blue text-white px-6 py-8 shadow-lg">
-                <div class="max-w-7xl mx-auto">
-                        <div class="flex items-center justify-between">
-                                <div>
-                                        <h1
-                                                class="text-3xl font-bold tracking-tight mb-2"
-                                                x-text="product.Name || 'Product Details'"
-                                        ></h1>
-                                        <p
-                                                class="text-sm opacity-90"
-                                                x-text="product.Category || 'Loading category...'"
-                                        ></p>
+<div class="min-h-screen bg-gray-50" x-data="productApp()" x-init="loadProduct()">
+
+        <!-- Loading State -->
+        <template x-if="loading">
+                <div class="flex items-center justify-center min-h-96">
+                        <div class="text-center">
+                                <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                                        <svg class="w-8 h-8 text-blue-600 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
                                 </div>
-                                <div class="flex items-center space-x-4 text-sm">
-                                        <div class="flex items-center space-x-1">
-                                                <svg
-                                                        class="w-4 h-4"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        viewBox="0 0 24 24"
-                                                >
-                                                        <path
-                                                                stroke-linecap="round"
-                                                                stroke-linejoin="round"
-                                                                stroke-width="2"
-                                                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"
-                                                        />
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Loading product...</h3>
+                                <p class="text-gray-600">Please wait while we fetch the product details</p>
+                        </div>
+                </div>
+        </template>
+
+        <!-- Error State -->
+        <template x-if="error">
+                <div class="flex items-center justify-center min-h-96">
+                        <div class="bg-white rounded-2xl p-8 max-w-md shadow-lg border border-red-200">
+                                <div class="text-center">
+                                        <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+                                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                                 </svg>
-                                                <span x-text="window.Lang.t('Premium_Quality')">Premium Quality</span>
+                                        </div>
+                                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Unable to Load Product</h3>
+                                        <p class="text-gray-600 mb-6" x-text="error"></p>
+                                        <button @click="loadProduct()" class="px-6 py-3 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                                                Try Again
+                                        </button>
+                                </div>
+                        </div>
+                </div>
+        </template>
+
+        <!-- Main Product Section -->
+        <template x-if="!loading && !error && product.ID">
+                <div id="MainProduct" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                        <div class="lg:grid lg:grid-cols-2 lg:gap-x-12 lg:items-start">
+                                <!-- Image Gallery -->
+                                <div class="flex flex-col-reverse">
+                                        <!-- Image Gallery Navigation -->
+                                        <div class="hidden mt-6 w-full max-w-2xl mx-auto sm:block lg:max-w-none">
+                                                <div class="grid grid-cols-4 gap-6" aria-orientation="horizontal">
+                                                        <template x-for="i in 4" :key="i">
+                                                                <button class="relative h-24 bg-white rounded-md flex items-center justify-center text-sm font-medium uppercase text-gray-900 cursor-pointer hover:bg-gray-50 focus:outline-none focus:ring focus:ring-offset-4 focus:ring-gray-300">
+                                                                        <span class="sr-only">Image <span x-text="i"></span></span>
+                                                                        <span class="absolute inset-0 rounded-md overflow-hidden">
+                                                                                <div class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                                                                                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                                                                        </svg>
+                                                                                </div>
+                                                                        </span>
+                                                                </button>
+                                                        </template>
+                                                </div>
+                                        </div>
+
+                                        <!-- Main Image -->
+                                        <div class="w-full aspect-w-1 aspect-h-1">
+                                                <div class="w-full h-full bg-white rounded-lg overflow-hidden">
+                                                        <div class="w-full h-full bg-gradient-to-br from-gray-50 to-gray-100 relative flex items-center justify-center">
+                                                                <!-- Product Image Placeholder -->
+                                                                <div class="w-48 h-48 bg-gradient-to-br from-gray-900 to-gray-700 rounded-2xl flex items-center justify-center shadow-2xl">
+                                                                        <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"/>
+                                                                        </svg>
+                                                                </div>
+                                                                
+                                                                <!-- Category Badge -->
+                                                                <div class="absolute top-6 left-6">
+                                                                        <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-800 shadow-lg" x-text="product.Category"></span>
+                                                                </div>
+                                                                
+                                                                <!-- Stock Status -->
+                                                                <div class="absolute top-6 right-6">
+                                                                        <div class="flex items-center space-x-2 bg-white rounded-full px-3 py-2 shadow-lg">
+                                                                                <div class="w-3 h-3 rounded-full" :class="product.InStock > 10 ? 'bg-green-500' : product.InStock > 0 ? 'bg-yellow-500' : 'bg-red-500'"></div>
+                                                                                <span class="text-sm font-medium text-gray-700" x-text="product.InStock > 10 ? 'In Stock' : product.InStock > 0 ? 'Low Stock' : 'Out of Stock'"></span>
+                                                                        </div>
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                </div>
+
+                                <!-- Product Info -->
+                                <div class="mt-10 px-4 sm:px-0 sm:mt-16 lg:mt-0">
+                                        <!-- Product Name & Price -->
+                                        <div class="border-b border-gray-200 pb-6">
+                                                <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl" x-text="product.Name"></h1>
+                                                
+                                                <div class="mt-4 flex items-center justify-between">
+                                                        <div class="flex items-baseline space-x-3">
+                                                                <p class="text-3xl font-bold text-gray-900" x-text="`${product.Currency || '$'}${product.Price.toFixed(2)}`"></p>
+                                                                <p class="text-lg text-gray-500 line-through" x-show="product.OriginalPrice && product.OriginalPrice > product.Price" x-text="`${product.Currency || '$'}${(product.OriginalPrice || 0).toFixed(2)}`"></p>
+                                                        </div>
+                                                        <div class="text-right">
+                                                                <p class="text-sm text-gray-500" x-text="`SKU: ${product.SKU}`"></p>
+                                                                <p class="text-sm font-medium" x-text="`${product.InStock} in stock`" :class="product.InStock > 10 ? 'text-green-600' : product.InStock > 0 ? 'text-yellow-600' : 'text-red-600'"></p>
+                                                        </div>
+                                                </div>
+                                        </div>
+
+                                        <!-- Description -->
+                                        <div class="py-6 border-b border-gray-200">
+                                                <h3 class="text-lg font-medium text-gray-900 mb-4">Description</h3>
+                                                <p class="text-base text-gray-700 leading-relaxed" x-text="product.Description || 'Premium quality product with exceptional craftsmanship and attention to detail. Perfect for those who appreciate quality and style.'"></p>
+                                        </div>
+
+                                        <!-- Product Features -->
+                                        <div class="py-6 border-b border-gray-200">
+                                                <h3 class="text-lg font-medium text-gray-900 mb-4">Features</h3>
+                                                <ul class="space-y-3">
+                                                        <li class="flex items-center">
+                                                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                                                </svg>
+                                                                <span class="text-gray-700">Premium quality materials</span>
+                                                        </li>
+                                                        <li class="flex items-center">
+                                                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                                                </svg>
+                                                                <span class="text-gray-700">Expertly crafted design</span>
+                                                        </li>
+                                                        <li class="flex items-center">
+                                                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                                                </svg>
+                                                                <span class="text-gray-700">Satisfaction guaranteed</span>
+                                                        </li>
+                                                        <li class="flex items-center">
+                                                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                                                </svg>
+                                                                <span class="text-gray-700">Fast shipping available</span>
+                                                        </li>
+                                                </ul>
+                                        </div>
+
+                                        <!-- Add to Cart Section -->
+                                        <div class="mt-8 space-y-6">
+                                                <!-- Quantity Selector -->
+                                                <div class="flex items-center space-x-4">
+                                                        <label for="quantity" class="text-sm font-medium text-gray-700">Quantity:</label>
+                                                        <div class="flex items-center border border-gray-300 rounded-md">
+                                                                <button @click="quantity = Math.max(1, quantity - 1)" class="px-3 py-2 text-gray-500 hover:text-gray-700 hover:bg-gray-50">
+                                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                                                        </svg>
+                                                                </button>
+                                                                <input 
+                                                                        id="quantity"
+                                                                        type="number" 
+                                                                        min="1" 
+                                                                        x-model="quantity" 
+                                                                        class="w-16 text-center border-0 py-2 text-sm focus:ring-0"
+                                                                />
+                                                                <button @click="quantity = quantity + 1" class="px-3 py-2 text-gray-500 hover:text-gray-700 hover:bg-gray-50">
+                                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                                                        </svg>
+                                                                </button>
+                                                        </div>
+                                                </div>
+
+                                                <!-- Add to Cart Button -->
+                                                <div class="flex space-x-4">
+                                                        <button 
+                                                                @click="addToCart()"
+                                                                :disabled="product.InStock === 0 || addingToCart"
+                                                                class="flex-1 bg-black text-white px-8 py-4 rounded-md font-medium text-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                                                        >
+                                                                <template x-if="!addingToCart">
+                                                                        <span x-text="product.InStock > 0 ? 'Add to Cart' : 'Out of Stock'"></span>
+                                                                </template>
+                                                                <template x-if="addingToCart">
+                                                                        <div class="flex items-center justify-center">
+                                                                                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                                                </svg>
+                                                                                Adding...
+                                                                        </div>
+                                                                </template>
+                                                        </button>
+                                                        
+                                                        <button class="bg-gray-100 text-gray-700 px-6 py-4 rounded-md font-medium hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-all duration-200">
+                                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                                                </svg>
+                                                        </button>
+                                                </div>
+
+                                                <!-- Back to Products -->
+                                                <div class="border-t border-gray-200 pt-6">
+                                                        <a href="/products.html" class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-gray-900">
+                                                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                                                                </svg>
+                                                                Back to Products
+                                                        </a>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+
+                        <!-- Product Statistics -->
+                        <div class="mt-16 border-t border-gray-200 pt-8">
+                                <h3 class="text-lg font-medium text-gray-900 mb-6">Product Information</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                                <div class="flex items-center">
+                                                        <div class="flex-shrink-0">
+                                                                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                                                </svg>
+                                                        </div>
+                                                        <div class="ml-4">
+                                                                <p class="text-sm font-medium text-gray-500">Times Bought</p>
+                                                                <p class="text-2xl font-bold text-gray-900" x-text="product.TimesBought || 0"></p>
+                                                        </div>
+                                                </div>
+                                        </div>
+
+                                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                                <div class="flex items-center">
+                                                        <div class="flex-shrink-0">
+                                                                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+                                                                </svg>
+                                                        </div>
+                                                        <div class="ml-4">
+                                                                <p class="text-sm font-medium text-gray-500">Lowest Price (30 days)</p>
+                                                                <p class="text-2xl font-bold text-gray-900" x-text="`${product.Currency || '$'}${(product.LowestPrice30Days || product.Price).toFixed(2)}`"></p>
+                                                        </div>
+                                                </div>
+                                        </div>
+
+                                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                                <div class="flex items-center">
+                                                        <div class="flex-shrink-0">
+                                                                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                                                </svg>
+                                                        </div>
+                                                        <div class="ml-4">
+                                                                <p class="text-sm font-medium text-gray-500">Created</p>
+                                                                <p class="text-lg font-bold text-gray-900" x-text="formatDate(product.CreatedAt)"></p>
+                                                        </div>
+                                                </div>
+                                        </div>
+
+                                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                                <div class="flex items-center">
+                                                        <div class="flex-shrink-0">
+                                                                <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                                                </svg>
+                                                        </div>
+                                                        <div class="ml-4">
+                                                                <p class="text-sm font-medium text-gray-500">Last Updated</p>
+                                                                <p class="text-lg font-bold text-gray-900" x-text="formatDate(product.UpdatedAt)"></p>
+                                                        </div>
+                                                </div>
                                         </div>
                                 </div>
                         </div>
                 </div>
-        </section>
-
-        <!-- Main Content -->
-        <section class="p-6 bg-cream">
-                <div class="max-w-7xl mx-auto">
-                        <!-- Loading -->
-                        <template x-if="loading">
-                                <div class="flex items-center justify-center h-full">
-                                        <div class="text-center">
-                                                <svg
-                                                        class="w-8 h-8 text-gray-600 animate-spin mx-auto mb-4"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        fill="none"
-                                                        viewBox="0 0 24 24"
-                                                >
-                                                        <circle
-                                                                class="opacity-25"
-                                                                cx="12"
-                                                                cy="12"
-                                                                r="10"
-                                                                stroke="currentColor"
-                                                                stroke-width="4"
-                                                        ></circle>
-                                                        <path
-                                                                class="opacity-75"
-                                                                fill="currentColor"
-                                                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                                        ></path>
-                                                </svg>
-                                                <p
-                                                        class="text-gray-700 font-medium"
-                                                        x-text="window.Lang.t('Loading_Product')"
-                                                >
-                                                        Loading product...
-                                                </p>
-                                        </div>
-                                </div>
-                        </template>
-
-                        <!-- Error -->
-                        <template x-if="error">
-                                <div class="flex items-center justify-center h-full">
-                                        <div
-                                                class="bg-white border-l-4 border-l-teal rounded-lg p-8 max-w-md shadow-md"
-                                        >
-                                                <div class="flex items-start space-x-3">
-                                                        <svg
-                                                                class="w-6 h-6 text-red-600 mt-0.5"
-                                                                fill="none"
-                                                                stroke="currentColor"
-                                                                viewBox="0 0 24 24"
-                                                        >
-                                                                <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                                                                />
-                                                        </svg>
-                                                        <div class="flex-1">
-                                                                <h3
-                                                                        class="text-lg font-semibold text-gray-900 mb-2"
-                                                                        x-text="window.Lang.t('Unable_To_Load_Product')"
-                                                                >
-                                                                        Unable to Load Product
-                                                                </h3>
-                                                                <p class="text-gray-700 mb-4" x-text="error"></p>
-                                                                <button
-                                                                        @click="loadProduct()"
-                                                                        class="px-4 py-2 bg-primary-blue text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
-                                                                        x-text="window.Lang.t('Try_Again')"
-                                                                >
-                                                                        Try Again
-                                                                </button>
-                                                        </div>
-                                                </div>
-                                        </div>
-                                </div>
-                        </template>
-
-                        <!-- Product -->
-                        <template x-if="!loading && !error && product.ID">
-                                <div class="bg-white rounded-lg shadow-xl border-l-4 border-l-teal overflow-hidden">
-                                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
-                                                <!-- Image -->
-                                                <div
-                                                        class="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden"
-                                                >
-                                                        <div class="absolute inset-0 flex items-center justify-center">
-                                                                <div
-                                                                        class="w-32 h-32 bg-gradient-to-br from-primary-blue to-purple-600 rounded-xl flex items-center justify-center shadow-lg"
-                                                                >
-                                                                        <svg
-                                                                                class="w-16 h-16 text-white"
-                                                                                fill="none"
-                                                                                stroke="currentColor"
-                                                                                viewBox="0 0 24 24"
-                                                                        >
-                                                                                <path
-                                                                                        stroke-linecap="round"
-                                                                                        stroke-linejoin="round"
-                                                                                        stroke-width="2"
-                                                                                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"
-                                                                                />
-                                                                        </svg>
-                                                                </div>
-                                                        </div>
-                                                        <div class="absolute top-6 right-6">
-                                                                <div
-                                                                        class="w-4 h-4 rounded-full border-2 border-white shadow-sm"
-                                                                        :class="product.InStock > 10 ? 'bg-green-500' : product.InStock > 0 ? 'bg-yellow-500' : 'bg-red-500'"
-                                                                ></div>
-                                                        </div>
-                                                        <div class="absolute top-6 left-6">
-                                                                <span
-                                                                        class="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-white/90 text-gray-700 backdrop-blur-sm"
-                                                                        x-text="product.Category"
-                                                                ></span>
-                                                        </div>
-                                                </div>
-
-                                                <!-- Details -->
-                                                <div class="p-8 space-y-6">
-                                                        <div class="border-b border-gray-200 pb-4">
-                                                                <h2
-                                                                        class="text-3xl font-bold text-gray-900 mb-2"
-                                                                        x-text="product.Name"
-                                                                ></h2>
-                                                                <div class="flex items-center justify-between">
-                                                                        <p
-                                                                                class="text-lg text-gray-600"
-                                                                                x-text="product.Category"
-                                                                        ></p>
-                                                                        <span
-                                                                                class="text-sm text-gray-500"
-                                                                                x-text="`SKU: ${product.SKU}`"
-                                                                        ></span>
-                                                                </div>
-                                                        </div>
-
-                                                        <div class="flex items-center justify-between">
-                                                                <div>
-                                                                        <span
-                                                                                class="text-4xl font-bold text-gray-900"
-                                                                                x-text="`${product.Currency || '$'}${product.Price.toFixed(2)}`"
-                                                                        ></span>
-                                                                        <p
-                                                                                class="text-sm text-gray-500 mt-1"
-                                                                                x-text="`${product.InStock} in stock`"
-                                                                        ></p>
-                                                                </div>
-                                                                <div class="text-right">
-                                                                        <span
-                                                                                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium"
-                                                                                :class="product.InStock > 10 ? 'bg-green-100 text-green-800' : product.InStock > 0 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'"
-                                                                        >
-                                                                                <span
-                                                                                        x-text="product.InStock > 10 ? 'In Stock' : product.InStock > 0 ? 'Low Stock' : 'Out of Stock'"
-                                                                                ></span>
-                                                                        </span>
-                                                                </div>
-                                                        </div>
-
-                                                        <div>
-                                                                <h3
-                                                                        class="text-lg font-semibold text-gray-900 mb-3"
-                                                                        x-text="window.Lang.t('Description')"
-                                                                >
-                                                                        Description
-                                                                </h3>
-                                                                <p
-                                                                        class="text-gray-700 leading-relaxed"
-                                                                        x-text="product.Description || 'Premium quality product.'"
-                                                                ></p>
-                                                        </div>
-
-                                                        <div class="bg-gray-50 rounded-lg p-4">
-                                                                <h3
-                                                                        class="text-lg font-semibold text-gray-900 mb-3"
-                                                                        x-text="window.Lang.t('Product_Statistics')"
-                                                                >
-                                                                        Product Statistics
-                                                                </h3>
-                                                                <div class="grid grid-cols-2 gap-4 text-sm">
-                                                                        <div class="flex justify-between">
-                                                                                <span
-                                                                                        class="text-gray-600"
-                                                                                        x-text="window.Lang.t('Times_Bought')"
-                                                                                        >Times Bought:</span
-                                                                                >
-                                                                                <span
-                                                                                        class="font-medium text-gray-900"
-                                                                                        x-text="product.TimesBought || 0"
-                                                                                ></span>
-                                                                        </div>
-                                                                        <div class="flex justify-between">
-                                                                                <span
-                                                                                        class="text-gray-600"
-                                                                                        x-text="window.Lang.t('Lowest_Price')"
-                                                                                        >Lowest Price:</span
-                                                                                >
-                                                                                <span
-                                                                                        class="font-medium text-gray-900"
-                                                                                        x-text="`${product.Currency || '$'}${(product.LowestPrice30Days || product.Price).toFixed(2)}`"
-                                                                                ></span>
-                                                                        </div>
-                                                                        <div class="flex justify-between">
-                                                                                <span
-                                                                                        class="text-gray-600"
-                                                                                        x-text="window.Lang.t('Created')"
-                                                                                        >Created:</span
-                                                                                >
-                                                                                <span
-                                                                                        class="font-medium text-gray-900"
-                                                                                        x-text="formatDate(product.CreatedAt)"
-                                                                                ></span>
-                                                                        </div>
-                                                                        <div class="flex justify-between">
-                                                                                <span
-                                                                                        class="text-gray-600"
-                                                                                        x-text="window.Lang.t('Updated')"
-                                                                                        >Updated:</span
-                                                                                >
-                                                                                <span
-                                                                                        class="font-medium text-gray-900"
-                                                                                        x-text="formatDate(product.UpdatedAt)"
-                                                                                ></span>
-                                                                        </div>
-                                                                </div>
-                                                        </div>
-
-                                                        <div
-                                                                class="flex gap-4 pt-6 border-t border-gray-200 items-center"
-                                                        >
-                                                                <!-- Quantity -->
-                                                                <input
-                                                                        type="number"
-                                                                        min="1"
-                                                                        x-model="quantity"
-                                                                        class="w-20 border rounded-lg px-2 py-1 text-sm"
-                                                                />
-
-                                                                <!-- Add to Cart -->
-                                                                <button
-                                                                        @click="addToCart()"
-                                                                        :disabled="product.InStock === 0 || addingToCart"
-                                                                        class="flex-1 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2"
-                                                                        :class="product.InStock > 0 ? 'bg-gray-900 text-white hover:bg-gray-800 focus:ring-gray-500' : 'bg-gray-200 text-gray-500 cursor-not-allowed'"
-                                                                >
-                                                                        <template x-if="!addingToCart">
-                                                                                <span
-                                                                                        x-text="product.InStock > 0 ? 'Add to Cart' : 'Out of Stock'"
-                                                                                ></span>
-                                                                        </template>
-                                                                        <template x-if="addingToCart">
-                                                                                <span>Adding...</span>
-                                                                        </template>
-                                                                </button>
-
-                                                                <a
-                                                                        href="/products.html"
-                                                                        class="px-6 py-3 bg-gray-50 text-gray-700 font-semibold rounded-lg border-l-4 border-l-teal hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-blue text-center"
-                                                                        x-text="window.Lang.t('Back_To_Products')"
-                                                                >
-                                                                        Back to Products
-                                                                </a>
-                                                        </div>
-                                                </div>
-                                        </div>
-                                </div>
-                        </template>
-                </div>
-        </section>
+        </template>
 </div>
-
-{{> footer }}
 
 <script>
         function productApp() {
@@ -396,8 +361,6 @@
                         year: 'numeric',
                         month: 'short',
                         day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
                 });
         }
 </script>
