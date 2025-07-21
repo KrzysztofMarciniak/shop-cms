@@ -40,6 +40,8 @@ func GetAllProducts(w http.ResponseWriter, r *http.Request) {
 	category := r.URL.Query().Get("category")
 	activeStr := r.URL.Query().Get("active")
 
+	// TUTAJ <-----
+
 	// Set default limit and validate
 	limit := 20
 	if limitStr != "" {

@@ -247,31 +247,6 @@ definitions:
 info:
   contact: {}
 paths:
-  /cart:
-    get:
-      consumes:
-      - application/json
-      description: Retrieves the active shopping cart, including item details and
-        total cost of selected (active) items
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: Cart items with product details and total cost
-          schema:
-            additionalProperties: true
-            type: object
-        "401":
-          description: Unauthorized
-          schema:
-            type: string
-        "500":
-          description: Internal server error
-          schema:
-            type: string
-      summary: Fetch the user's shopping cart
-      tags:
-      - ShoppingCart
   /cart/clear:
     delete:
       consumes:

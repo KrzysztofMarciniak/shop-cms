@@ -334,8 +334,6 @@
         </section>
 </div>
 
-{{> footer }}
-
 <script>
         function cartApp() {
                 return {
@@ -373,7 +371,7 @@
                                                 totalCost: data.totalCost || 0,
                                                 itemCount: data.itemCount || 0,
                                                 activeCount: data.activeCount || 0,
-                                                currency: '$', // Default currency, adjust if stored in backend
+                                                currency: '$',
                                         };
                                 } catch (err) {
                                         console.error(err);
@@ -395,7 +393,7 @@
                                         this.removeItem(productID, index);
                                         return;
                                 }
-                                this.$set(this.updating, index, true);
+                                this.updating[index] = true;
                                 try {
                                         const res = await fetch('/api/cart/update', {
                                                 method: 'PUT',
@@ -407,17 +405,17 @@
                                                 throw new Error(msg || 'Failed to update item');
                                         }
                                         this.cart.items[index].quantity = quantity;
-                                        await this.loadCart(); // Refresh cart to update totalCost
+                                        await this.loadCart();
                                 } catch (e) {
                                         alert(e.message || 'Error updating item');
-                                        await this.loadCart(); // Refresh to revert changes
+                                        await this.loadCart();
                                 } finally {
-                                        this.$set(this.updating, index, false);
+                                        this.updating[index] = false;
                                 }
                         },
 
                         async toggleItemActive(productID, index) {
-                                this.$set(this.updating, index, true);
+                                this.updating[index] = true;
                                 try {
                                         const res = await fetch('/api/cart/toggle', {
                                                 method: 'PATCH',
@@ -429,17 +427,17 @@
                                                 throw new Error(msg || 'Failed to toggle item');
                                         }
                                         this.cart.items[index].active = !this.cart.items[index].active;
-                                        await this.loadCart(); // Refresh cart to update totalCost and activeCount
+                                        await this.loadCart();
                                 } catch (e) {
                                         alert(e.message || 'Error toggling item');
-                                        await this.loadCart(); // Refresh to revert changes
+                                        await this.loadCart();
                                 } finally {
-                                        this.$set(this.updating, index, false);
+                                        this.updating[index] = false;
                                 }
                         },
 
                         async removeItem(productID, index) {
-                                this.$set(this.updating, index, true);
+                                this.updating[index] = true;
                                 try {
                                         const res = await fetch('/api/cart/remove', {
                                                 method: 'DELETE',
@@ -451,12 +449,13 @@
                                                 throw new Error(msg || 'Failed to remove item');
                                         }
                                         this.cart.items.splice(index, 1);
-                                        await this.loadCart(); // Refresh cart to update totals
+                                        await this.loadCart();
+                                        alert('Item removed successfully');
                                 } catch (e) {
                                         alert(e.message || 'Error removing item');
-                                        await this.loadCart(); // Refresh to revert changes
+                                        await this.loadCart();
                                 } finally {
-                                        this.$set(this.updating, index, false);
+                                        this.updating[index] = false;
                                 }
                         },
 
@@ -480,7 +479,7 @@
                                         };
                                 } catch (e) {
                                         alert(e.message || 'Error clearing cart');
-                                        await this.loadCart(); // Refresh to revert changes
+                                        await this.loadCart();
                                 } finally {
                                         this.clearingCart = false;
                                 }

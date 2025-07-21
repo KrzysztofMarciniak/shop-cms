@@ -4,42 +4,6 @@
         "contact": {}
     },
     "paths": {
-        "/cart": {
-            "get": {
-                "description": "Retrieves the active shopping cart, including item details and total cost of selected (active) items",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "ShoppingCart"
-                ],
-                "summary": "Fetch the user's shopping cart",
-                "responses": {
-                    "200": {
-                        "description": "Cart items with product details and total cost",
-                        "schema": {
-                            "type": "object",
-                            "additionalProperties": true
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal server error",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                }
-            }
-        },
         "/cart/clear": {
             "delete": {
                 "description": "Removes all items from the user's cart",
