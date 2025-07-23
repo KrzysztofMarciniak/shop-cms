@@ -247,6 +247,41 @@ definitions:
 info:
   contact: {}
 paths:
+  /api/cart/toggle:
+    patch:
+      consumes:
+      - application/json
+      description: Toggles the active status of a specified product in the user's
+        cart to include/exclude it from purchase
+      parameters:
+      - description: 'Product ID {productID: string}'
+        in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Invalid input or item not in cart
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Toggle a cart item's active status
+      tags:
+      - ShoppingCart
   /cart/clear:
     delete:
       consumes:
@@ -328,41 +363,6 @@ paths:
           schema:
             type: string
       summary: Remove an item from the cart
-      tags:
-      - ShoppingCart
-  /cart/toggle:
-    patch:
-      consumes:
-      - application/json
-      description: Toggles the active status of a specified product in the user's
-        cart to include/exclude it from purchase
-      parameters:
-      - description: 'Product ID {productID: string}'
-        in: body
-        name: body
-        required: true
-        schema:
-          type: object
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            type: string
-        "400":
-          description: Invalid input or item not in cart
-          schema:
-            type: string
-        "401":
-          description: Unauthorized
-          schema:
-            type: string
-        "500":
-          description: Internal server error
-          schema:
-            type: string
-      summary: Toggle a cart item's active status
       tags:
       - ShoppingCart
   /cart/update:
