@@ -149,8 +149,30 @@
                 <!-- Cart Button -->
                 <a
                         href='/cart'
-                        class='bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2'
+                        class='relative bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2'
+                        x-data="{
+                                cartCount: 0,
+                                init() {
+                                        this.updateCartCount();
+                                        // Listen for localStorage changes
+                                        window.addEventListener('storage', () => this.updateCartCount());
+                                        // Listen for custom cart update events
+                                        window.addEventListener('cartUpdated', () => this.updateCartCount());
+                                        // Poll for changes every second as fallback
+                                        setInterval(() => this.updateCartCount(), 1000);
+                                },
+                                updateCartCount() {
+                                        this.cartCount = parseInt(localStorage.getItem('cartItemCount') || '0', 10);
+                                }
+                        }"
                 >
+                        <!-- Cart Badge - positioned at container's upper-left -->
+                        <span 
+                                x-show="cartCount > 0" 
+                                x-text="cartCount" 
+                                class="absolute top-0 left-0 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold shadow-lg min-w-[16px] transform -translate-x-1 -translate-y-1"
+                        ></span>
+                        
                         <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24'>
                                 <path
                                         stroke-linecap='round'

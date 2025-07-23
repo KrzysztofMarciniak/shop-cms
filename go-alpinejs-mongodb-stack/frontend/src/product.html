@@ -391,6 +391,13 @@
 
                                         // Show success notification
                                         this.showNotification('Added to cart successfully!', 'success');
+                                        
+                                        // Update cart count in localStorage (increment by quantity)
+                                        const currentCount = parseInt(localStorage.getItem('cartItemCount') || '0', 10);
+                                        localStorage.setItem('cartItemCount', (currentCount + this.quantity).toString());
+                                        
+                                        // Trigger cart update event for badge
+                                        window.dispatchEvent(new CustomEvent('cartUpdated'));
                                 } catch (e) {
                                         this.showNotification(e.message || 'Error adding to cart', 'error');
                                 } finally {

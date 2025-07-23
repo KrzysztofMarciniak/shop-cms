@@ -285,6 +285,20 @@
                                 }, 4000);
                         },
 
+                        updateLocalStorageCart() {
+                                try {
+                                        // Remove old cartData if it exists
+                                        if (localStorage.getItem('cartData')) {
+                                                localStorage.removeItem('cartData');
+                                        }
+                                        
+                                        // Set the new simplified cart item count
+                                        localStorage.setItem('cartItemCount', this.cart.itemCount.toString());
+                                } catch (error) {
+                                        console.error('Error saving cart item count to localStorage:', error);
+                                }
+                        },
+
                         async loadCart() {
                                 this.loading = true;
                                 this.error = '';
@@ -312,6 +326,9 @@
                                                 activeCount: data.activeCount || 0,
                                                 currency: '$',
                                         };
+                                        
+                                        // Update localStorage with cart data
+                                        this.updateLocalStorageCart();
                                 } catch (err) {
                                         console.error(err);
                                         this.error = err.message || 'Failed to load cart.';
@@ -322,6 +339,9 @@
                                                 activeCount: 0,
                                                 currency: '$',
                                         };
+                                        
+                                        // Update localStorage with empty cart data
+                                        this.updateLocalStorageCart();
                                 } finally {
                                         this.loading = false;
                                 }
@@ -432,6 +452,9 @@
                                                 activeCount: 0,
                                                 currency: '$',
                                         };
+                                        
+                                        // Update localStorage with cleared cart data
+                                        this.updateLocalStorageCart();
                                 } catch (e) {
                                         this.showNotification(e.message || 'Error clearing cart', 'error');
                                         await this.loadCart();
