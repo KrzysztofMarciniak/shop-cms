@@ -143,7 +143,14 @@
                                                                                                         <!-- Quantity Control -->
                                                                                                         <div class="flex items-center space-x-2">
                                                                                                                 <label class="text-sm font-medium text-gray-600">Qty:</label>
-                                                                                                                <input type="number" min="1" x-model.number="cart.items[index].quantity" @change.debounce.500ms="updateItem(item.productID, cart.items[index].quantity, index)" :disabled="!item.productActive || updating[index]" class="w-20 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" :class="!item.productActive ? 'bg-gray-100 cursor-not-allowed' : ''"/>
+                                                                                                                <div class="relative">
+                                                                                                                        <input type="number" min="1" x-model.number="cart.items[index].quantity" @change.debounce.500ms="updateItem(item.productID, cart.items[index].quantity, index)" :disabled="!item.productActive || item.active || updating[index]" class="w-20 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" :class="!item.productActive || item.active ? 'bg-gray-100 cursor-not-allowed' : ''" @mouseenter="item.active && item.productActive ? showTooltip[index] = true : null" @mouseleave="showTooltip[index] = false"/>
+                                                                                                                        <!-- Tooltip for active items -->
+                                                                                                                        <div x-show="item.active && item.productActive && showTooltip[index]" x-transition class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-600 text-white text-xs rounded-lg shadow-lg z-10 whitespace-nowrap">
+                                                                                                                                You need to first deactivate the product
+                                                                                                                                <div class="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-600"></div>
+                                                                                                                        </div>
+                                                                                                                </div>
                                                                                                         </div>
                                                                                                         
                                                                                                         <!-- Active Toggle -->
@@ -224,6 +231,7 @@
                         loading: false,
                         error: '',
                         updating: {},
+                        showTooltip: {},
                         clearingCart: false,
 
                         async loadCart() {
