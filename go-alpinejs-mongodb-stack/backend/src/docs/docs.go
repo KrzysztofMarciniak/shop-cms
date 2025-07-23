@@ -15,6 +15,58 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/api/cart/toggle": {
+            "patch": {
+                "description": "Toggles the active status of a specified product in the user's cart to include/exclude it from purchase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ShoppingCart"
+                ],
+                "summary": "Toggle a cart item's active status",
+                "parameters": [
+                    {
+                        "description": "Product ID {productID: string}",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input or item not in cart",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
         "/cart/clear": {
             "delete": {
                 "description": "Removes all items from the user's cart",
@@ -101,58 +153,6 @@ const docTemplate = `{
                     "ShoppingCart"
                 ],
                 "summary": "Remove an item from the cart",
-                "parameters": [
-                    {
-                        "description": "Product ID {productID: string}",
-                        "name": "body",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "object"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    "400": {
-                        "description": "Invalid input or item not in cart",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal server error",
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                }
-            }
-        },
-        "/cart/toggle": {
-            "patch": {
-                "description": "Toggles the active status of a specified product in the user's cart to include/exclude it from purchase",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "ShoppingCart"
-                ],
-                "summary": "Toggle a cart item's active status",
                 "parameters": [
                     {
                         "description": "Product ID {productID: string}",

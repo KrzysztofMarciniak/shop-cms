@@ -60,6 +60,25 @@ export function useFormHandler(url, method = 'POST', fields = []) {
                 },
         };
 }
+
+// Global notification system
+window.globalNotificationState = {
+        show: false,
+        message: '',
+        type: 'success'
+};
+
+window.showGlobalNotification = function(message, type = 'success') {
+        window.globalNotificationState.message = message;
+        window.globalNotificationState.type = type;
+        window.globalNotificationState.show = true;
+        
+        // Auto-hide after 4 seconds
+        setTimeout(() => {
+                window.globalNotificationState.show = false;
+        }, 4000);
+};
+
 (async () => {
         ensureLangCookie();
         ensureThemeLocal();

@@ -10,9 +10,10 @@
 
         if (!res.ok) throw new Error(await res.text());
 
-        alert('{{t "Added_To_Cart"}}');
+        // Show prettier notification
+        showGlobalNotification('{{t "Added_To_Cart"}}', 'success');
       } catch (err) {
-        alert(err.message || '{{t "Add_To_Cart_Failed"}}');
+        showGlobalNotification(err.message || '{{t "Add_To_Cart_Failed"}}', 'error');
       }
     }
   }"
