@@ -73,6 +73,11 @@ window.showGlobalNotification = function(message, type = 'success') {
         window.globalNotificationState.type = type;
         window.globalNotificationState.show = true;
         
+        // Trigger cart update event if it's a cart-related notification
+        if (message.toLowerCase().includes('cart') || message.toLowerCase().includes('added')) {
+                window.dispatchEvent(new CustomEvent('cartUpdated'));
+        }
+        
         // Auto-hide after 4 seconds
         setTimeout(() => {
                 window.globalNotificationState.show = false;
