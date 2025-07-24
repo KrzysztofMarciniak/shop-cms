@@ -3,6 +3,7 @@ package models
 import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"time"
+	"github.com/stripe/stripe-go/v82"
 )
 
 // Product represents an item for sale.
@@ -14,7 +15,7 @@ type Product struct {
 	Description       string             `bson:"description"`
 	Category          string             `bson:"category,omitempty"`
 	Price             float64            `bson:"price"`    // current price
-	Currency          string             `bson:"currency"` // e.g. "USD", "EUR"
+	Currency          stripe.Currency    `bson:"currency"` // 3 letters, all lowercase.
 	InStock           int                `bson:"inStock"`  // quantity available
 	Active            bool               `bson:"active"`   // available for sale
 	CreatedAt         time.Time          `bson:"createdAt"`
