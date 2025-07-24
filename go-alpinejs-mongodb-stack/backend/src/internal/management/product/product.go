@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/stripe/stripe-go/v82"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"strconv"
@@ -39,8 +40,6 @@ func GetAllProducts(w http.ResponseWriter, r *http.Request) {
 	sortOrder := r.URL.Query().Get("sort")
 	category := r.URL.Query().Get("category")
 	activeStr := r.URL.Query().Get("active")
-
-	// TUTAJ <-----
 
 	// Set default limit and validate
 	limit := 20
@@ -186,7 +185,23 @@ func AddProduct(w http.ResponseWriter, r *http.Request) {
 	}
 	var p models.Product
 	if err := json.NewDecoder(r.Body).Decode(&p); err != nil || p.SKU == "" || p.Name == "" {
-		respond.BadRequest(w, "invalid input")
+		respond.BadRequest(w, "Generic_Error_InvalidJSON")
+		return
+	}
+	if p.SKU == "" {
+		respond.BadRequest(w, "Product_SKU_REQUIRED")
+		return
+	}
+	if p.Name == "" {
+		respond.BadRequest(w, "Product_NAME_REQUIRED")
+		return
+	}
+	if p.Currency == "" {
+		respond.BadRequest(w, "Product_CURRENCY_REQUIRED")
+		return
+	}
+	if len(p.Currency) != 3 || p.Currency != stripe.Currency(strings.ToLower(string(p.Currency))) {
+		respond.BadRequest(w, "Products_Incorrect_Currency")
 		return
 	}
 	p.CreatedAt = time.Now()
@@ -216,6 +231,10 @@ func UpdateProduct(w http.ResponseWriter, r *http.Request) {
 	existing, err := db.FindOneDecodedIn[models.Product]("products", bson.M{"_id": p.ID})
 	if err != nil {
 		respond.ServerErrorWithText(w)
+		return
+	}
+	if len(p.Currency) != 3 || p.Currency != stripe.Currency(strings.ToLower(string(p.Currency))) {
+		respond.BadRequest(w, "Products_Incorrect_Currency")
 		return
 	}
 
