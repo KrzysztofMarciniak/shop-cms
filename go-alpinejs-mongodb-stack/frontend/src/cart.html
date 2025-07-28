@@ -1,21 +1,21 @@
 {{> head }} {{> header }}
 
-<div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100" x-data="cartApp()" x-init="loadCart()">
+<div class="cart-main-container" x-data="cartApp()" x-init="loadCart()">
         <!-- Modern Hero Section -->
-        <div class="bg-white shadow-sm border-b">
-                <div class="w-full px-6 py-8">
-                        <div class="text-center">
-                                <h1 class="text-4xl font-bold text-gray-900 mb-2" x-text="window.Lang.t('Your_Cart')">YOUR SHOPPING CART</h1>
-                                <p class="text-lg text-gray-600 mb-6" x-text="`Total: ${cart.currency || '$'}${cart.totalCost.toFixed(2)}`">Your selected items</p>
-                                <div class="flex items-center justify-center space-x-8 text-sm text-gray-500">
-                                        <div class="flex items-center space-x-2">
-                                                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="cart-hero-container">
+                <div class="cart-hero-content">
+                        <div class="cart-hero-text-center">
+                                <h1 class="cart-hero-title" x-text="window.Lang.t('Your_Cart')">YOUR SHOPPING CART</h1>
+                                <p class="cart-hero-subtitle" x-text="`Total: ${cart.currency || '$'}${cart.totalCost.toFixed(2)}`">Your selected items</p>
+                                <div class="cart-hero-stats">
+                                        <div class="cart-hero-stat-item">
+                                                <svg class="cart-hero-stat-icon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
                                                 </svg>
                                                 <span x-text="`${cart.itemCount} ${window.Lang.t('Cart_Items')}`">Cart Items</span>
                                         </div>
-                                        <div class="flex items-center space-x-2">
-                                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <div class="cart-hero-stat-item">
+                                                <svg class="cart-hero-stat-icon-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                                 </svg>
                                                 <span x-text="`${cart.activeCount} Active Items`">Active Items</span>
@@ -26,26 +26,26 @@
         </div>
 
         <!-- Notification Toast -->
-        <div x-show="notification.show" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-2" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform translate-y-2" class="fixed top-4 right-4 z-50 max-w-sm">
-                <div class="rounded-lg shadow-lg border-l-4 p-4" :class="notification.type === 'success' ? 'bg-white border-l-green-500' : notification.type === 'error' ? 'bg-white border-l-red-500' : 'bg-white border-l-blue-500'">
-                        <div class="flex items-start">
-                                <div class="flex-shrink-0">
-                                        <svg x-show="notification.type === 'success'" class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div x-show="notification.show" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-2" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform translate-y-2" class="cart-notification-container">
+                <div class="cart-notification-content" :class="notification.type === 'success' ? 'cart-notification-success' : notification.type === 'error' ? 'cart-notification-error' : 'cart-notification-info'">
+                        <div class="cart-notification-inner">
+                                <div class="cart-notification-icon-container">
+                                        <svg x-show="notification.type === 'success'" class="cart-notification-icon-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                         </svg>
-                                        <svg x-show="notification.type === 'error'" class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg x-show="notification.type === 'error'" class="cart-notification-icon-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                         </svg>
-                                        <svg x-show="notification.type === 'info'" class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg x-show="notification.type === 'info'" class="cart-notification-icon-info" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                         </svg>
                                 </div>
-                                <div class="ml-3 flex-1">
-                                        <p class="text-sm font-medium text-gray-900" x-text="notification.message"></p>
+                                <div class="cart-notification-message">
+                                        <p class="cart-notification-text" x-text="notification.message"></p>
                                 </div>
-                                <div class="ml-4 flex-shrink-0">
-                                        <button @click="notification.show = false" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="cart-notification-close-container">
+                                        <button @click="notification.show = false" class="cart-notification-close-button">
+                                                <svg class="cart-notification-close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                                 </svg>
                                         </button>
@@ -55,36 +55,36 @@
         </div>
 
         <!-- Main Content -->
-        <div class="w-full px-6 py-8">
+        <div class="cart-content-wrapper">
                         <!-- Loading State -->
                         <template x-if="loading">
-                                <div class="flex items-center justify-center min-h-96">
-                                        <div class="text-center">
-                                                <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
-                                                        <svg class="w-8 h-8 text-blue-600 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <div class="cart-loading-container">
+                                        <div class="cart-loading-content">
+                                                <div class="cart-loading-icon-container">
+                                                        <svg class="cart-loading-spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                                         </svg>
                                                 </div>
-                                                <h3 class="text-lg font-semibold text-gray-900 mb-2" x-text="window.Lang.t('Loading_Cart')">Loading your cart...</h3>
-                                                <p class="text-gray-600">Please wait while we fetch your items</p>
+                                                <h3 class="cart-loading-title" x-text="window.Lang.t('Loading_Cart')">Loading your cart...</h3>
+                                                <p class="cart-loading-subtitle">Please wait while we fetch your items</p>
                                         </div>
                                 </div>
                         </template>
 
                         <!-- Error State -->
                         <template x-if="error">
-                                <div class="flex items-center justify-center min-h-96">
-                                        <div class="bg-white rounded-2xl p-8 max-w-md shadow-lg border border-red-200">
-                                                <div class="text-center">
-                                                        <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
-                                                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="cart-error-container">
+                                        <div class="cart-error-content">
+                                                <div class="cart-error-inner">
+                                                        <div class="cart-error-icon-container">
+                                                                <svg class="cart-error-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                                                 </svg>
                                                         </div>
-                                                        <h3 class="text-lg font-semibold text-gray-900 mb-2" x-text="window.Lang.t('Unable_To_Load_Cart')">Unable to Load Cart</h3>
-                                                        <p class="text-gray-600 mb-6" x-text="error"></p>
-                                                        <button @click="loadCart()" class="px-6 py-3 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                                                        <h3 class="cart-error-title" x-text="window.Lang.t('Unable_To_Load_Cart')">Unable to Load Cart</h3>
+                                                        <p class="cart-error-message" x-text="error"></p>
+                                                        <button @click="loadCart()" class="cart-error-retry-button">
                                                                 <span x-text="window.Lang.t('Try_Again')">Try Again</span>
                                                         </button>
                                                 </div>
@@ -94,20 +94,20 @@
 
                         <!-- Cart -->
                         <template x-if="!loading && !error">
-                                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden mx-auto" style="max-width: none;">
-                                        <div class="p-8 space-y-6">
+                                <div class="cart-main-content" style="max-width: none;">
+                                        <div class="cart-inner-content">
                                                 <!-- Empty Cart -->
                                                 <template x-if="!cart.items || cart.items.length === 0">
-                                                        <div class="text-center py-16">
-                                                                <div class="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-6">
-                                                                        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <div class="cart-empty-container">
+                                                                <div class="cart-empty-icon-container">
+                                                                        <svg class="cart-empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
                                                                         </svg>
                                                                 </div>
-                                                                <h3 class="text-xl font-semibold text-gray-900 mb-2" x-text="window.Lang.t('Empty_Cart')">Your cart is empty</h3>
-                                                                <p class="text-gray-600 mb-8">Start adding products to see them here</p>
-                                                                <a href="/products.html" class="inline-flex items-center px-8 py-4 bg-gray-900 text-white font-semibold rounded-xl hover:bg-gray-800 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 shadow-sm hover:shadow-md">
-                                                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <h3 class="cart-empty-title" x-text="window.Lang.t('Empty_Cart')">Your cart is empty</h3>
+                                                                <p class="cart-empty-subtitle">Start adding products to see them here</p>
+                                                                <a href="/products.html" class="cart-empty-shop-button">
+                                                                        <svg class="cart-empty-shop-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"/>
                                                                         </svg>
                                                                         <span x-text="window.Lang.t('Shop_Now')">Browse Products</span>
@@ -118,32 +118,32 @@
                                                 <!-- Cart Items -->
                                                 <template x-if="cart.items && cart.items.length > 0">
                                                         <div>
-                                                                <div class="border-b border-gray-200 pb-4 mb-6">
+                                                                <div class="cart-items-header">
                                                                         <h2
-                                                                                class="text-2xl font-semibold text-gray-900"
+                                                                                class="cart-items-title"
                                                                                 x-text="window.Lang.t('Cart_Items')"
                                                                         >
                                                                                 Cart Items
                                                                         </h2>
                                                                         <p
-                                                                                class="text-sm text-gray-500"
+                                                                                class="cart-items-subtitle"
                                                                                 x-text="`${cart.itemCount} items, ${cart.activeCount} active`"
                                                                         ></p>
                                                                 </div>
-                                                                <div class="space-y-4">
+                                                                <div class="cart-items-list">
                                                                         <template x-for="(item, index) in cart.items" :key="item.productID">
-                                                                                <div class="bg-gray-50 rounded-2xl p-6 hover:shadow-md transition-all duration-300 border border-gray-100">
-                                                                                        <div class="flex items-center justify-between">
-                                                                                                <div class="flex items-center space-x-6">
+                                                                                <div class="cart-item-container">
+                                                                                        <div class="cart-item-main-row">
+                                                                                                <div class="cart-item-left-section">
                                                                                                         <!-- Product Image Placeholder -->
-                                                                                                        <div class="relative">
-                                                                                                                <div class="w-20 h-20 bg-gradient-to-br from-gray-900 to-gray-700 rounded-2xl flex items-center justify-center shadow-lg">
-                                                                                                                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                        <div class="cart-item-image-container">
+                                                                                                                <div class="cart-item-image-placeholder">
+                                                                                                                        <svg class="cart-item-image-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"/>
                                                                                                                         </svg>
                                                                                                                 </div>
                                                                                                                 <!-- Status Indicator -->
-                                                                                                                <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-lg" :class="item.active && item.productActive ? 'bg-green-500' : item.productActive ? 'bg-yellow-500' : 'bg-red-500'">
+                                                                                                                <div class="cart-item-status-indicator" :class="item.active && item.productActive ? 'cart-item-status-active' : item.productActive ? 'cart-item-status-warning' : 'cart-item-status-inactive'">
                                                                                                                         <span x-text="item.active && item.productActive ? '✓' : item.productActive ? '!' : '✕'"></span>
                                                                                                                 </div>
                                                                                                         </div>
@@ -203,43 +203,43 @@
                                                                         </template>
                                                                 </div>
                                                                 <!-- Cart Summary -->
-                                                                <div class="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-6 mt-8">
-                                                                        <div class="flex justify-between items-center text-white">
-                                                                                <div>
-                                                                                        <h3 class="text-lg font-semibold mb-1" x-text="window.Lang.t('Total')">Order Total</h3>
-                                                                                        <p class="text-sm text-gray-300" x-text="`${cart.activeCount} active items`"></p>
+                                                                <div class="cart-summary-container">
+                                                                        <div class="cart-summary-content">
+                                                                                <div class="cart-summary-info">
+                                                                                        <h3 class="cart-summary-total-title" x-text="window.Lang.t('Total')">Order Total</h3>
+                                                                                        <p class="cart-summary-items-count" x-text="`${cart.activeCount} active items`"></p>
                                                                                 </div>
-                                                                                <div class="text-right">
-                                                                                        <div class="text-3xl font-bold" x-text="`${cart.currency || '$'}${cart.totalCost.toFixed(2)}`"></div>
-                                                                                        <div class="text-sm text-gray-300">Including all fees</div>
+                                                                                <div class="cart-summary-price-container">
+                                                                                        <div class="cart-summary-total-price" x-text="`${cart.currency || '$'}${cart.totalCost.toFixed(2)}`"></div>
+                                                                                        <div class="cart-summary-fee-text">Including all fees</div>
                                                                                 </div>
                                                                         </div>
                                                                 </div>
                                                                 <!-- Actions -->
-                                                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-8">
-                                                                        <button @click="clearCart()" :disabled="clearingCart || cart.items.length === 0" class="inline-flex items-center justify-center px-6 py-4 bg-white border-2 border-red-300 text-red-700 font-semibold rounded-xl hover:border-red-500 hover:bg-red-50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
-                                                                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <div class="cart-actions-container">
+                                                                        <button @click="clearCart()" :disabled="clearingCart || cart.items.length === 0" class="cart-action-clear">
+                                                                                <svg class="cart-action-clear-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                                                                                 </svg>
                                                                                 <span x-text="clearingCart ? 'Clearing...' : window.Lang.t('Clear_Cart')">Clear Cart</span>
                                                                         </button>
                                                                         
-                                                                        <a href="/products.html" class="inline-flex items-center justify-center px-6 py-4 bg-white border-2 border-gray-300 text-gray-700 font-semibold rounded-xl hover:border-gray-900 hover:text-gray-900 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
-                                                                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <a href="/products.html" class="cart-action-continue">
+                                                                                <svg class="cart-action-continue-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"/>
                                                                                 </svg>
                                                                                 <span x-text="window.Lang.t('Continue_Shopping')">Continue Shopping</span>
                                                                         </a>
                                                                         
-                                                                        <a :href="cart.activeCount !== cart.itemCount ? '#' : '/checkout.html'" class="relative inline-flex items-center justify-center px-6 py-4 font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2" :class="cart.activeCount !== cart.itemCount ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-gray-900 text-white hover:bg-gray-800 focus:ring-gray-500 shadow-sm hover:shadow-md'" @mouseenter="cart.activeCount !== cart.itemCount && cart.itemCount > 0 ? showCheckoutTooltip = true : null" @mouseleave="showCheckoutTooltip = false">
-                                                                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <a :href="cart.activeCount !== cart.itemCount ? '#' : '/checkout.html'" class="cart-action-checkout" :class="cart.activeCount !== cart.itemCount ? 'cart-action-checkout-disabled' : 'cart-action-checkout-enabled'" @mouseenter="cart.activeCount !== cart.itemCount && cart.itemCount > 0 ? showCheckoutTooltip = true : null" @mouseleave="showCheckoutTooltip = false">
+                                                                                <svg class="cart-action-checkout-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                                                                                 </svg>
                                                                                 <span x-text="window.Lang.t('Proceed_To_Checkout')">Proceed to Checkout</span>
                                                                                 <!-- Checkout Tooltip -->
-                                                                                <div x-show="cart.activeCount !== cart.itemCount && cart.itemCount > 0 && showCheckoutTooltip" x-transition class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-600 text-white text-xs rounded-lg shadow-lg z-10 whitespace-nowrap">
+                                                                                <div x-show="cart.activeCount !== cart.itemCount && cart.itemCount > 0 && showCheckoutTooltip" x-transition class="cart-checkout-tooltip">
                                                                                         You have inactive products. Activate all items to proceed.
-                                                                                        <div class="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-600"></div>
+                                                                                        <div class="cart-checkout-tooltip-arrow"></div>
                                                                                 </div>
                                                                         </a>
                                                                 </div>

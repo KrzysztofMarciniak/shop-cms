@@ -1,0 +1,1510 @@
+/* Admin Panel Color Theme */
+
+/* Hero Section */
+.admin-hero-bg {
+  @apply py-16 w-full;
+  background-color: #3D5E6B;
+}
+
+.admin-hero-container {
+  @apply max-w-7xl mx-auto px-4;
+}
+
+.admin-hero-text {
+  @apply text-center text-white;
+}
+
+.admin-hero-title {
+  @apply text-4xl md:text-5xl font-bold mb-4 tracking-tight;
+}
+
+.admin-hero-subtitle {
+  @apply text-xl font-light leading-relaxed opacity-90;
+}
+
+/* Main Layout */
+.admin-main-container {
+  @apply max-w-7xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 bg-blue-50;
+}
+
+.admin-panel-container {
+  @apply bg-white rounded-lg shadow-md p-8;
+}
+
+.admin-panel-title {
+  @apply text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4;
+}
+
+.admin-panel-subtitle {
+  @apply text-gray-600 mt-2;
+}
+
+/* Quick Action Cards */
+.admin-action-card {
+  @apply inline-block w-full p-4 bg-gray-50 rounded-lg border border-gray-200 transition-all duration-200;
+}
+
+.admin-action-card-permissions {
+  @apply hover:bg-blue-50 hover:border-blue-300;
+}
+
+.admin-action-card-products {
+  @apply hover:bg-green-50 hover:border-green-300;
+}
+
+.admin-action-icon-permissions {
+  @apply w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center transition-colors;
+}
+
+.admin-action-icon-products {
+  @apply w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center transition-colors;
+}
+
+.admin-action-icon-svg-permissions {
+  @apply w-5 h-5 text-blue-600;
+}
+
+.admin-action-icon-svg-products {
+  @apply w-5 h-5 text-green-600;
+}
+
+.admin-action-title-permissions {
+  @apply text-base font-semibold text-gray-900;
+}
+
+.admin-action-title-products {
+  @apply text-base font-semibold text-gray-900;
+}
+
+.admin-action-description {
+  @apply text-gray-600 text-sm;
+}
+
+/* Loading States */
+.admin-loading-container {
+  @apply flex items-center justify-center py-8;
+}
+
+.admin-loading-content {
+  @apply flex items-center space-x-3;
+}
+
+.admin-loading-spinner {
+  @apply animate-spin h-5 w-5 text-blue-600;
+}
+
+.admin-loading-text {
+  @apply text-gray-600;
+}
+
+/* Error States */
+.admin-error-container {
+  @apply p-4 bg-red-50 border border-red-200 rounded-lg;
+}
+
+.admin-error-text {
+  @apply text-red-700;
+}
+
+/* User List Section */
+.admin-section-title {
+  @apply text-lg font-semibold text-gray-900;
+}
+
+.admin-table-container {
+  @apply bg-gray-50 rounded-lg overflow-hidden;
+}
+
+.admin-table-header {
+  @apply bg-gray-100 border-b border-gray-200;
+}
+
+.admin-table-header-cell {
+  @apply px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider;
+}
+
+.admin-table-body {
+  @apply bg-white divide-y divide-gray-200;
+}
+
+.admin-table-row {
+  @apply hover:bg-gray-50 transition-colors duration-150;
+}
+
+.admin-table-cell-id {
+  @apply px-6 py-4 whitespace-nowrap text-xs font-mono cursor-pointer text-blue-600 hover:text-blue-800 hover:underline;
+}
+
+.admin-table-cell-primary {
+  @apply px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900;
+}
+
+.admin-table-cell-secondary {
+  @apply px-6 py-4 whitespace-nowrap text-sm text-gray-500;
+}
+
+/* Pagination */
+.admin-pagination-container {
+  @apply flex items-center justify-between bg-white px-6 py-4 border-t border-gray-200 rounded-b-lg;
+}
+
+.admin-pagination-info {
+  @apply flex items-center space-x-2;
+}
+
+.admin-pagination-label {
+  @apply text-sm text-gray-700;
+}
+
+.admin-pagination-page-number {
+  @apply inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-blue-100 text-blue-800;
+}
+
+.admin-pagination-controls {
+  @apply flex items-center space-x-3;
+}
+
+.admin-pagination-button {
+  @apply inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150;
+}
+
+/* Modal */
+.admin-modal-overlay {
+  @apply fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50;
+}
+
+.admin-modal-container {
+  @apply bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden;
+}
+
+.admin-modal-header {
+  @apply bg-gray-50 px-6 py-4 border-b border-gray-200;
+}
+
+.admin-modal-title {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.admin-modal-close-button {
+  @apply p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors;
+}
+
+.admin-modal-body {
+  @apply p-6 max-h-[75vh] overflow-y-auto;
+}
+
+/* Modal Sections */
+.admin-modal-section {
+  @apply bg-gray-50 rounded-lg p-6 mb-6;
+}
+
+.admin-modal-section-white {
+  @apply bg-white rounded-lg border border-gray-200 mb-6;
+}
+
+.admin-modal-section-header {
+  @apply px-6 py-4 border-b border-gray-200;
+}
+
+.admin-modal-section-title {
+  @apply text-lg font-semibold text-gray-900;
+}
+
+.admin-modal-section-content {
+  @apply p-6;
+}
+
+/* Form Elements */
+.admin-form-label {
+  @apply block text-sm font-medium text-gray-700;
+}
+
+.admin-form-input {
+  @apply w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors;
+}
+
+.admin-form-input-password {
+  @apply w-full px-4 py-3 pr-12 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors;
+}
+
+.admin-password-toggle {
+  @apply absolute right-3 top-9 p-1 text-gray-400 hover:text-gray-600 focus:outline-none transition-colors;
+}
+
+/* Status Badges */
+.admin-status-verified {
+  @apply text-green-600 bg-green-100 px-2 py-1 rounded-full text-xs;
+}
+
+.admin-status-not-verified {
+  @apply text-red-600 bg-red-100 px-2 py-1 rounded-full text-xs;
+}
+
+.admin-status-valid {
+  @apply bg-green-100 text-green-800 px-2 py-1 text-xs font-medium rounded-full;
+}
+
+.admin-status-invalid {
+  @apply bg-red-100 text-red-800 px-2 py-1 text-xs font-medium rounded-full;
+}
+
+.admin-status-success {
+  @apply bg-green-100 text-green-800 px-2 py-1 text-xs font-medium rounded-full;
+}
+
+.admin-status-failed {
+  @apply bg-red-100 text-red-800 px-2 py-1 text-xs font-medium rounded-full;
+}
+
+/* Tables in Modal */
+.admin-modal-table-container {
+  @apply overflow-x-auto;
+}
+
+.admin-modal-table-header {
+  @apply border-b border-gray-200;
+}
+
+.admin-modal-table-header-cell {
+  @apply px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider;
+}
+
+.admin-modal-table-body {
+  @apply divide-y divide-gray-200;
+}
+
+.admin-modal-table-row {
+  @apply hover:bg-gray-50;
+}
+
+.admin-modal-table-cell-mono {
+  @apply px-4 py-3 text-xs font-mono text-gray-900;
+}
+
+.admin-modal-table-cell-mono-secondary {
+  @apply px-4 py-3 text-xs font-mono text-gray-500;
+}
+
+.admin-modal-table-cell-truncate {
+  @apply px-4 py-3 text-xs font-mono text-gray-500 truncate max-w-xs;
+}
+
+.admin-modal-table-cell-regular {
+  @apply px-4 py-3 text-sm text-gray-500;
+}
+
+.admin-modal-empty-state {
+  @apply text-gray-500 text-center py-4;
+}
+
+/* Buttons */
+.admin-button-primary {
+  @apply px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200;
+}
+
+.admin-button-warning {
+  @apply px-6 py-3 bg-amber-600 text-white font-semibold rounded-lg hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition-colors duration-200;
+}
+
+.admin-button-success {
+  @apply px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200;
+}
+
+/* Form Field Containers */
+.admin-form-field-container {
+  @apply mt-1 text-sm text-gray-900 bg-white px-3 py-2 rounded border;
+}
+
+.admin-form-field-container-xs {
+  @apply mt-1 text-xs font-mono text-gray-900 bg-white px-3 py-2 rounded border;
+}
+
+/* Role Checkbox */
+.admin-role-checkbox-container {
+  @apply flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors;
+}
+
+.admin-role-checkbox {
+  @apply w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2;
+}
+
+.admin-role-checkbox-label {
+  @apply ml-3 text-sm font-medium text-gray-700;
+}
+
+/* Additional missing classes for complete replacement */
+.admin-grid-actions {
+  @apply mb-8 grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+.admin-grid-form {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+.admin-grid-form-full {
+  @apply md:col-span-2;
+}
+
+.admin-grid-roles {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3;
+}
+
+.admin-space-y-6 {
+  @apply space-y-6;
+}
+
+.admin-space-y-4 {
+  @apply space-y-4;
+}
+
+.admin-flex-between {
+  @apply flex items-center justify-between;
+}
+
+.admin-flex-end {
+  @apply flex justify-end;
+}
+
+.admin-flex-end-pt {
+  @apply flex justify-end pt-4 border-t border-gray-200;
+}
+
+.admin-relative {
+  @apply relative;
+}
+
+.admin-mb-2 {
+  @apply mb-2;
+}
+
+.admin-mb-4 {
+  @apply mb-4;
+}
+
+.admin-mt-4 {
+  @apply mt-4;
+}
+
+/* Additional missing layout classes */
+.admin-mb-8 {
+  @apply mb-8;
+}
+
+.admin-flex-items-center-space {
+  @apply flex items-center space-x-3;
+}
+
+/* Action card content classes that were missing */
+.admin-action-card-group {
+  @apply inline-block w-full p-4 bg-gray-50 rounded-lg border border-gray-200 transition-all duration-200;
+}
+
+.admin-action-card-permissions-hover {
+  @apply hover:bg-blue-50 hover:border-blue-300;
+}
+
+.admin-action-card-products-hover {
+  @apply hover:bg-green-50 hover:border-green-300;
+}
+
+.admin-action-icon-permissions-hover {
+  @apply w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center hover:bg-blue-200 transition-colors;
+}
+
+.admin-action-icon-products-hover {
+  @apply w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center hover:bg-green-200 transition-colors;
+}
+
+.admin-action-title-permissions-hover {
+  @apply text-base font-semibold text-gray-900 hover:text-blue-700;
+}
+
+.admin-action-title-products-hover {
+  @apply text-base font-semibold text-gray-900 hover:text-green-700;
+}
+
+/* Missing pagination and modal section classes */
+.admin-pagination-info {
+  @apply flex items-center space-x-2;
+}
+
+.admin-modal-header-flex {
+  @apply flex items-center justify-between;
+}
+
+.admin-modal-grid-cols-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+.admin-modal-col-span-2 {
+  @apply md:col-span-2;
+}
+
+.admin-modal-table-header-row {
+  @apply border-b border-gray-200;
+}
+
+.admin-modal-table-body-divide {
+  @apply divide-y divide-gray-200;
+}
+
+.admin-modal-table-row-hover {
+  @apply hover:bg-gray-50;
+}
+
+.admin-modal-table-cell-mono-gray {
+  @apply px-4 py-3 text-xs font-mono text-gray-900;
+}
+
+.admin-modal-table-cell-mono-secondary {
+  @apply px-4 py-3 text-xs font-mono text-gray-500 truncate max-w-xs;
+}
+
+.admin-modal-table-cell-regular-secondary {
+  @apply px-4 py-3 text-sm text-gray-500;
+}
+
+.admin-modal-table-header-cell-full {
+  @apply px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider;
+}
+
+.admin-modal-section-header-full {
+  @apply px-6 py-4 border-b border-gray-200;
+}
+
+.admin-modal-section-content-full {
+  @apply p-6;
+}
+
+.admin-modal-table-container-full {
+  @apply overflow-x-auto;
+}
+
+.admin-role-label-container {
+  @apply flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors;
+}
+
+/* Additional missing classes for profile sections */
+.admin-form-space-y-6 {
+  @apply space-y-6;
+}
+
+.admin-grid-form-2-cols {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+.admin-roles-loading-container {
+  @apply flex items-center justify-center py-4;
+}
+
+.admin-roles-loading-content {
+  @apply flex items-center space-x-3;
+}
+
+.admin-roles-loading-spinner {
+  @apply animate-spin h-5 w-5 text-blue-600;
+}
+
+.admin-roles-loading-text {
+  @apply text-gray-600;
+}
+
+.admin-roles-error-container {
+  @apply p-4 bg-red-50 border border-red-200 rounded-lg;
+}
+
+.admin-roles-error-text {
+  @apply text-red-700;
+}
+
+.admin-roles-grid-container {
+  @apply space-y-4;
+}
+
+.admin-roles-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3;
+}
+
+.admin-roles-grid-footer {
+  @apply flex justify-end pt-4 border-t border-gray-200;
+}
+
+/* ============================================
+   CART PAGE STYLES
+   ============================================ */
+
+/* Main Container & Background */
+.cart-main-container {
+  @apply min-h-screen bg-gradient-to-br from-gray-50 to-gray-100;
+}
+
+.cart-content-wrapper {
+  @apply w-full px-6 py-8;
+}
+
+/* Hero Section */
+.cart-hero-container {
+  @apply bg-white shadow-sm border-b;
+}
+
+.cart-hero-content {
+  @apply w-full px-6 py-8;
+}
+
+.cart-hero-text-center {
+  @apply text-center;
+}
+
+.cart-hero-title {
+  @apply text-4xl font-bold text-gray-900 mb-2;
+}
+
+.cart-hero-subtitle {
+  @apply text-lg text-gray-600 mb-6;
+}
+
+.cart-hero-stats {
+  @apply flex items-center justify-center space-x-8 text-sm text-gray-500;
+}
+
+.cart-hero-stat-item {
+  @apply flex items-center space-x-2;
+}
+
+.cart-hero-stat-icon-blue {
+  @apply w-5 h-5 text-blue-600;
+}
+
+.cart-hero-stat-icon-green {
+  @apply w-5 h-5 text-green-600;
+}
+
+/* Notification Toast */
+.cart-notification-container {
+  @apply fixed top-4 right-4 z-50 max-w-sm;
+}
+
+.cart-notification-content {
+  @apply rounded-lg shadow-lg border-l-4 p-4;
+}
+
+.cart-notification-success {
+  @apply bg-white border-l-green-500;
+}
+
+.cart-notification-error {
+  @apply bg-white border-l-red-500;
+}
+
+.cart-notification-info {
+  @apply bg-white border-l-blue-500;
+}
+
+.cart-notification-inner {
+  @apply flex items-start;
+}
+
+.cart-notification-icon-container {
+  @apply flex-shrink-0;
+}
+
+.cart-notification-icon-success {
+  @apply w-5 h-5 text-green-500;
+}
+
+.cart-notification-icon-error {
+  @apply w-5 h-5 text-red-500;
+}
+
+.cart-notification-icon-info {
+  @apply w-5 h-5 text-blue-500;
+}
+
+.cart-notification-message {
+  @apply ml-3 flex-1;
+}
+
+.cart-notification-text {
+  @apply text-sm font-medium text-gray-900;
+}
+
+.cart-notification-close-container {
+  @apply ml-4 flex-shrink-0;
+}
+
+.cart-notification-close-button {
+  @apply inline-flex text-gray-400 hover:text-gray-600 transition-colors;
+}
+
+.cart-notification-close-icon {
+  @apply w-4 h-4;
+}
+
+/* Loading State */
+.cart-loading-container {
+  @apply flex items-center justify-center min-h-96;
+}
+
+.cart-loading-content {
+  @apply text-center;
+}
+
+.cart-loading-icon-container {
+  @apply inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4;
+}
+
+.cart-loading-spinner {
+  @apply w-8 h-8 text-blue-600 animate-spin;
+}
+
+.cart-loading-title {
+  @apply text-lg font-semibold text-gray-900 mb-2;
+}
+
+.cart-loading-subtitle {
+  @apply text-gray-600;
+}
+
+/* Error State */
+.cart-error-container {
+  @apply flex items-center justify-center min-h-96;
+}
+
+.cart-error-content {
+  @apply bg-white rounded-2xl p-8 max-w-md shadow-lg border border-red-200;
+}
+
+.cart-error-inner {
+  @apply text-center;
+}
+
+.cart-error-icon-container {
+  @apply inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4;
+}
+
+.cart-error-icon {
+  @apply w-8 h-8 text-red-600;
+}
+
+.cart-error-title {
+  @apply text-lg font-semibold text-gray-900 mb-2;
+}
+
+.cart-error-message {
+  @apply text-gray-600 mb-6;
+}
+
+.cart-error-retry-button {
+  @apply px-6 py-3 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+}
+
+/* Cart Container */
+.cart-main-content {
+  @apply bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden mx-auto;
+}
+
+.cart-inner-content {
+  @apply p-8 space-y-6;
+}
+
+/* Empty Cart State */
+.cart-empty-container {
+  @apply text-center py-16;
+}
+
+.cart-empty-icon-container {
+  @apply inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-6;
+}
+
+.cart-empty-icon {
+  @apply w-10 h-10 text-gray-400;
+}
+
+.cart-empty-title {
+  @apply text-xl font-semibold text-gray-900 mb-2;
+}
+
+.cart-empty-subtitle {
+  @apply text-gray-600 mb-8;
+}
+
+.cart-empty-shop-button {
+  @apply inline-flex items-center px-8 py-4 bg-gray-900 text-white font-semibold rounded-xl hover:bg-gray-800 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 shadow-sm hover:shadow-md;
+}
+
+.cart-empty-shop-icon {
+  @apply w-5 h-5 mr-2;
+}
+
+/* Cart Items Header */
+.cart-items-header {
+  @apply border-b border-gray-200 pb-4 mb-6;
+}
+
+.cart-items-title {
+  @apply text-2xl font-semibold text-gray-900;
+}
+
+.cart-items-subtitle {
+  @apply text-sm text-gray-500;
+}
+
+.cart-items-list {
+  @apply space-y-4;
+}
+
+/* Individual Cart Item */
+.cart-item-container {
+  @apply bg-gray-50 rounded-2xl p-6 hover:shadow-md transition-all duration-300 border border-gray-100;
+}
+
+.cart-item-main-row {
+  @apply flex items-center justify-between;
+}
+
+.cart-item-left-section {
+  @apply flex items-center space-x-6;
+}
+
+.cart-item-image-container {
+  @apply relative;
+}
+
+.cart-item-image-placeholder {
+  @apply w-20 h-20 bg-gradient-to-br from-gray-900 to-gray-700 rounded-2xl flex items-center justify-center shadow-lg;
+}
+
+.cart-item-image-icon {
+  @apply w-10 h-10 text-white;
+}
+
+.cart-item-status-indicator {
+  @apply absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-lg;
+}
+
+.cart-item-status-active {
+  @apply bg-green-500;
+}
+
+.cart-item-status-warning {
+  @apply bg-yellow-500;
+}
+
+.cart-item-status-inactive {
+  @apply bg-red-500;
+}
+
+.cart-item-details {
+  @apply flex-1;
+}
+
+.cart-item-link {
+  @apply block mb-2;
+}
+
+.cart-item-title {
+  @apply text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors duration-200;
+}
+
+.cart-item-title-disabled {
+  @apply opacity-50 pointer-events-none;
+}
+
+.cart-item-badges {
+  @apply flex items-center space-x-4 text-sm;
+}
+
+.cart-item-badge-active {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full font-medium bg-green-100 text-green-800;
+}
+
+.cart-item-badge-inactive {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full font-medium bg-gray-100 text-gray-600;
+}
+
+.cart-item-badge-available {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full font-medium bg-green-100 text-green-800;
+}
+
+.cart-item-badge-unavailable {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full font-medium bg-red-100 text-red-800;
+}
+
+.cart-item-date {
+  @apply text-gray-500;
+}
+
+/* Cart Item Controls */
+.cart-item-controls {
+  @apply flex items-center space-x-6;
+}
+
+.cart-item-price-container {
+  @apply text-right;
+}
+
+.cart-item-price-total {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.cart-item-price-detail {
+  @apply text-sm text-gray-500;
+}
+
+.cart-item-quantity-container {
+  @apply flex items-center space-x-2;
+}
+
+.cart-item-quantity-label {
+  @apply text-sm font-medium text-gray-600;
+}
+
+.cart-item-quantity-input-container {
+  @apply relative;
+}
+
+.cart-item-quantity-input {
+  @apply w-20 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+}
+
+.cart-item-quantity-input-disabled {
+  @apply bg-gray-100 cursor-not-allowed;
+}
+
+.cart-item-tooltip {
+  @apply absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-600 text-white text-xs rounded-lg shadow-lg z-10 whitespace-nowrap;
+}
+
+.cart-item-tooltip-arrow {
+  @apply absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-600;
+}
+
+.cart-item-toggle-container {
+  @apply flex items-center;
+}
+
+.cart-item-toggle-label {
+  @apply relative inline-flex items-center cursor-pointer;
+}
+
+.cart-item-toggle-input {
+  @apply sr-only;
+}
+
+.cart-item-toggle-switch {
+  @apply w-11 h-6 bg-gray-200 rounded-full relative;
+}
+
+.cart-item-toggle-text {
+  @apply ml-2 text-sm font-medium text-gray-600;
+}
+
+.cart-item-remove-button {
+  @apply p-2 text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors duration-200;
+}
+
+.cart-item-remove-icon {
+  @apply w-5 h-5;
+}
+
+/* Cart Summary */
+.cart-summary-container {
+  @apply bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-6 mt-8;
+}
+
+.cart-summary-content {
+  @apply flex justify-between items-center text-white;
+}
+
+.cart-summary-info {
+  /* Left side info section */
+}
+
+.cart-summary-total-title {
+  @apply text-lg font-semibold mb-1;
+}
+
+.cart-summary-items-count {
+  @apply text-sm text-gray-300;
+}
+
+.cart-summary-price-container {
+  @apply text-right;
+}
+
+.cart-summary-total-price {
+  @apply text-3xl font-bold;
+}
+
+.cart-summary-fee-text {
+  @apply text-sm text-gray-300;
+}
+
+/* Action Buttons */
+.cart-actions-container {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-4 pt-8;
+}
+
+.cart-action-clear {
+  @apply inline-flex items-center justify-center px-6 py-4 bg-white border-2 border-red-300 text-red-700 font-semibold rounded-xl hover:border-red-500 hover:bg-red-50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.cart-action-clear-icon {
+  @apply w-5 h-5 mr-2;
+}
+
+.cart-action-continue {
+  @apply inline-flex items-center justify-center px-6 py-4 bg-white border-2 border-gray-300 text-gray-700 font-semibold rounded-xl hover:border-gray-900 hover:text-gray-900 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+}
+
+.cart-action-continue-icon {
+  @apply w-5 h-5 mr-2;
+}
+
+.cart-action-checkout {
+  @apply relative inline-flex items-center justify-center px-6 py-4 font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.cart-action-checkout-enabled {
+  @apply bg-gray-900 text-white hover:bg-gray-800 focus:ring-gray-500 shadow-sm hover:shadow-md;
+}
+
+.cart-action-checkout-disabled {
+  @apply bg-gray-100 text-gray-400 cursor-not-allowed;
+}
+
+.cart-action-checkout-icon {
+  @apply w-5 h-5 mr-2;
+}
+
+.cart-checkout-tooltip {
+  @apply absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-600 text-white text-xs rounded-lg shadow-lg z-10 whitespace-nowrap;
+}
+
+.cart-checkout-tooltip-arrow {
+  @apply absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-600;
+}
+
+/* ============================================
+   HISTORY PAGE STYLES
+   ============================================ */
+
+/* Main Container */
+.history-main-container {
+  @apply flex-grow;
+}
+
+/* Hero Section */
+.history-hero-section {
+  @apply py-16 w-full;
+  background-color: #3D5E6B;
+}
+
+.history-hero-container {
+  @apply max-w-7xl mx-auto px-4;
+}
+
+.history-hero-content {
+  @apply text-center text-white;
+}
+
+.history-hero-title {
+  @apply text-4xl md:text-5xl font-bold mb-4 tracking-tight;
+}
+
+.history-hero-subtitle {
+  @apply text-xl font-light leading-relaxed opacity-90;
+}
+
+/* Main Content Container */
+.history-main-content {
+  @apply max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 bg-blue-50;
+}
+
+/* History Form Section */
+.history-form-container {
+  @apply bg-white rounded-lg shadow-md p-8;
+}
+
+.history-form-header {
+  @apply mb-8;
+}
+
+.history-form-title {
+  @apply text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4;
+}
+
+.history-form-subtitle {
+  @apply text-gray-600 mt-2;
+}
+
+.history-form {
+  @apply space-y-6;
+}
+
+/* Search Parameters Section */
+.history-search-section {
+  @apply space-y-6;
+}
+
+.history-search-title {
+  @apply text-lg font-semibold text-gray-900;
+}
+
+.history-search-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+/* Form Fields */
+.history-form-field-container {
+  /* No specific styling needed - just for grouping */
+}
+
+.history-form-label {
+  @apply block text-sm font-semibold text-gray-900 mb-2;
+}
+
+.history-form-input {
+  @apply w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors;
+}
+
+/* Messages */
+.history-success-message {
+  @apply p-3 bg-green-100 text-green-800 rounded-lg;
+}
+
+.history-error-message {
+  @apply p-3 bg-red-100 text-red-800 rounded-lg;
+}
+
+/* Submit Button */
+.history-submit-container {
+  @apply flex justify-end pt-6;
+}
+
+.history-submit-button {
+  @apply px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2;
+}
+
+.history-submit-button-disabled {
+  @apply pointer-events-none;
+}
+
+.history-loading-spinner {
+  @apply animate-spin -ml-1 mr-3 h-5 w-5 text-white;
+}
+
+/* History Results Section */
+.history-results-container {
+  @apply mt-8;
+}
+
+.history-results-content {
+  @apply bg-gray-50 rounded-lg p-6 border-l-4 border-l-teal-500;
+}
+
+.history-results-title {
+  @apply text-lg font-semibold text-gray-900 mb-6;
+}
+
+.history-records-list {
+  @apply space-y-4;
+}
+
+/* Individual Record Items */
+.history-record-item {
+  @apply bg-white rounded-lg p-4 shadow-sm border border-gray-200;
+}
+
+.history-record-header {
+  @apply flex items-center justify-between mb-2;
+}
+
+.history-record-left-section {
+  @apply flex items-center space-x-3;
+}
+
+.history-record-status-container {
+  @apply flex-shrink-0;
+}
+
+.history-record-timestamp {
+  @apply text-sm font-medium text-gray-900;
+}
+
+.history-record-details {
+  @apply text-sm text-gray-600 space-y-1;
+}
+
+.history-record-detail-row {
+  @apply flex items-center space-x-2;
+}
+
+.history-record-detail-row-start {
+  @apply flex items-start space-x-2;
+}
+
+.history-record-detail-label {
+  @apply font-medium;
+}
+
+.history-record-detail-value {
+  /* No specific styling */
+}
+
+.history-record-detail-value-breakable {
+  @apply break-all;
+}
+
+/* Status Badges */
+.history-status-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.history-status-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.history-status-failure {
+  @apply bg-red-100 text-red-800;
+}
+
+/* ============================================
+   INDEX PAGE STYLES
+   ============================================ */
+
+/* Hero Section */
+.index-hero-section {
+  @apply relative h-screen overflow-hidden -mt-16;
+  background-color: #9CA5B1;
+}
+
+.index-hero-image-container {
+  @apply absolute inset-0;
+}
+
+.index-hero-image {
+  @apply w-full h-full object-cover opacity-70;
+}
+
+.index-hero-content {
+  @apply relative z-10 flex items-center justify-center h-full text-center text-white px-4;
+}
+
+.index-hero-text-container {
+  @apply max-w-3xl;
+}
+
+.index-hero-title {
+  @apply text-5xl md:text-7xl font-bold mb-6 tracking-tight;
+}
+
+.index-hero-subtitle {
+  @apply text-xl md:text-2xl mb-8 font-light leading-relaxed;
+}
+
+.index-hero-buttons {
+  @apply space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center;
+}
+
+.index-hero-button-primary {
+  @apply inline-block bg-white text-black font-semibold px-8 py-4 rounded-sm hover:bg-gray-100 transition-colors duration-300 text-lg;
+}
+
+.index-hero-button-secondary {
+  @apply inline-block border-2 border-white text-white font-semibold px-8 py-4 rounded-sm hover:bg-white hover:text-black transition-colors duration-300 text-lg;
+}
+
+/* Featured Categories Section */
+.index-categories-section {
+  @apply pt-8 pb-16;
+  background-color: #9CA5B1;
+}
+
+.index-categories-container {
+  @apply w-full;
+}
+
+.index-categories-title {
+  @apply text-3xl md:text-4xl font-bold text-center mb-12 text-white;
+}
+
+.index-categories-grid {
+  @apply grid grid-cols-2 grid-rows-3 h-[1600px] w-full;
+}
+
+.index-category-card {
+  @apply relative overflow-hidden;
+  background-color: #F5F5DC;
+}
+
+.index-category-card-large {
+  @apply relative overflow-hidden col-span-2;
+  background-color: #F5F5DC;
+}
+
+.index-category-image {
+  @apply w-full h-full object-cover hover:scale-105 transition-transform duration-500;
+}
+
+.index-category-overlay {
+  @apply absolute inset-0 bg-black/30 hover:bg-black/20 transition-opacity duration-300;
+}
+
+.index-category-content {
+  @apply absolute inset-0 flex items-center justify-center;
+}
+
+.index-category-text {
+  @apply text-center text-white;
+}
+
+.index-category-title {
+  @apply text-2xl font-bold mb-2;
+}
+
+.index-category-title-large {
+  @apply text-3xl font-bold mb-2;
+}
+
+.index-category-subtitle {
+  @apply text-sm opacity-90;
+}
+
+.index-category-subtitle-large {
+  @apply text-lg opacity-90;
+}
+
+/* Promotional Banner Section */
+.index-promo-section {
+  @apply py-16;
+  background-color: #D5D0C4;
+}
+
+.index-promo-container {
+  @apply max-w-7xl mx-auto px-4;
+}
+
+.index-promo-grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-12 items-center;
+}
+
+.index-promo-image-wrapper {
+  @apply order-2 lg:order-1;
+}
+
+.index-promo-image {
+  @apply w-full rounded-lg;
+}
+
+.index-promo-content {
+  @apply order-1 lg:order-2 text-center lg:text-left;
+}
+
+.index-promo-title {
+  @apply text-4xl md:text-5xl font-bold mb-6 text-gray-900;
+}
+
+.index-promo-description {
+  @apply text-xl mb-8 text-gray-600;
+}
+
+.index-promo-button {
+  @apply inline-block bg-gray-900 text-white font-semibold px-8 py-4 rounded-sm hover:bg-gray-800 transition-colors duration-300 text-lg;
+}
+
+/* Featured Products Section */
+.index-products-section {
+  @apply py-16;
+  background-color: #877C73;
+}
+
+.index-products-container {
+  @apply max-w-7xl mx-auto px-4;
+}
+
+.index-products-header {
+  @apply mb-12 text-center;
+}
+
+.index-products-title {
+  @apply text-3xl md:text-4xl font-bold text-white mb-4;
+}
+
+.index-products-subtitle {
+  @apply text-xl text-white opacity-90;
+}
+
+/* Loading State */
+.index-loading-container {
+  @apply flex items-center justify-center py-16;
+}
+
+.index-loading-content {
+  @apply flex items-center space-x-3;
+}
+
+.index-loading-spinner {
+  @apply animate-spin h-8 w-8 text-white;
+}
+
+.index-loading-text {
+  @apply text-white text-lg;
+}
+
+/* Error State */
+.index-error-container {
+  @apply text-center py-16;
+}
+
+.index-error-icon-container {
+  @apply w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4;
+}
+
+.index-error-icon {
+  @apply w-10 h-10 text-red-600;
+}
+
+.index-error-title {
+  @apply text-xl font-semibold text-white mb-2;
+}
+
+.index-error-message {
+  @apply text-white opacity-90 mb-4;
+}
+
+.index-error-button {
+  @apply px-6 py-3 bg-white text-gray-900 font-semibold rounded-lg hover:bg-gray-100 transition-colors duration-200;
+}
+
+/* No Products State */
+.index-no-products-container {
+  @apply text-center py-16;
+}
+
+.index-no-products-icon-container {
+  @apply w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4;
+}
+
+.index-no-products-icon {
+  @apply w-10 h-10 text-gray-400;
+}
+
+.index-no-products-title {
+  @apply text-xl font-semibold text-white mb-2;
+}
+
+.index-no-products-message {
+  @apply text-white opacity-90;
+}
+
+/* Products Grid */
+.index-products-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8;
+}
+
+/* Product Card */
+.index-product-card {
+  @apply bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200;
+}
+
+.index-product-image-container {
+  @apply aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden;
+}
+
+.index-product-image-center {
+  @apply absolute inset-0 flex items-center justify-center;
+}
+
+.index-product-icon-wrapper {
+  @apply w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center;
+}
+
+.index-product-icon {
+  @apply w-10 h-10 text-white;
+}
+
+.index-stock-indicator {
+  @apply absolute top-3 right-3;
+}
+
+.index-stock-badge {
+  @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.index-stock-high {
+  @apply bg-green-100 text-green-800;
+}
+
+.index-stock-low {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.index-stock-out {
+  @apply bg-red-100 text-red-800;
+}
+
+.index-product-details {
+  @apply p-6;
+}
+
+.index-product-info {
+  @apply mb-3;
+}
+
+.index-product-header {
+  @apply flex items-start justify-between mb-2;
+}
+
+.index-product-title {
+  @apply font-bold text-lg text-gray-900 hover:text-blue-600 transition-colors;
+}
+
+.index-product-category {
+  @apply text-sm text-gray-600 mb-2;
+}
+
+.index-product-description {
+  @apply text-sm text-gray-700;
+}
+
+.index-product-actions {
+  @apply flex items-center justify-between;
+}
+
+.index-product-price-info {
+  @apply flex flex-col;
+}
+
+.index-product-price {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.index-product-sku {
+  @apply text-xs text-gray-500;
+}
+
+.index-product-button-container {
+  @apply flex items-center space-x-2;
+}
+
+.index-product-button {
+  @apply px-4 py-2 text-sm font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors duration-200;
+}
+
+.index-product-button-enabled {
+  @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500;
+}
+
+.index-product-button-disabled {
+  @apply bg-gray-300 text-gray-500 cursor-not-allowed;
+}
+
+/* View More Button */
+.index-view-more-container {
+  @apply text-center mt-12;
+}
+
+.index-view-more-button {
+  @apply inline-block bg-white text-gray-900 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors duration-300 text-lg;
+}
