@@ -1,0 +1,332 @@
+<!-- Theme Selector Component -->
+<div x-data="themeSelector()" class="theme-selector" @keydown.escape.window="closeDropdown()">
+  <!-- Theme Selector Button -->
+  <button
+    type="button"
+    @click="toggleDropdown()"
+    class="theme-selector-button"
+    :class="{ 'border-main': isOpen }"
+    :aria-expanded="isOpen.toString()"
+    aria-haspopup="listbox"
+  >
+    <div class="theme-selector-preview">
+      <template x-for="color in currentThemeColors" :key="color">
+        <div class="theme-selector-color" :style="`background-color: ${color}`"></div>
+      </template>
+    </div>
+    <svg
+      class="theme-selector-arrow"
+      :class="{ 'rotate-180': isOpen }"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  <!-- Theme Dropdown -->
+  <div
+  x-show="isOpen"
+  x-cloak
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 transform scale-95"
+  x-transition:enter-end="opacity-100 transform scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 transform scale-100"
+  x-transition:leave-end="opacity-0 transform scale-95"
+  @click.outside="closeDropdown()"
+  class="theme-selector-dropdown theme-scrollbar w-max min-w-full whitespace-nowrap"
+  role="listbox"
+>
+
+    <!-- Search Input -->
+    <div class="p-3 border-b border-sub-color">
+      <input
+        x-model="searchQuery"
+        @input="filterThemes()"
+        type="text"
+        placeholder="Search themes..."
+        class="w-full px-3 py-2 text-sm theme-input rounded"
+        autocomplete="off"
+      >
+    </div>
+
+    <!-- Random Theme Button -->
+    <div class="p-2 border-b border-sub-color">
+      <button
+        type="button"
+        @click="selectRandomTheme()"
+        class="w-full px-3 py-2 text-sm theme-button-outline rounded transition-colors"
+        :style="`--tw-bg-opacity:1;`"
+      >
+        🎲 Random Theme
+      </button>
+    </div>
+
+    <!-- Theme Categories -->
+    <template x-for="[categoryId, category] in Object.entries(filteredCategories)" :key="categoryId">
+      <div class="theme-selector-category">
+        <div class="theme-selector-category-title" x-text="category.name"></div>
+        <template x-for="theme in category.themes" :key="theme.id">
+          <div
+            role="option"
+            @click="selectTheme(theme.id)"
+            @mouseenter="previewTheme(theme.id)"
+            @mouseleave="clearPreview()"
+            class="theme-selector-option"
+            :class="{ 'active': theme.id === currentTheme }"
+            :aria-selected="(theme.id === currentTheme).toString()"
+          >
+            <div class="theme-selector-preview">
+              <template x-for="color in theme.colors" :key="color">
+                <div class="theme-selector-color" :style="`background-color: ${color}`"></div>
+              </template>
+            </div>
+            <span x-text="theme.name" class="text-sm"></span>
+            <div x-show="theme.id === currentTheme" class="ml-auto">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+            </div>
+          </div>
+        </template>
+      </div>
+    </template>
+
+    <!-- No Results -->
+    <div x-show="Object.keys(filteredCategories).length === 0" class="p-4 text-center text-sub-color">
+      <div class="text-sm">No themes found</div>
+      <button type="button" @click="clearSearch()" class="text-xs theme-link mt-1">Clear search</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="p-3 border-t border-sub-color text-center">
+      <div class="flex items-center justify-between text-xs text-sub-color">
+        <span x-text="`${getTotalThemeCount()} themes available`"></span>
+        <button type="button" @click="exportThemes()" class="theme-link">Export</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  // Tailwind reads these CSS vars in your classes (e.g., --main-color, --sub-color)
+  // We only ever set FOUR values: bg_color, primary_color, text_color, sub_color.
+  const COLOR_KEYS = ['bg_color','primary_color','text_color','sub_color'];
+  const KEY_TO_CSS = {
+    bg_color: '--bg-color',
+    primary_color: '--main-color',
+    text_color: '--text-color',
+    sub_color: '--sub-color',
+  };
+
+  const THEME_CATEGORIES = {
+    dark:{name:'Dark',themes:[
+      {id:'dark',name:'Default Dark',colors:['#323437','#e2b714','#d1d0c5','#646669']},
+      {id:'mocha',name:'Mocha',colors:['#3c2415','#d4af37','#ddc7a0','#7d5a2b']},
+      {id:'laser',name:'Laser',colors:['#0d1117','#00d4ff','#f0f6fc','#30363d']},
+      {id:'matrix',name:'Matrix',colors:['#000000','#00ff00','#00cc00','#003300']},
+      {id:'dracula',name:'Dracula',colors:['#282a36','#ff79c6','#f8f8f2','#6272a4']},
+      {id:'nord',name:'Nord',colors:['#2e3440','#88c0d0','#eceff4','#4c566a']},
+      {id:'gruvbox',name:'Gruvbox',colors:['#282828','#fabd2f','#ebdbb2','#a89984']},
+      {id:'solarized_dark',name:'Solarized Dark',colors:['#002b36','#268bd2','#839496','#586e75']},
+    ]},
+    light:{name:'Light',themes:[
+      {id:'light',name:'Default Light',colors:['#f5f5f5','#646669','#525252','#a8a8a8']},
+      {id:'paper',name:'Paper',colors:['#ffffff','#444444','#333333','#999999']},
+      {id:'mint',name:'Mint',colors:['#f0fff0','#2e8b57','#006400','#98fb98']},
+      {id:'serika',name:'Serika',colors:['#e9ecef','#e2b714','#495057','#adb5bd']},
+      {id:'solarized_light',name:'Solarized Light',colors:['#fdf6e3','#268bd2','#657b83','#93a1a1']},
+    ]},
+    colorful:{name:'Colorful',themes:[
+      {id:'rainbow',name:'Rainbow',colors:['#1a1a2e','#ff6b6b','#ece2e1','#45a29e']},
+      {id:'vaporwave',name:'Vaporwave',colors:['#0d1137','#ff00ff','#ffecd1','#7b68ee']},
+      {id:'cyberpunk',name:'Cyberpunk',colors:['#0f0f23','#00ff41','#00d4ff','#1a1a2e']},
+      {id:'sunset',name:'Sunset',colors:['#2c1810','#ff6b35','#ffd54f','#8b4513']},
+    ]},
+    high_contrast:{name:'High Contrast',themes:[
+      {id:'high_contrast',name:'High Contrast',colors:['#000000','#ffffff','#ffffff','#808080']},
+      {id:'terminal',name:'Terminal',colors:['#0c0c0c','#00ff00','#00ff00','#008000']},
+    ]},
+  };
+
+  function setCssVars({bg_color,primary_color,text_color,sub_color}) {
+    const r = document.documentElement.style;
+    r.setProperty('--bg-color', bg_color);
+    r.setProperty('--main-color', primary_color);
+    r.setProperty('--text-color', text_color);
+    r.setProperty('--sub-color', sub_color);
+  }
+  function saveColors(c) {
+    COLOR_KEYS.forEach(k => localStorage.setItem(k, c[k]));
+  }
+  function loadColors() {
+    const vals = COLOR_KEYS.map(k => localStorage.getItem(k));
+    if (vals.every(Boolean)) {
+      return {
+        bg_color: vals[0],
+        primary_color: vals[1],
+        text_color: vals[2],
+        sub_color: vals[3],
+      };
+    }
+    return null;
+  }
+
+  function findTheme(themeId){
+    for (const cat of Object.values(THEME_CATEGORIES)){
+      const t = cat.themes.find(x=>x.id===themeId);
+      if (t) return t;
+    }
+    return null;
+  }
+
+  // Alpine component
+  function themeSelector(){
+    return {
+      // state
+      isOpen:false,
+      searchQuery:'',
+      filteredCategories: THEME_CATEGORIES,
+      currentTheme: 'dark',
+      currentThemeName: 'Default Dark',
+      currentThemeColors: ['#323437','#e2b714','#d1d0c5','#646669'],
+      _previewBackup: null,
+
+      init(){
+        // load saved 4 vars if present
+        const saved = loadColors();
+        if (saved){
+          setCssVars(saved);
+          this.currentTheme = 'custom';
+          this.currentThemeName = 'Custom';
+          this.currentThemeColors = [
+            saved.bg_color, saved.primary_color, saved.text_color, saved.sub_color
+          ];
+        } else {
+          // default to 'dark'
+          const t = findTheme('dark');
+          const c = {
+            bg_color:t.colors[0], primary_color:t.colors[1],
+            text_color:t.colors[2], sub_color:t.colors[3]
+          };
+          setCssVars(c);
+          saveColors(c);
+        }
+      },
+
+      // ui actions
+      toggleDropdown(){ this.isOpen = !this.isOpen; },
+      closeDropdown(){ this.isOpen = false; },
+
+      filterThemes(){
+        const q = this.searchQuery.trim().toLowerCase();
+        if (!q){ this.filteredCategories = THEME_CATEGORIES; return; }
+        const out = {};
+        for (const [id,cat] of Object.entries(THEME_CATEGORIES)){
+          const themes = cat.themes.filter(t =>
+            t.name.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)
+          );
+          if (themes.length) out[id] = { name: cat.name, themes };
+        }
+        this.filteredCategories = out;
+      },
+
+      clearSearch(){ this.searchQuery=''; this.filterThemes(); },
+
+      getTotalThemeCount(){
+        return Object.values(THEME_CATEGORIES).reduce((n,c)=>n+c.themes.length,0);
+      },
+
+      selectRandomTheme(){
+        const all=[];
+        Object.values(THEME_CATEGORIES).forEach(c=>all.push(...c.themes));
+        const pick = all[Math.floor(Math.random()*all.length)];
+        this.selectTheme(pick.id);
+      },
+
+      selectTheme(themeId){
+        const t = findTheme(themeId);
+        if (!t) return;
+        const colors = {
+          bg_color: t.colors[0],
+          primary_color: t.colors[1],
+          text_color: t.colors[2],
+          sub_color: t.colors[3],
+        };
+        setCssVars(colors);
+        saveColors(colors);
+        this.currentTheme = themeId;
+        this.currentThemeName = t.name;
+        this.currentThemeColors = [...t.colors];
+        this.clearPreview();
+        this.isOpen = false;
+      },
+
+      // preview = temporarily set 4 vars
+      previewTheme(themeId){
+        const t = findTheme(themeId);
+        if (!t) return;
+        if (!this._previewBackup){
+          // backup current computed values
+          const cs = getComputedStyle(document.documentElement);
+          this._previewBackup = {
+            bg_color: cs.getPropertyValue('--bg-color').trim(),
+            primary_color: cs.getPropertyValue('--main-color').trim(),
+            text_color: cs.getPropertyValue('--text-color').trim(),
+            sub_color: cs.getPropertyValue('--sub-color').trim(),
+          };
+        }
+        setCssVars({
+          bg_color: t.colors[0],
+          primary_color: t.colors[1],
+          text_color: t.colors[2],
+          sub_color: t.colors[3],
+        });
+      },
+
+      clearPreview(){
+        if (!this._previewBackup) return;
+        setCssVars(this._previewBackup);
+        this._previewBackup = null;
+      },
+
+      // export only the 4 vars
+      exportThemes(){
+        const cs = getComputedStyle(document.documentElement);
+        const data = {
+          bg_color: cs.getPropertyValue('--bg-color').trim(),
+          primary_color: cs.getPropertyValue('--main-color').trim(),
+          text_color: cs.getPropertyValue('--text-color').trim(),
+          sub_color: cs.getPropertyValue('--sub-color').trim(),
+        };
+        const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'theme-colors.json'; a.click();
+        URL.revokeObjectURL(url);
+      },
+
+      // allow manual custom set
+      setCustomColors(c){
+        const colors = {
+          bg_color: c.bg_color,
+          primary_color: c.primary_color,
+          text_color: c.text_color,
+          sub_color: c.sub_color,
+        };
+        setCssVars(colors);
+        saveColors(colors);
+        this.currentTheme='custom';
+        this.currentThemeName='Custom';
+        this.currentThemeColors=[colors.bg_color,colors.primary_color,colors.text_color,colors.sub_color];
+      },
+    };
+  }
+
+  // expose for x-data
+  window.themeSelector = themeSelector;
+</script>

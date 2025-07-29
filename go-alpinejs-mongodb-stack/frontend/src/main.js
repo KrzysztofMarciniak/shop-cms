@@ -10,11 +10,7 @@ function ensureLangCookie() {
                 document.cookie = `lang=${chosen}; path=/; max-age=31536000`;
         }
 }
-function ensureThemeLocal() {
-        if (!localStorage.getItem('theme')) {
-                localStorage.setItem('theme', 'dark');
-        }
-}
+
 export function useFormHandler(url, method = 'POST', fields = []) {
         return {
                 loading: false,
@@ -86,7 +82,7 @@ window.showGlobalNotification = function(message, type = 'success') {
 
 (async () => {
         ensureLangCookie();
-        ensureThemeLocal();
+        
         await Lang.init();
         window.Lang = Lang;
         window.useFormHandler = useFormHandler;

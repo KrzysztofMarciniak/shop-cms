@@ -1,17 +1,22 @@
 @import 'tailwindcss';
 @import './menu.css';
+@import './themes/theme.css';
 @import './themes/color.css';
-.error-message {
-        @apply text-red-700 bg-red-100 border border-red-300 rounded px-3 py-2 mt-2 font-medium;
-}
 
-.success-message {
-        @apply text-green-700 bg-green-100 border border-green-300 rounded px-3 py-2 mt-2 font-medium;
-}
+@layer components {
+  .error-message {
+    @apply text-red-700 bg-red-100 border border-red-300 rounded px-3 py-2 mt-2 font-medium;
+  }
 
-.bg-dark {
-        @apply bg-gradient-to-b from-blue-900 to-blue-800;
-}
-.bg-light {
-        @apply bg-gradient-to-b from-blue-200 to-blue-100;
+  .success-message {
+    @apply text-green-700 bg-green-100 border border-green-300 rounded px-3 py-2 mt-2 font-medium;
+  }
+
+  .bg-dark {
+    @apply bg-gradient-to-b from-blue-900 to-blue-800;
+  }
+  
+  .bg-light {
+    @apply bg-gradient-to-b from-blue-200 to-blue-100;
+  }
 }

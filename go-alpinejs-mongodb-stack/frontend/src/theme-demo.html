@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme System Demo - shop Shop</title>
+    <link rel="stylesheet" href="./dist/assets/index-FGFBvm2J.css">
+    <script type="module" src="./main.js"></script>
+</head>
+<body class="theme-bg theme-text min-h-screen">
+    {{> head}}
+    {{> header}}
+    
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section class="theme-bg-sub-alt py-16">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h1 class="text-4xl font-bold theme-text-main mb-4">🎨 Theme System Demo</h1>
+                <p class="text-xl theme-text-sub mb-8">Experience our Monkeytype-inspired theme system with 20+ beautiful themes</p>
+                
+                <!-- Theme Selector (Large Version) -->
+                <div x-data="themeSelector" class="inline-block">
+                    <div class="theme-card p-6 rounded-lg max-w-md">
+                        <h3 class="text-lg font-semibold theme-text mb-4">Current Theme</h3>
+                        <div class="flex items-center justify-center gap-4 mb-4">
+                            <div class="theme-selector-preview">
+                                <template x-for="color in currentThemeColors" :key="color">
+                                    <div class="w-6 h-6 rounded-full border-2 border-white shadow-sm" :style="`background-color: ${color}`"></div>
+                                </template>
+                            </div>
+                            <span x-text="currentThemeName" class="font-medium theme-text"></span>
+                        </div>
+                        <button @click="selectRandomTheme()" class="theme-button px-6 py-2 rounded-lg font-medium">
+                            🎲 Try Random Theme
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Content -->
+        <section class="py-16">
+            <div class="max-w-6xl mx-auto px-4">
+                <!-- Typography Examples -->
+                <div class="theme-card p-8 rounded-lg mb-8">
+                    <h2 class="text-2xl font-bold theme-text-main mb-6">Typography & Colors</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold theme-text mb-4">Text Styles</h3>
+                            <p class="theme-text mb-2">Primary text color</p>
+                            <p class="theme-text-sub mb-2">Secondary text color</p>
+                            <p class="theme-text-main mb-2">Main/accent text color</p>
+                            <p class="theme-text-error mb-4">Error text color</p>
+                            <a href="#" class="theme-link">Link example</a>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold theme-text mb-4">Backgrounds</h3>
+                            <div class="space-y-2">
+                                <div class="theme-bg p-3 rounded border theme-border">Main background</div>
+                                <div class="theme-bg-sub p-3 rounded">Sub background</div>
+                                <div class="theme-bg-sub-alt p-3 rounded">Sub-alt background</div>
+                                <div class="theme-bg-main theme-text p-3 rounded">Main color background</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UI Components -->
+                <div class="theme-card p-8 rounded-lg mb-8">
+                    <h2 class="text-2xl font-bold theme-text-main mb-6">UI Components</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Buttons -->
+                        <div>
+                            <h3 class="font-semibold theme-text mb-3">Buttons</h3>
+                            <div class="space-y-2">
+                                <button class="theme-button w-full py-2 px-4 rounded">Primary Button</button>
+                                <button class="theme-button-outline w-full py-2 px-4 rounded">Outline Button</button>
+                            </div>
+                        </div>
+
+                        <!-- Form Elements -->
+                        <div>
+                            <h3 class="font-semibold theme-text mb-3">Form Elements</h3>
+                            <div class="space-y-2">
+                                <input type="text" placeholder="Theme input field" class="theme-input w-full py-2 px-3 rounded">
+                                <select class="theme-input w-full py-2 px-3 rounded">
+                                    <option>Theme select option</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Badges -->
+                        <div>
+                            <h3 class="font-semibold theme-text mb-3">Badges</h3>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="theme-badge">Primary</span>
+                                    <span class="theme-badge secondary">Secondary</span>
+                                    <span class="theme-badge error">Error</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards & Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <div class="theme-card p-6 rounded-lg">
+                        <h3 class="font-semibold theme-text-main mb-3">Theme Card 1</h3>
+                        <p class="theme-text-sub mb-4">This is an example of a themed card component with consistent styling.</p>
+                        <button class="theme-button px-4 py-2 rounded text-sm">Action</button>
+                    </div>
+                    <div class="theme-card p-6 rounded-lg">
+                        <h3 class="font-semibold theme-text-main mb-3">Theme Card 2</h3>
+                        <p class="theme-text-sub mb-4">Another themed card showing how the color system works across components.</p>
+                        <button class="theme-button-outline px-4 py-2 rounded text-sm">Secondary</button>
+                    </div>
+                    <div class="theme-card p-6 rounded-lg">
+                        <h3 class="font-semibold theme-text-main mb-3">Theme Card 3</h3>
+                        <p class="theme-text-sub mb-4">All cards automatically adapt to the selected theme colors.</p>
+                        <div class="flex gap-2">
+                            <div class="theme-spinner w-5 h-5 rounded-full"></div>
+                            <span class="theme-text-sub text-sm">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar Example -->
+                <div class="theme-card p-6 rounded-lg mb-8">
+                    <h3 class="font-semibold theme-text-main mb-4">Progress & Loading</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="theme-progress h-2 rounded-full overflow-hidden">
+                                <div class="theme-progress-bar h-full rounded-full" style="width: 75%"></div>
+                            </div>
+                            <p class="theme-text-sub text-sm mt-1">75% Complete</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="theme-spinner w-6 h-6 rounded-full"></div>
+                            <span class="theme-text">Loading content...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Example -->
+                <div class="theme-card rounded-lg overflow-hidden">
+                    <div class="theme-table-header p-4">
+                        <h3 class="font-semibold theme-text">Theme System Features</h3>
+                    </div>
+                    <div class="theme-table">
+                        <div class="theme-table-row p-4 flex justify-between items-center">
+                            <span class="theme-text">20+ Pre-built Themes</span>
+                            <span class="theme-badge">✓ Complete</span>
+                        </div>
+                        <div class="theme-table-row p-4 flex justify-between items-center">
+                            <span class="theme-text">Dark & Light Mode Support</span>
+                            <span class="theme-badge">✓ Complete</span>
+                        </div>
+                        <div class="theme-table-row p-4 flex justify-between items-center">
+                            <span class="theme-text">Real-time Theme Switching</span>
+                            <span class="theme-badge">✓ Complete</span>
+                        </div>
+                        <div class="theme-table-row p-4 flex justify-between items-center">
+                            <span class="theme-text">localStorage Persistence</span>
+                            <span class="theme-badge">✓ Complete</span>
+                        </div>
+                        <div class="theme-table-row p-4 flex justify-between items-center">
+                            <span class="theme-text">AlpineJS Integration</span>
+                            <span class="theme-badge">✓ Complete</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructions -->
+        <section class="theme-bg-sub-alt py-16">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold theme-text-main mb-6">How to Use</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div class="theme-card p-6 rounded-lg">
+                        <h3 class="font-semibold theme-text-main mb-3">🎨 Theme Selector</h3>
+                        <p class="theme-text-sub">Click the theme selector in the navigation bar to browse and select from 20+ available themes organized by category.</p>
+                    </div>
+                    <div class="theme-card p-6 rounded-lg">
+                        <h3 class="font-semibold theme-text-main mb-3">🎲 Random Themes</h3>
+                        <p class="theme-text-sub">Use the random theme button to discover new color combinations and find your perfect theme.</p>
+                    </div>
+                    <div class="theme-card p-6 rounded-lg">
+                        <h3 class="font-semibold theme-text-main mb-3">💾 Auto-Save</h3>
+                        <p class="theme-text-sub">Your theme preference is automatically saved to localStorage and will persist across browser sessions.</p>
+                    </div>
+                    <div class="theme-card p-6 rounded-lg">
+                        <h3 class="font-semibold theme-text-main mb-3">🔍 Search & Filter</h3>
+                        <p class="theme-text-sub">Search through themes by name or browse by category: Dark, Light, Colorful, and High Contrast.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {{> footer}}
+</body>
+</html>

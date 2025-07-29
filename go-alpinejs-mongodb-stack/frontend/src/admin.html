@@ -228,11 +228,11 @@
                                                                                                 <table class="w-full">
                                                                                                         <thead>
                                                                                                                 <tr class="admin-modal-table-header-row">
-                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">ID</th>
-                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider" x-text="window.Lang?.t('Dashboard_Token') || 'Token'">Token</th>
-                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider" x-text="window.Lang?.t('Dashboard_IssuedAt') || 'Issued At'">Issued At</th>
-                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider" x-text="window.Lang?.t('Dashboard_ExpiresAt') || 'Expires At'">Expires At</th>
-                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider" x-text="window.Lang?.t('Dashboard_Status') || 'Status'">Status</th>
+                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold theme-text uppercase tracking-wider">ID</th>
+                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold theme-text uppercase tracking-wider" x-text="window.Lang?.t('Dashboard_Token') || 'Token'">Token</th>
+                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold theme-text uppercase tracking-wider" x-text="window.Lang?.t('Dashboard_IssuedAt') || 'Issued At'">Issued At</th>
+                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold theme-text uppercase tracking-wider" x-text="window.Lang?.t('Dashboard_ExpiresAt') || 'Expires At'">Expires At</th>
+                                                                                                                        <th class="px-4 py-3 text-left text-xs font-semibold theme-text uppercase tracking-wider" x-text="window.Lang?.t('Dashboard_Status') || 'Status'">Status</th>
                                                                                                                 </tr>
                                                                                                         </thead>
                                                                                                         <tbody class="divide-y divide-gray-200">
@@ -241,8 +241,8 @@
                                                                                                                         :key="s.id"
                                                                                                                 >
                                                                                                                         <tr class="hover:bg-gray-50">
-                                                                                                                                <td class="px-4 py-3 text-xs font-mono text-gray-900" x-text="s.id"></td>
-                                                                                                                                <td class="px-4 py-3 text-xs font-mono text-gray-500 truncate max-w-xs" x-text="s.token"></td>
+                                                                                                                                <td class="px-4 py-3 text-xs font-mono theme-text" x-text="s.id"></td>
+                                                                                                                                <td class="px-4 py-3 text-xs font-mono theme-text-sub truncate max-w-xs" x-text="s.token"></td>
                                                                                                                                 <td class="px-4 py-3 text-sm text-gray-500" x-text="formatDate(s.issuedAt)"></td>
                                                                                                                                 <td class="px-4 py-3 text-sm text-gray-500" x-text="formatDate(s.expiresAt)"></td>
                                                                                                                                 <td class="px-4 py-3">
@@ -257,7 +257,7 @@
                                                                                 <template
                                                                                         x-if="!fullProfile.sessions || fullProfile.sessions.length === 0"
                                                                                 >
-                                                                                        <p class="text-gray-500 text-center py-4" x-text="window.Lang?.t('Dashboard_NoSessionsAvailable') || 'No sessions available.'">No sessions available.</p>
+                                                                                        <p class="theme-text-sub text-center py-4" x-text="window.Lang?.t('Dashboard_NoSessionsAvailable') || 'No sessions available.'">No sessions available.</p>
                                                                                 </template>
                                                                         </div>
                                                                 </div>

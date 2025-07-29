@@ -2,8 +2,7 @@
 <nav
         x-data='navbar()'
         @keydown.escape.window='close'
-        class='fixed top-0 left-0 right-0 h-16 text-white shadow-lg z-50 flex items-center px-4'
-        style='background-color: #3D5E6B'
+        class='fixed top-0 left-0 right-0 h-16 theme-nav theme-text shadow-lg z-50 flex items-center px-4'
 >
         <!-- Left Side Controls -->
         <div class='flex items-center space-x-3'>
@@ -12,7 +11,7 @@
                         @click='toggle'
                         :aria-expanded='open.toString()'
                         aria-label='Toggle navigation menu'
-                        class='w-10 h-10 bg-gray-800 text-white rounded-md flex items-center justify-center shadow-md focus:outline-none hover:bg-gray-700 transition-colors'
+                        class='w-10 h-10 theme-bg-sub theme-text rounded-md flex items-center justify-center shadow-md focus:outline-none hover:theme-bg-main transition-colors'
                 >
                         <svg class='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                                 <path
@@ -37,7 +36,7 @@
                 <!-- Home Button -->
                 <a
                         href='/'
-                        class='bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2'
+                        class='theme-bg-sub hover:theme-bg-main theme-text px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 flex items-center space-x-2'
                 >
                         <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
                                 <path
@@ -52,7 +51,7 @@
                 <!-- SHOP Button -->
                 <a
                         href='/products'
-                        class='bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2'
+                        class='theme-bg-sub hover:theme-bg-main theme-text px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 flex items-center space-x-2'
                 >
                         <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24'>
                                 <path
@@ -67,16 +66,18 @@
 
         <!-- Logo/Site Title -->
         <div class='flex-1 flex justify-center'>
-                <div class='text-xl font-bold tracking-wide'>SHOP CMS</div>
+                <div class='text-xl font-bold tracking-wide theme-text-main'>SHOP CMS</div>
         </div>
 
         <!-- Right Side Controls -->
         <div class='flex items-center space-x-3'>
+                <!-- Theme Selector -->
+                {{> theme-selector}}
                 <!-- Login Button (when not logged in) -->
                 <a
                         x-show='!isLoggedIn'
                         href='/login'
-                        class='bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2'
+                        class='theme-bg-sub hover:theme-bg-main theme-text px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 flex items-center space-x-2'
                 >
                         <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
                                 <path
@@ -93,7 +94,7 @@
                         <button
                                 @click='openProfile = !openProfile'
                                 @click.away='openProfile = false'
-                                class='bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2'
+                                class='theme-bg-sub hover:theme-bg-main theme-text px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 flex items-center space-x-2'
                         >
                                 <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
                                         <path
@@ -114,12 +115,12 @@
                                 x-transition:leave='transition duration-150 ease-in'
                                 x-transition:leave-start='opacity-100 translate-y-0'
                                 x-transition:leave-end='opacity-0 translate-y-1'
-                                class='absolute top-full right-0 w-48 bg-gray-800 rounded-lg shadow-xl mt-2 py-2 z-50'
+                                class='absolute top-full right-0 w-48 theme-dropdown rounded-lg shadow-xl mt-2 py-2 z-50'
                         >
                                 <a
                                         href='/profile'
                                         @click='openProfile = false'
-                                        class='block px-4 py-2 text-sm text-white hover:bg-gray-700 transition-colors flex items-center space-x-2'
+                                        class='theme-dropdown-item block px-4 py-2 text-sm transition-colors flex items-center space-x-2'
                                 >
                                         <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
                                                 <path
@@ -132,7 +133,7 @@
                                 </a>
                                 <button
                                         @click="fetch('/api/logout', { method: 'POST' }).then(() => location.reload()); openProfile = false"
-                                        class='block w-full text-left px-4 py-2 text-sm text-white hover:bg-gray-700 transition-colors flex items-center space-x-2'
+                                        class='theme-dropdown-item block w-full text-left px-4 py-2 text-sm transition-colors flex items-center space-x-2'
                                 >
                                         <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-width='1.5' viewBox='0 0 24 24'>
                                                 <path
@@ -149,7 +150,7 @@
                 <!-- Cart Button -->
                 <a
                         href='/cart'
-                        class='relative bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center space-x-2'
+                        class='relative theme-bg-sub hover:theme-bg-main theme-text px-4 py-2 rounded-lg font-semibold text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 flex items-center space-x-2'
                         x-data="{
                                 cartCount: 0,
                                 init() {
@@ -170,7 +171,7 @@
                         <span 
                                 x-show="cartCount > 0" 
                                 x-text="cartCount" 
-                                class="absolute top-0 left-0 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold shadow-lg min-w-[16px] transform -translate-x-1 -translate-y-1"
+                                class="absolute top-0 left-0 theme-bg-error theme-text text-xs rounded-full h-4 w-4 flex items-center justify-center font-bold shadow-lg min-w-[16px] transform -translate-x-1 -translate-y-1"
                         ></span>
                         
                         <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24'>
@@ -196,7 +197,7 @@
                 @click.away='close'
                 @mouseenter='disablePageScroll'
                 @mouseleave='enablePageScroll'
-                class='absolute top-full left-4 w-80 bg-gray-800 rounded-lg shadow-xl mt-2 p-6 space-y-4 max-h-screen md:max-h-screen lg:max-h-screen overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-700'
+                class='absolute top-full left-4 w-80 theme-dropdown rounded-lg shadow-xl mt-2 p-6 space-y-4 max-h-screen md:max-h-screen lg:max-h-screen overflow-y-auto theme-scrollbar'
         >
                 <!-- Basic Navigation Links -->
                 <a href='/about' @click='close' class='menu-link flex items-center'>

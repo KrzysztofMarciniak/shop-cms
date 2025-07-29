@@ -262,7 +262,7 @@
                                                                                         <!-- Placeholder Icon -->
                                                                                         <div class="absolute inset-0 products-filter-option justify-center">
                                                                                                 <div class="w-24 h-24 bg-gradient-to-br from-gray-900 to-gray-700 rounded-2xl products-filter-option justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                                                                                                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                        <svg class="w-12 h-12 theme-text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21V9l3-3 3 3v12"/>
                                                                                                         </svg>
                                                                                                 </div>
@@ -270,7 +270,7 @@
                                                                                         
                                                                                         <!-- Category Badge -->
                                                                                         <div class="absolute top-5 left-5">
-                                                                                                <span class="inline-products-filter-option px-3 py-1.5 rounded-full text-sm font-medium bg-white/95 text-gray-700 backdrop-blur-sm shadow-sm" x-text="product.Category"></span>
+                                                                                                <span class="inline-products-filter-option px-3 py-1.5 rounded-full text-sm font-medium theme-bg theme-text backdrop-blur-sm shadow-sm" x-text="product.Category"></span>
                                                                                         </div>
                                                                                         
                                                                                         <!-- Stock Status -->
@@ -280,7 +280,7 @@
                                                                                         
                                                                                         <!-- Quick Action Overlay -->
                                                                                         <div class="absolute inset-0 products-filter-option justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                                                                                <button class="px-8 py-3 bg-white/95 text-gray-900 font-semibold rounded-xl backdrop-blur-sm shadow-lg hover:bg-white transition-colors duration-200">
+                                                                                                <button class="px-8 py-3 theme-bg theme-text font-semibold rounded-xl backdrop-blur-sm shadow-lg transition-colors duration-200">
                                                                                                         Quick View
                                                                                                 </button>
                                                                                         </div>
@@ -293,19 +293,19 @@
                                                                                                 <a :href="'/product?id=' + product.ID" class="group/link products-card-title-link">
                                                                                                         <h3 class="group-hover/link:text-blue-600 products-card-title" x-text="product.Name"></h3>
                                                                                                 </a>
-                                                                                                <p class="text-sm text-gray-600 line-clamp-2 leading-relaxed" x-text="product.Description || window.Lang.t('Products_Card_DefaultDescription')"></p>
+                                                                                                <p class="text-sm theme-text-sub line-clamp-2 leading-relaxed" x-text="product.Description || window.Lang.t('Products_Card_DefaultDescription')"></p>
                                                                                         </div>
 
                                                                                         <!-- Price -->
                                                                                         <div class="mb-4">
                                                                                                 <div class="flex items-baseline space-x-2">
-                                                                                                        <span class="text-2xl font-bold text-gray-900" x-text="`${product.Currency || '$'}${product.Price.toFixed(2)}`"></span>
-                                                                                                        <span class="text-sm text-gray-500 line-through" x-show="product.OriginalPrice && product.OriginalPrice > product.Price" x-text="`${product.Currency || '$'}${(product.OriginalPrice || 0).toFixed(2)}`"></span>
+                                                                                                        <span class="text-2xl font-bold theme-text" x-text="`${product.Currency || '$'}${product.Price.toFixed(2)}`"></span>
+                                                                                                        <span class="text-sm theme-text-sub line-through" x-show="product.OriginalPrice && product.OriginalPrice > product.Price" x-text="`${product.Currency || '$'}${(product.OriginalPrice || 0).toFixed(2)}`"></span>
                                                                                                 </div>
                                                                                         </div>
 
                                                                                         <!-- Product Meta -->
-                                                                                        <div class="products-filter-option justify-between mb-4 text-sm text-gray-500">
+                                                                                        <div class="products-filter-option justify-between mb-4 text-sm theme-text-sub">
                                                                                                 <span x-text="`${window.Lang.t('Products_Card_SKU_Prefix')} ${product.SKU}`"></span>
                                                                                                 <div class="products-filter-option space-x-1">
                                                                                                         <span x-text="`${product.InStock}`"></span>
@@ -314,7 +314,7 @@
                                                                                         </div>
 
                                                                                         <!-- Add to Cart Button -->
-                                                                                        <button class="w-full py-3 rounded-xl font-semibold text-base transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2" :class="product.InStock > 0 ? 'bg-gray-900 text-white hover:bg-gray-800 focus:ring-gray-500 shadow-sm hover:shadow-md' : 'bg-gray-100 text-gray-400 cursor-not-allowed'" :disabled="product.InStock === 0">
+                                                                                        <button class="w-full py-3 rounded-xl font-semibold text-base transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2" :class="product.InStock > 0 ? 'theme-bg-main theme-text-bg focus:ring-main shadow-sm hover:shadow-md' : 'theme-bg-sub theme-text-sub cursor-not-allowed'" :disabled="product.InStock === 0">
                                                                                                 <span x-text="product.InStock > 0 ? window.Lang.t('Products_Card_AddToCart') : window.Lang.t('Products_Card_OutOfStock')"></span>
                                                                                         </button>
                                                                                 </div>
@@ -324,7 +324,7 @@
 
                                                         <!-- Load More Button -->
                                                         <div class="text-center mt-12" x-show="hasMore">
-                                                                <button @click="loadMoreProducts()" class="inline-products-filter-option px-8 py-4 bg-white border-2 border-gray-300 text-gray-700 font-semibold rounded-xl hover:border-gray-900 hover:text-gray-900 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 shadow-sm hover:shadow-md">
+                                                                <button @click="loadMoreProducts()" class="inline-products-filter-option px-8 py-4 theme-bg border-2 theme-border theme-text font-semibold rounded-xl hover:theme-border-main hover:theme-text-main transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 shadow-sm hover:shadow-md">
                                                                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                                                                         </svg>
