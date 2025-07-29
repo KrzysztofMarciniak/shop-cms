@@ -262,7 +262,7 @@
         this.currentTheme = themeId;
         this.currentThemeName = t.name;
         this.currentThemeColors = [...t.colors];
-        this.clearPreview();
+        this._previewBackup=null;
         this.isOpen = false;
       },
 
