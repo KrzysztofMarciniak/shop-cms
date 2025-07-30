@@ -20,6 +20,7 @@
   --success-bg: #22c55e20;
   --success-text: #22c55e;
   --success-border: #22c55e;
+  --success-button-bg: #16a34a;
   --error-bg: #ef444420;
   --error-text: #ef4444;
   --error-border: #ef4444;
@@ -49,6 +50,7 @@
   --success-bg: #22c55e20;
   --success-text: #22c55e;
   --success-border: #22c55e;
+  --success-button-bg: #16a34a;
   --error-bg: #ca475420;
   --error-text: #ca4754;
   --error-border: #ca4754;
@@ -68,6 +70,7 @@
   --error-extra-color: #8b3a3a;
   --colorful-error-color: #c55353;
   --colorful-error-extra-color: #8b3a3a;
+  --success-button-bg: #6b8e23;
 }
 
 [data-theme="laser"] {
@@ -81,6 +84,7 @@
   --error-extra-color: #da3633;
   --colorful-error-color: #f85149;
   --colorful-error-extra-color: #da3633;
+  --success-button-bg: #00ff88;
 }
 
 [data-theme="matrix"] {
@@ -94,6 +98,7 @@
   --error-extra-color: #cc0000;
   --colorful-error-color: #ff3333;
   --colorful-error-extra-color: #cc0000;
+  --success-button-bg: #00dd00;
 }
 
 [data-theme="dracula"] {
@@ -107,6 +112,7 @@
   --error-extra-color: #bd2c40;
   --colorful-error-color: #ff5555;
   --colorful-error-extra-color: #bd2c40;
+  --success-button-bg: #50fa7b;
 }
 
 [data-theme="nord"] {
@@ -120,6 +126,7 @@
   --error-extra-color: #a54247;
   --colorful-error-color: #bf616a;
   --colorful-error-extra-color: #a54247;
+  --success-button-bg: #a3be8c;
 }
 
 [data-theme="gruvbox"] {
@@ -133,6 +140,7 @@
   --error-extra-color: #cc241d;
   --colorful-error-color: #fb4934;
   --colorful-error-extra-color: #cc241d;
+  --success-button-bg: #b8bb26;
 }
 
 [data-theme="solarized_dark"] {
@@ -146,6 +154,7 @@
   --error-extra-color: #b58900;
   --colorful-error-color: #dc322f;
   --colorful-error-extra-color: #b58900;
+  --success-button-bg: #859900;
 }
 
 /* Light themes */
@@ -160,6 +169,7 @@
   --error-extra-color: #a50000;
   --colorful-error-color: #d70000;
   --colorful-error-extra-color: #a50000;
+  --success-button-bg: #16a34a;
 }
 
 [data-theme="paper"] {
@@ -173,6 +183,7 @@
   --error-extra-color: #990000;
   --colorful-error-color: #cc0000;
   --colorful-error-extra-color: #990000;
+  --success-button-bg: #22c55e;
 }
 
 [data-theme="mint"] {
@@ -186,6 +197,7 @@
   --error-extra-color: #b22222;
   --colorful-error-color: #dc143c;
   --colorful-error-extra-color: #b22222;
+  --success-button-bg: #20b2aa;
 }
 
 [data-theme="serika"] {
@@ -199,6 +211,7 @@
   --error-extra-color: #c0392b;
   --colorful-error-color: #e74c3c;
   --colorful-error-extra-color: #c0392b;
+  --success-button-bg: #27ae60;
 }
 
 [data-theme="solarized_light"] {
@@ -212,6 +225,7 @@
   --error-extra-color: #cb4b16;
   --colorful-error-color: #dc322f;
   --colorful-error-extra-color: #cb4b16;
+  --success-button-bg: #859900;
 }
 
 /* Colorful themes */
@@ -226,6 +240,7 @@
   --error-extra-color: #cc0000;
   --colorful-error-color: #ff6b6b;
   --colorful-error-extra-color: #e55555;
+  --success-button-bg: #26de81;
 }
 
 [data-theme="vaporwave"] {
@@ -239,6 +254,7 @@
   --error-extra-color: #dc143c;
   --colorful-error-color: #ff1493;
   --colorful-error-extra-color: #dc143c;
+  --success-button-bg: #00ff7f;
 }
 
 [data-theme="cyberpunk"] {
@@ -252,6 +268,7 @@
   --error-extra-color: #e60026;
   --colorful-error-color: #ff073a;
   --colorful-error-extra-color: #e60026;
+  --success-button-bg: #00ff88;
 }
 
 [data-theme="sunset"] {
@@ -265,6 +282,7 @@
   --error-extra-color: #b71c1c;
   --colorful-error-color: #d32f2f;
   --colorful-error-extra-color: #b71c1c;
+  --success-button-bg: #4caf50;
 }
 
 /* High contrast themes */
@@ -279,6 +297,7 @@
   --error-extra-color: #cc0000;
   --colorful-error-color: #ff0000;
   --colorful-error-extra-color: #cc0000;
+  --success-button-bg: #00ff00;
 }
 
 [data-theme="terminal"] {
@@ -292,6 +311,7 @@
   --error-extra-color: #cc0000;
   --colorful-error-color: #ff0000;
   --colorful-error-extra-color: #cc0000;
+  --success-button-bg: #00dd00;
 }
 
 /* ============================================
@@ -600,6 +620,14 @@ body {
 }
 
 /* Form styles */
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
 .theme-form-label {
   color: var(--text-color);
   font-weight: 500;
@@ -827,7 +855,7 @@ body {
 .theme-bg-sub { background-color: var(--sub-color); }
 .theme-bg-sub-alt { background-color: var(--sub-alt-color); }
 .theme-bg-main { background-color: var(--main-color); }
-.theme-bg-success { background-color: var(--success-bg); }
+.theme-bg-success { background-color: var(--success-button-bg); }
 .theme-bg-error { background-color: var(--error-bg); }
 .theme-bg-tooltip { background-color: var(--tooltip-bg); }
 
