@@ -182,115 +182,48 @@
                         Alpine.data('checkoutApp', () => ({
                                 loading: false,
                                 error: '',
-                                notification: {
-                                        show: false,
-                                        message: '',
-                                        type: 'error',
-                                },
+                                notification: { show: false, message: '', type: 'error' },
 
                                 showNotification(message, type = 'error') {
                                         this.notification.message = message;
                                         this.notification.type = type;
                                         this.notification.show = true;
-                                        setTimeout(() => {
-                                                this.notification.show = false;
-                                        }, 4000);
+                                        setTimeout(() => (this.notification.show = false), 4000);
                                 },
 
                                 async initCheckout() {
                                         this.loading = true;
                                         this.error = '';
-                                        try {
-                                                // Fetch Stripe public key from /api/stripe/key
-                                                const keyResponse = await fetch('/api/stripe/key', {
-                                                        method: 'GET',
-                                                        headers: {
-                                                                'Content-Type': 'application/json',
-                                                        },
-                                                });
-                                                if (!keyResponse.ok) {
-                                                        const errorText = await keyResponse.text();
-                                                        throw new Error(
-                                                                errorText ||
-                                                                        `Failed to fetch Stripe public key: ${keyResponse.status}`
-                                                        );
-                                                }
-                                                const { public_key } = await keyResponse.json();
-                                                if (!public_key || !public_key.startsWith('pk_')) {
-                                                        throw new Error('Invalid or missing Stripe public key');
-                                                }
 
-                                                // Initialize Stripe
+                                        try {
+                                                // 1. Fetch public key
+                                                const keyRes = await fetch('/api/stripe/keys/public', {
+                                                        method: 'GET',
+                                                });
+                                                if (!keyRes.ok) throw new Error('Failed to fetch Stripe public key');
+                                                const { public_key } = await keyRes.json();
+                                                if (!public_key || !public_key.startsWith('pk_'))
+                                                        throw new Error('Invalid Stripe public key');
+
                                                 const stripe = Stripe(public_key);
 
-                                                // Fetch client secret from /api/checkout
-                                                const fetchClientSecret = async () => {
-                                                        const response = await fetch('/api/checkout', {
-                                                                method: 'POST',
-                                                                headers: {
-                                                                        'Content-Type': 'application/json',
-                                                                },
-                                                        });
-                                                        if (!response.ok) {
-                                                                const errorText = await response.text();
-                                                                try {
-                                                                        const errorObj = JSON.parse(errorText);
-                                                                        throw new Error(
-                                                                                errorObj.lang_code ||
-                                                                                        ` failed to create checkout session: ${response.status}`
-                                                                        );
-                                                                } catch {
-                                                                        throw new Error(
-                                                                                errorText ||
-                                                                                        `Failed to create checkout session: ${response.status}`
-                                                                        );
-                                                                }
-                                                        }
-                                                        const { clientSecret } = await response.json();
-                                                        if (!clientSecret) {
-                                                                throw new Error(
-                                                                        'Checkout session could not be created'
-                                                                );
-                                                        }
-                                                        return clientSecret;
-                                                };
-
-                                                // Initialize embedded checkout
-                                                const checkout = await stripe.initEmbeddedCheckout({
-                                                        fetchClientSecret,
+                                                // 2. Create checkout session
+                                                const sessionRes = await fetch('/api/cart/checkout', {
+                                                        method: 'POST',
                                                 });
-
-                                                // Wait for #checkout to be available in the DOM
-                                                const mountCheckout = (attempts = 10, delay = 100) => {
-                                                        if (attempts === 0) {
-                                                                throw new Error(
-                                                                        'Checkout container not found after retries'
-                                                                );
-                                                        }
-                                                        const checkoutElement = document.querySelector('#checkout');
-                                                        if (checkoutElement) {
-                                                                checkout.mount('#checkout');
-                                                        } else {
-                                                                this.loading = false; // Allow DOM to update
-                                                                setTimeout(() => {
-                                                                        this.loading = true; // Restore loading state
-                                                                        mountCheckout(attempts - 1, delay);
-                                                                }, delay);
-                                                        }
-                                                };
-
-                                                // Trigger mount with retries
-                                                await mountCheckout();
-                                        } catch (err) {
-                                                console.error('Checkout initialization error:', err);
-                                                this.error =
-                                                        window.Lang.t(err.message) ||
-                                                        'Failed to initialize checkout. Please try again.';
-                                                if (err.message === 'Invalid_Currency') {
-                                                        this.error =
-                                                                window.Lang.t('Invalid_Currency') ||
-                                                                'The selected currency is not supported. Please check your cart.';
+                                                if (!sessionRes.ok) {
+                                                        const text = await sessionRes.text();
+                                                        throw new Error(text || 'Failed to create checkout session');
                                                 }
+                                                const { sessionId } = await sessionRes.json();
+                                                if (!sessionId) throw new Error('No session ID returned from server');
+
+                                                // 3. Redirect to Stripe Checkout
+                                                const { error } = await stripe.redirectToCheckout({ sessionId });
+                                                if (error) throw error;
+                                        } catch (err) {
+                                                console.error('Checkout error:', err);
+                                                this.error = err.message || 'Checkout failed';
                                                 this.showNotification(this.error, 'error');
                                         } finally {
                                                 this.loading = false;
@@ -299,5 +232,6 @@
                         }));
                 });
         </script>
+
         {{> footer }}
 </div>

@@ -1,0 +1,511 @@
+{{> head }}
+<div x-data="adminPurchases()" x-init="init()" class="min-h-screen bg-gray-50">
+        {{> header }}
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="flex justify-between items-center mb-6">
+                        <div>
+                                <h1 class="text-2xl font-semibold text-gray-900">Admin — Purchases</h1>
+                                <p class="mt-1 text-sm text-gray-500">
+                                        View and inspect user purchases with detailed API data.
+                                </p>
+                        </div>
+                        <button
+                                @click="loadUsers()"
+                                class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                        >
+                                Refresh
+                        </button>
+                </div>
+
+                <div class="bg-white shadow-md rounded-lg overflow-hidden border border-gray-200">
+                        <!-- Loading -->
+                        <template x-if="loading">
+                                <div class="p-6 text-center text-gray-600">
+                                        <div class="animate-pulse flex justify-center items-center">
+                                                <svg
+                                                        class="w-6 h-6 mr-2"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        viewBox="0 0 24 24"
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                        <path
+                                                                stroke-linecap="round"
+                                                                stroke-linejoin="round"
+                                                                stroke-width="2"
+                                                                d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                        ></path>
+                                                </svg>
+                                                Loading users...
+                                        </div>
+                                </div>
+                        </template>
+
+                        <!-- Error -->
+                        <template x-if="error">
+                                <div class="p-6 text-center text-red-600">
+                                        <p x-text="error"></p>
+                                        <button @click="loadUsers()" class="mt-2 text-blue-600 hover:underline">
+                                                Retry
+                                        </button>
+                                </div>
+                        </template>
+
+                        <!-- Empty -->
+                        <template x-if="!loading && !error && users.length === 0">
+                                <div class="p-6 text-center text-gray-600">No users found.</div>
+                        </template>
+
+                        <!-- Users table -->
+                        <template x-if="!loading && !error && users.length > 0">
+                                <div class="overflow-x-auto">
+                                        <table class="min-w-full divide-y divide-gray-200">
+                                                <thead class="bg-gray-50">
+                                                        <tr>
+                                                                <th
+                                                                        scope="col"
+                                                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                                                >
+                                                                        User ID
+                                                                </th>
+                                                                <th
+                                                                        scope="col"
+                                                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                                                >
+                                                                        Latest Purchase
+                                                                </th>
+                                                                <th
+                                                                        scope="col"
+                                                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                                                >
+                                                                        # Purchases
+                                                                </th>
+                                                                <th
+                                                                        scope="col"
+                                                                        class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                                                >
+                                                                        Actions
+                                                                </th>
+                                                        </tr>
+                                                </thead>
+                                                <tbody class="bg-white divide-y divide-gray-200">
+                                                        <template x-for="u in users" :key="u.userID">
+                                                                <div style="display: contents">
+                                                                        <tr class="hover:bg-gray-50">
+                                                                                <td
+                                                                                        class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900"
+                                                                                        x-text="u.userID"
+                                                                                ></td>
+                                                                                <td
+                                                                                        class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                                                        x-text="formatDate(u.latestPurchase) || '-'"
+                                                                                ></td>
+                                                                                <td
+                                                                                        class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                                                        x-text="u.purchaseCount || '-'"
+                                                                                ></td>
+                                                                                <td
+                                                                                        class="px-6 py-4 whitespace-nowrap text-right text-sm"
+                                                                                >
+                                                                                        <button
+                                                                                                @click="toggleUser(u)"
+                                                                                                class="px-3 py-1 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                                                                        >
+                                                                                                <template
+                                                                                                        x-if="!u.expanded"
+                                                                                                        >Expand</template
+                                                                                                >
+                                                                                                <template
+                                                                                                        x-if="u.expanded"
+                                                                                                        >Collapse</template
+                                                                                                >
+                                                                                        </button>
+                                                                                </td>
+                                                                        </tr>
+
+                                                                        <!-- Purchases panel -->
+                                                                        <tr x-show="u.expanded" x-transition>
+                                                                                <td
+                                                                                        colspan="4"
+                                                                                        class="bg-gray-50 px-6 py-4"
+                                                                                >
+                                                                                        <div
+                                                                                                class="flex items-center justify-between mb-4"
+                                                                                        >
+                                                                                                <h3
+                                                                                                        class="text-sm font-medium text-gray-900"
+                                                                                                >
+                                                                                                        Purchases for
+                                                                                                        <span
+                                                                                                                class="font-mono"
+                                                                                                                x-text="u.userID"
+                                                                                                        ></span>
+                                                                                                </h3>
+                                                                                                <div class="space-x-2">
+                                                                                                        <button
+                                                                                                                @click="reloadUserPurchases(u)"
+                                                                                                                class="px-3 py-1 text-xs border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100"
+                                                                                                        >
+                                                                                                                Reload
+                                                                                                        </button>
+                                                                                                        <button
+                                                                                                                @click="u.showRaw = !u.showRaw"
+                                                                                                                class="px-3 py-1 text-xs border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100"
+                                                                                                        >
+                                                                                                                <template
+                                                                                                                        x-if="!u.showRaw"
+                                                                                                                        >Show
+                                                                                                                        Raw
+                                                                                                                        JSON</template
+                                                                                                                >
+                                                                                                                <template
+                                                                                                                        x-if="u.showRaw"
+                                                                                                                        >Hide
+                                                                                                                        Raw
+                                                                                                                        JSON</template
+                                                                                                                >
+                                                                                                        </button>
+                                                                                                </div>
+                                                                                        </div>
+
+                                                                                        <template x-if="u.loading">
+                                                                                                <div
+                                                                                                        class="text-sm text-gray-600 flex justify-center items-center"
+                                                                                                >
+                                                                                                        <svg
+                                                                                                                class="w-5 h-5 mr-2 animate-spin"
+                                                                                                                fill="none"
+                                                                                                                stroke="currentColor"
+                                                                                                                viewBox="0 0 24 24"
+                                                                                                                xmlns="http://www.w3.org/2000/svg"
+                                                                                                        >
+                                                                                                                <path
+                                                                                                                        stroke-linecap="round"
+                                                                                                                        stroke-linejoin="round"
+                                                                                                                        stroke-width="2"
+                                                                                                                        d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                                                                                ></path>
+                                                                                                        </svg>
+                                                                                                        Loading
+                                                                                                        purchases...
+                                                                                                </div>
+                                                                                        </template>
+
+                                                                                        <template x-if="u.error">
+                                                                                                <div
+                                                                                                        class="text-sm text-red-600"
+                                                                                                >
+                                                                                                        <p
+                                                                                                                x-text="u.error"
+                                                                                                        ></p>
+                                                                                                        <button
+                                                                                                                @click="reloadUserPurchases(u)"
+                                                                                                                class="mt-1 text-blue-600 hover:underline"
+                                                                                                        >
+                                                                                                                Retry
+                                                                                                        </button>
+                                                                                                </div>
+                                                                                        </template>
+
+                                                                                        <template
+                                                                                                x-if="!u.loading && !u.error && (!u.purchases || u.purchases.length === 0)"
+                                                                                        >
+                                                                                                <div
+                                                                                                        class="text-sm text-gray-600"
+                                                                                                >
+                                                                                                        No purchases for
+                                                                                                        this user.
+                                                                                                </div>
+                                                                                        </template>
+
+                                                                                        <template
+                                                                                                x-if="!u.loading && !u.error && u.purchases && u.purchases.length > 0"
+                                                                                        >
+                                                                                                <div class="space-y-4">
+                                                                                                        <template
+                                                                                                                x-for="p in u.purchases"
+                                                                                                                :key="p.ID"
+                                                                                                        >
+                                                                                                                <div
+                                                                                                                        class="border border-gray-200 rounded-md p-4 bg-white"
+                                                                                                                >
+                                                                                                                        <div
+                                                                                                                                class="flex justify-between items-start mb-4"
+                                                                                                                        >
+                                                                                                                                <div>
+                                                                                                                                        <div
+                                                                                                                                                class="text-sm font-semibold text-gray-900"
+                                                                                                                                                x-text="'$' + Number(p.TotalAmount).toFixed(2) + ' ' + (p.Currency || 'USD').toUpperCase()"
+                                                                                                                                        ></div>
+                                                                                                                                        <div
+                                                                                                                                                class="text-xs text-gray-500"
+                                                                                                                                                x-text="'Created: ' + formatDate(p.CreatedAt)"
+                                                                                                                                        ></div>
+                                                                                                                                        <div
+                                                                                                                                                class="text-xs text-gray-500"
+                                                                                                                                                x-text="'Updated: ' + formatDate(p.UpdatedAt)"
+                                                                                                                                        ></div>
+                                                                                                                                </div>
+                                                                                                                                <div
+                                                                                                                                        class="text-right"
+                                                                                                                                >
+                                                                                                                                        <div
+                                                                                                                                                class="text-xs text-gray-700 font-mono"
+                                                                                                                                        >
+                                                                                                                                                Purchase
+                                                                                                                                                ID:
+                                                                                                                                                <span
+                                                                                                                                                        x-text="p.ID"
+                                                                                                                                                ></span>
+                                                                                                                                        </div>
+                                                                                                                                        <div
+                                                                                                                                                class="text-xs text-gray-700 font-mono"
+                                                                                                                                        >
+                                                                                                                                                Stripe
+                                                                                                                                                Session:
+                                                                                                                                                <span
+                                                                                                                                                        x-text="p.StripeSessionID || '-'"
+                                                                                                                                                ></span>
+                                                                                                                                        </div>
+                                                                                                                                        <div
+                                                                                                                                                class="text-xs text-gray-700 font-mono"
+                                                                                                                                        >
+                                                                                                                                                Payment
+                                                                                                                                                ID:
+                                                                                                                                                <span
+                                                                                                                                                        x-text="p.StripePaymentID || '-'"
+                                                                                                                                                ></span>
+                                                                                                                                        </div>
+                                                                                                                                        <div
+                                                                                                                                                class="mt-2"
+                                                                                                                                        >
+                                                                                                                                                <span
+                                                                                                                                                        class="px-2 py-1 rounded text-xs font-medium"
+                                                                                                                                                        :class="{
+                                                                                  'bg-green-100 text-green-800': p.Status === 'paid',
+                                                                                  'bg-yellow-100 text-yellow-800': p.Status === 'pending',
+                                                                                  'bg-red-100 text-red-800': p.Status === 'failed' || p.Status === 'unknown'
+                                                                              }"
+                                                                                                                                                        x-text="p.Status || 'unknown'"
+                                                                                                                                                ></span>
+                                                                                                                                        </div>
+                                                                                                                                </div>
+                                                                                                                        </div>
+
+                                                                                                                        <!-- Products -->
+                                                                                                                        <div
+                                                                                                                                class="border-t border-gray-200 pt-4"
+                                                                                                                        >
+                                                                                                                                <div
+                                                                                                                                        class="text-xs font-medium text-gray-600 mb-2"
+                                                                                                                                >
+                                                                                                                                        Products
+                                                                                                                                        (at
+                                                                                                                                        purchase
+                                                                                                                                        time)
+                                                                                                                                </div>
+                                                                                                                                <div
+                                                                                                                                        class="space-y-3"
+                                                                                                                                >
+                                                                                                                                        <template
+                                                                                                                                                x-for="pr in p.Products"
+                                                                                                                                                :key="pr.ProductID"
+                                                                                                                                        >
+                                                                                                                                                <div
+                                                                                                                                                        class="flex justify-between items-center text-sm"
+                                                                                                                                                >
+                                                                                                                                                        <div>
+                                                                                                                                                                <div
+                                                                                                                                                                        class="font-medium text-gray-900"
+                                                                                                                                                                        x-text="pr.Name || pr.ProductID"
+                                                                                                                                                                ></div>
+                                                                                                                                                                <div
+                                                                                                                                                                        class="text-xs text-gray-500"
+                                                                                                                                                                        x-text="'SKU: ' + (pr.SKU || '-')"
+                                                                                                                                                                ></div>
+                                                                                                                                                                <div
+                                                                                                                                                                        class="text-xs text-gray-500"
+                                                                                                                                                                        x-text="'Currency: ' + (pr.Currency || 'USD').toUpperCase()"
+                                                                                                                                                                ></div>
+                                                                                                                                                        </div>
+                                                                                                                                                        <div
+                                                                                                                                                                class="text-right"
+                                                                                                                                                        >
+                                                                                                                                                                <div
+                                                                                                                                                                        class="text-gray-700"
+                                                                                                                                                                        x-text="'Qty: ' + pr.Quantity"
+                                                                                                                                                                ></div>
+                                                                                                                                                                <div
+                                                                                                                                                                        class="text-gray-700 font-mono"
+                                                                                                                                                                        x-text="'$' + Number(pr.UnitPrice).toFixed(2)"
+                                                                                                                                                                ></div>
+                                                                                                                                                                <div
+                                                                                                                                                                        class="font-semibold text-gray-900"
+                                                                                                                                                                        x-text="'Total: $' + (Number(pr.UnitPrice) * Number(pr.Quantity)).toFixed(2)"
+                                                                                                                                                                ></div>
+                                                                                                                                                        </div>
+                                                                                                                                                </div>
+                                                                                                                                        </template>
+                                                                                                                                </div>
+                                                                                                                        </div>
+
+                                                                                                                        <!-- Full purchase object (raw) -->
+                                                                                                                        <template
+                                                                                                                                x-if="u.showRaw"
+                                                                                                                        >
+                                                                                                                                <pre
+                                                                                                                                        class="mt-4 p-3 bg-gray-100 text-xs font-mono overflow-x-auto rounded-md"
+                                                                                                                                        x-text="JSON.stringify(p, null, 2)"
+                                                                                                                                ></pre>
+                                                                                                                        </template>
+                                                                                                                </div>
+                                                                                                        </template>
+                                                                                                </div>
+                                                                                        </template>
+                                                                                </td>
+                                                                        </tr>
+                                                                </div>
+                                                        </template>
+                                                </tbody>
+                                        </table>
+                                </div>
+                        </template>
+
+                        <!-- Pagination footer -->
+                        <template x-if="!loading && !error && users.length > 0">
+                                <div
+                                        class="flex items-center justify-between px-6 py-4 bg-gray-50 border-t border-gray-200"
+                                >
+                                        <div class="flex space-x-2">
+                                                <button
+                                                        @click="prevPage()"
+                                                        :disabled="page <= 1"
+                                                        class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                                                >
+                                                        Previous
+                                                </button>
+                                                <button
+                                                        @click="nextPage()"
+                                                        :disabled="hasNoMore"
+                                                        class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                                                >
+                                                        Next
+                                                </button>
+                                        </div>
+                                        <div class="text-sm text-gray-500">
+                                                Page <span x-text="page"></span> (Showing
+                                                <span x-text="users.length"></span> of many)
+                                        </div>
+                                </div>
+                        </template>
+                </div>
+        </main>
+
+        <script>
+                document.addEventListener('alpine:init', () => {
+                        Alpine.data('adminPurchases', () => ({
+                                users: [],
+                                loading: false,
+                                error: null,
+                                page: 1,
+                                limit: 20,
+                                hasNoMore: false,
+
+                                init() {
+                                        this.loadUsers();
+                                },
+
+                                async loadUsers() {
+                                        this.loading = true;
+                                        this.error = null;
+                                        try {
+                                                const res = await fetch(
+                                                        `/api/purchases/users?page=${this.page}&limit=${this.limit}`
+                                                );
+                                                if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
+                                                const data = await res.json();
+                                                this.limit = data.limit || 20;
+                                                this.users = (data.users || []).map((u) => ({
+                                                        ...u,
+                                                        expanded: false,
+                                                        loading: false,
+                                                        error: null,
+                                                        purchases: null,
+                                                        showRaw: false,
+                                                        purchaseCount: u.purchases
+                                                                ? u.purchases.length
+                                                                : u.purchaseCount || 0, // Fallback if API provides count
+                                                }));
+                                                this.hasNoMore = this.users.length < this.limit;
+                                        } catch (err) {
+                                                console.error(err);
+                                                this.error =
+                                                        'Failed to load users. Please check your connection or API.';
+                                                this.users = [];
+                                        } finally {
+                                                this.loading = false;
+                                        }
+                                },
+
+                                async toggleUser(u) {
+                                        u.expanded = !u.expanded;
+                                        if (!u.expanded || u.purchases !== null) return;
+                                        await this.loadUserPurchases(u);
+                                },
+
+                                async reloadUserPurchases(u) {
+                                        u.purchases = null;
+                                        u.error = null;
+                                        await this.loadUserPurchases(u);
+                                },
+
+                                async loadUserPurchases(u) {
+                                        u.loading = true;
+                                        u.error = null;
+                                        try {
+                                                const res = await fetch(
+                                                        `/api/purchases/user?id=${encodeURIComponent(u.userID)}`
+                                                );
+                                                if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
+                                                const data = await res.json();
+                                                u.purchases = data.purchases || [];
+                                                u.purchaseCount = u.purchases.length;
+                                        } catch (err) {
+                                                console.error(err);
+                                                u.error = 'Failed to load purchases. Please check the API.';
+                                                u.purchases = [];
+                                        } finally {
+                                                u.loading = false;
+                                        }
+                                },
+
+                                formatDate(d) {
+                                        if (!d) return '-';
+                                        try {
+                                                return new Intl.DateTimeFormat('en-US', {
+                                                        dateStyle: 'medium',
+                                                        timeStyle: 'short',
+                                                }).format(new Date(d));
+                                        } catch (e) {
+                                                return d;
+                                        }
+                                },
+
+                                async prevPage() {
+                                        if (this.page <= 1) return;
+                                        this.page--;
+                                        await this.loadUsers();
+                                },
+
+                                async nextPage() {
+                                        if (this.hasNoMore) return;
+                                        this.page++;
+                                        await this.loadUsers();
+                                },
+                        }));
+                });
+        </script>
+
+        {{> footer }}
+</div>

@@ -1,9 +1,9 @@
 package models
 
 import (
+	"github.com/stripe/stripe-go/v82"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"time"
-	"github.com/stripe/stripe-go/v82"
 )
 
 // Product represents an item for sale.

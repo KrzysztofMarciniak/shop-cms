@@ -10,10 +10,11 @@ import (
 	"backend/src/internal/management/cart"
 	"backend/src/internal/management/permissions"
 	"backend/src/internal/management/product"
+	"backend/src/internal/management/purchase"
 	"backend/src/internal/management/role"
-	"backend/src/internal/management/user"
 	"backend/src/internal/management/stripe_keys"
 	"backend/src/internal/management/stripe_webhook"
+	"backend/src/internal/management/user"
 	"backend/src/internal/middleware"
 	"backend/src/internal/register"
 	"backend/src/internal/session"
@@ -52,6 +53,8 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/cart/toggle", cart.ToggleCartItemActive).Methods("PATCH")
 	protected.HandleFunc("/cart/clear", cart.ClearCart).Methods("DELETE")
 	protected.HandleFunc("/cart/history", cart.GetCartHistory).Methods("GET")
+	protected.HandleFunc("/cart/checkout", cart.CheckoutProducts)
+	router.HandleFunc("/cart/success", cart.CheckoutSuccessHandler)
 
 	protected.HandleFunc("/roles", role.GetAllRolesHandler).Methods("GET")
 	protected.HandleFunc("/roles/full", role.GetAllRolesWithPermissionsHandler).Methods("GET")
@@ -80,7 +83,6 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/products", product.DeleteProduct).Methods("DELETE")
 	protected.HandleFunc("/products/history", product.GetHistoryByID).Methods("GET")
 
-	// Stripe key management
 	protected.HandleFunc("/stripe/keys/public/add", stripe_keys.AddPublicKeyHandler).Methods("POST")
 	protected.HandleFunc("/stripe/keys/private/add", stripe_keys.AddPrivateKeyHandler).Methods("POST")
 	protected.HandleFunc("/stripe/keys/public/delete", stripe_keys.DeletePublicKeyHandler).Methods("POST")
@@ -91,12 +93,20 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/stripe/keys/private/deactivate", stripe_keys.DeactivatePrivateKeyHandler).Methods("POST")
 	protected.HandleFunc("/stripe/keys", stripe_keys.ShowKeysHandler).Methods("GET")
 	protected.HandleFunc("/stripe/keys/public", stripe_keys.GetActivePublicKeyHandler).Methods("GET")
-	// Stripe webhook management
+
 	protected.HandleFunc("/stripe/webhook/add", stripe_webhook.AddWebhookHandler).Methods("POST")
 	protected.HandleFunc("/stripe/webhook/activate", stripe_webhook.ActivateWebhookHandler).Methods("POST")
 	protected.HandleFunc("/stripe/webhook/list", stripe_webhook.ListWebhooksHandler).Methods("GET")
+	protected.HandleFunc("/stripe/webhook", cart.StripeWebhook)
 
+	// User: list own purchases
+	protected.HandleFunc("/purchases/me", purchase.PaginatedUsersPurchasesHandler)
 
+	// Admin: list users with latest purchases
+	protected.HandleFunc("/purchases/users", purchase.PaginatedUsersWithPurchasesHandler)
+
+	// Admin: list purchases for a specific user
+	protected.HandleFunc("/purchases/user", purchase.PaginatedPurchasesHandler)
 
 	// Apply authentication middleware to protected routes
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)

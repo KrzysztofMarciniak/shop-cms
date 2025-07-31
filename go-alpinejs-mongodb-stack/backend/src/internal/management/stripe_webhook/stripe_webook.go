@@ -147,3 +147,10 @@ func ListWebhooksHandler(w http.ResponseWriter, r *http.Request) {
 
 	respond.JSON(w, http.StatusOK, resp)
 }
+func GetActiveWebhook() (string, error) {
+	webhooks, err := db.FindManyDecodedIn[models.STRIPE_WEBHOOK]("stripe_webhooks", bson.M{"is_active": true})
+	if err != nil || len(webhooks) == 0 {
+		return "", errors.New("no active webhook secret found")
+	}
+	return webhooks[0].Secret, nil
+}

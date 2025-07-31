@@ -2,9 +2,9 @@ package stripe_keys
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"time"
-	"errors"
 
 	"backend/src/internal/db"
 	"backend/src/internal/middleware"
@@ -325,7 +325,7 @@ func ShowKeysHandler(w http.ResponseWriter, r *http.Request) {
 
 func getNewestActivePrivateKey() (*models.STRIPE_KEYS, error) {
 	filter := bson.M{
-		"is_active":  true,
+		"is_active":   true,
 		"private_key": bson.M{"$ne": ""},
 	}
 	opts := options.Find().SetSort(bson.D{{Key: "created_at", Value: -1}}).SetLimit(1)
@@ -339,7 +339,7 @@ func getNewestActivePrivateKey() (*models.STRIPE_KEYS, error) {
 
 func getNewestActivePublicKey() (*models.STRIPE_KEYS, error) {
 	filter := bson.M{
-		"is_active": true,
+		"is_active":  true,
 		"public_key": bson.M{"$ne": ""},
 	}
 	opts := options.Find().SetSort(bson.D{{Key: "created_at", Value: -1}}).SetLimit(1)
@@ -352,7 +352,7 @@ func getNewestActivePublicKey() (*models.STRIPE_KEYS, error) {
 }
 
 // Returns the newest active private key string
-func GetActiveStripeKey() (string, error) {
+func GetActivePrivateStripeKey() (string, error) {
 	keyModel, err := getNewestActivePrivateKey()
 	if err != nil {
 		return "", err

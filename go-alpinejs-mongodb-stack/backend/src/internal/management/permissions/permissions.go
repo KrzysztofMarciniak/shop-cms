@@ -99,12 +99,12 @@ func UpdatePermissionHandler(w http.ResponseWriter, r *http.Request) {
 		respond.BadRequest(w, "invalid input")
 		return
 	}
-	
+
 	// Prepare update fields
 	updateFields := bson.M{
 		"description": req.Description,
 	}
-	
+
 	// If new_name is provided and different from current name, update it
 	if req.NewName != "" && req.NewName != req.Name {
 		// Check if new name already exists
@@ -117,10 +117,10 @@ func UpdatePermissionHandler(w http.ResponseWriter, r *http.Request) {
 			respond.BadRequest(w, "permission name already exists")
 			return
 		}
-		
+
 		// Update the name
 		updateFields["name"] = req.NewName
-		
+
 		// Update all roles that reference the old permission name
 		roleFilter := bson.M{"permissions": req.Name}
 		roleUpdate := bson.M{"$set": bson.M{"permissions.$": req.NewName}}
@@ -130,7 +130,7 @@ func UpdatePermissionHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	
+
 	update := bson.M{"$set": updateFields}
 	_, err := db.UpdateOneIn("permissions", bson.M{"name": req.Name}, update)
 	if err != nil {
