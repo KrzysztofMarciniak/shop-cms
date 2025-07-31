@@ -12,6 +12,7 @@ import (
 	"backend/src/internal/management/product"
 	"backend/src/internal/management/role"
 	"backend/src/internal/management/user"
+	"backend/src/internal/management/stripe"
 	"backend/src/internal/middleware"
 	"backend/src/internal/register"
 	"backend/src/internal/session"
@@ -77,6 +78,18 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/products", product.UpdateProduct).Methods("PATCH")
 	protected.HandleFunc("/products", product.DeleteProduct).Methods("DELETE")
 	protected.HandleFunc("/products/history", product.GetHistoryByID).Methods("GET")
+
+	// Stripe key management
+	protected.HandleFunc("/stripe/keys/public/add", stripe.AddPublicKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/private/add", stripe.AddPrivateKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/public/delete", stripe.DeletePublicKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/private/delete", stripe.DeletePrivateKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/public/activate", stripe.ActivatePublicKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/private/activate", stripe.ActivatePrivateKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/public/deactivate", stripe.DeactivatePublicKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/private/deactivate", stripe.DeactivatePrivateKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys", stripe.ShowKeysHandler).Methods("GET")
+
 
 	// Apply authentication middleware to protected routes
 	protectedHandler := middleware.IsUserLoggedInMiddleware(protected)

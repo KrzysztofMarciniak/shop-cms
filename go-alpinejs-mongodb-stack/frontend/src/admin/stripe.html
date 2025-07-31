@@ -1,0 +1,252 @@
+{{> head }} {{> header }}
+
+<div x-data="stripeKeys()" x-init="fetchKeys()" style="flex-grow: 1">
+        <!-- Header -->
+        <section style="padding: 2rem; text-align: center; background: #222; color: #fff">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem">Stripe Keys</h1>
+                <p>Manage Stripe public and private keys</p>
+        </section>
+
+        <!-- Main -->
+        <main style="max-width: 900px; margin: 2rem auto; background: #f9f9f9; border-radius: 8px; padding: 2rem">
+                <section>
+                        <div style="margin-bottom: 2rem">
+                                <h2 style="font-size: 1.5rem">Keys Management</h2>
+                                <p style="color: #555">View and manage your Stripe keys</p>
+                        </div>
+
+                        <!-- Controls -->
+                        <div
+                                style="
+                                        display: flex;
+                                        justify-content: space-between;
+                                        align-items: center;
+                                        margin-bottom: 1rem;
+                                "
+                        >
+                                <h3 style="font-size: 1.1rem">Current Keys</h3>
+                                <button @click="fetchKeys()">Refresh</button>
+                        </div>
+
+                        <!-- Empty State -->
+                        <template x-if="keys.length === 0">
+                                <div style="padding: 1rem; border: 1px solid #ccc; border-radius: 5px">
+                                        No keys found.
+                                </div>
+                        </template>
+
+                        <!-- Keys Grid -->
+                        <div
+                                style="
+                                        display: grid;
+                                        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                                        gap: 1rem;
+                                "
+                                x-show="keys.length > 0"
+                        >
+                                <template x-for="(k, idx) in keys" :key="k.id || idx">
+                                        <div style="border: 1px solid #ccc; border-radius: 5px; padding: 1rem">
+                                                <div
+                                                        style="
+                                                                display: flex;
+                                                                justify-content: space-between;
+                                                                align-items: center;
+                                                                margin-bottom: 0.5rem;
+                                                        "
+                                                >
+                                                        <div>
+                                                                <div
+                                                                        style="font-weight: bold"
+                                                                        x-text="capitalize(k.type) + ' Key'"
+                                                                ></div>
+                                                                <div
+                                                                        style="font-size: 0.8rem; color: #666"
+                                                                        x-text="'ID: ' + k.id"
+                                                                ></div>
+                                                        </div>
+                                                        <div>
+                                                                <span
+                                                                        x-text="k.isActive ? 'Active' : 'Inactive'"
+                                                                        :style="k.isActive ? 'color:green;font-weight:bold;' : 'color:red;font-weight:bold;'"
+                                                                ></span>
+                                                        </div>
+                                                </div>
+
+                                                <div
+                                                        style="
+                                                                font-family: monospace;
+                                                                font-size: 0.9rem;
+                                                                word-break: break-all;
+                                                        "
+                                                        x-text="k.key"
+                                                ></div>
+
+                                                <div
+                                                        style="
+                                                                margin-top: 0.5rem;
+                                                                display: flex;
+                                                                gap: 0.5rem;
+                                                                flex-wrap: wrap;
+                                                        "
+                                                >
+                                                        <button @click="copyKey(k.key)">Copy</button>
+                                                        <button x-show="!k.isActive" @click="activateKey(k.id, k.type)">
+                                                                Activate
+                                                        </button>
+                                                        <button
+                                                                x-show="k.isActive"
+                                                                @click="deactivateKey(k.id, k.type)"
+                                                        >
+                                                                Deactivate
+                                                        </button>
+                                                        <button style="color: red" @click="deleteKey(k.id, k.type)">
+                                                                Delete
+                                                        </button>
+                                                </div>
+                                        </div>
+                                </template>
+                        </div>
+
+                        <!-- Add Key Form -->
+                        <div style="margin-top: 2rem; padding: 1rem; border: 1px solid #ccc; border-radius: 5px">
+                                <form @submit.prevent="addKey()">
+                                        <h4 style="margin-bottom: 1rem">Add Key</h4>
+
+                                        <div style="margin-bottom: 1rem">
+                                                <label>Key Type</label><br />
+                                                <select x-model="newKeyType" required>
+                                                        <option value="public">Public Key</option>
+                                                        <option value="private">Private Key</option>
+                                                </select>
+                                        </div>
+
+                                        <div style="margin-bottom: 1rem">
+                                                <label>Key Value</label><br />
+                                                <input
+                                                        type="text"
+                                                        x-model="newKeyValue"
+                                                        required
+                                                        placeholder="Enter key"
+                                                        style="width: 100%"
+                                                />
+                                        </div>
+
+                                        <button type="submit">Add Key</button>
+                                </form>
+                        </div>
+                </section>
+        </main>
+</div>
+
+<script>
+        function stripeKeys() {
+                const BASE = '/api/stripe/keys';
+                return {
+                        keys: [],
+                        newKeyValue: '',
+                        newKeyType: 'public',
+
+                        async fetchKeys() {
+                                try {
+                                        const res = await fetch(BASE, { credentials: 'same-origin' });
+                                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                                        const data = await res.json();
+                                        this.keys = Array.isArray(data) ? data : [];
+                                } catch (err) {
+                                        showNotification('Failed to load keys: ' + err.message, 'error');
+                                        this.keys = [];
+                                }
+                        },
+
+                        async addKey() {
+                                if (!this.newKeyValue.trim()) return showNotification('Key required', 'error');
+                                try {
+                                        const res = await fetch(`${BASE}/${this.newKeyType}/add`, {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                credentials: 'same-origin',
+                                                body: JSON.stringify({ key: this.newKeyValue }),
+                                        });
+                                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                                        showNotification('Key added', 'success');
+                                        this.newKeyValue = '';
+                                        this.fetchKeys();
+                                } catch (err) {
+                                        showNotification('Add key failed: ' + err.message, 'error');
+                                }
+                        },
+
+                        async activateKey(id, type) {
+                                if (!id || !type) return;
+                                try {
+                                        const res = await fetch(`${BASE}/${type}/activate`, {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                credentials: 'same-origin',
+                                                body: JSON.stringify({ id }),
+                                        });
+                                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                                        showNotification('Activated key', 'success');
+                                        this.fetchKeys();
+                                } catch (err) {
+                                        showNotification('Activate failed: ' + err.message, 'error');
+                                }
+                        },
+
+                        async deactivateKey(id, type) {
+                                if (!id || !type) return;
+                                try {
+                                        const res = await fetch(`${BASE}/${type}/deactivate`, {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                credentials: 'same-origin',
+                                                body: JSON.stringify({ id }),
+                                        });
+                                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                                        showNotification('Deactivated key', 'success');
+                                        this.fetchKeys();
+                                } catch (err) {
+                                        showNotification('Deactivate failed: ' + err.message, 'error');
+                                }
+                        },
+
+                        async deleteKey(id, type) {
+                                if (!id || !type) return;
+                                if (!confirm('Delete this key?')) return;
+                                try {
+                                        const res = await fetch(`${BASE}/${type}/delete`, {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                credentials: 'same-origin',
+                                                body: JSON.stringify({ id }),
+                                        });
+                                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                                        showNotification('Key deleted', 'success');
+                                        this.fetchKeys();
+                                } catch (err) {
+                                        showNotification('Delete failed: ' + err.message, 'error');
+                                }
+                        },
+
+                        async copyKey(val) {
+                                try {
+                                        await navigator.clipboard.writeText(val);
+                                        showNotification('Key copied', 'success');
+                                } catch {
+                                        showNotification('Copy failed', 'error');
+                                }
+                        },
+
+                        capitalize(s) {
+                                return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+                        },
+                };
+        }
+
+        function showNotification(msg, type) {
+                console.log(`[${type}] ${msg}`);
+                alert(msg);
+        }
+</script>
+
+{{> footer }}
