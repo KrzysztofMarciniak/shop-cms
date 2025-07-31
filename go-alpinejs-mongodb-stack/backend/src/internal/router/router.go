@@ -90,7 +90,7 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/stripe/keys/public/deactivate", stripe_keys.DeactivatePublicKeyHandler).Methods("POST")
 	protected.HandleFunc("/stripe/keys/private/deactivate", stripe_keys.DeactivatePrivateKeyHandler).Methods("POST")
 	protected.HandleFunc("/stripe/keys", stripe_keys.ShowKeysHandler).Methods("GET")
-	protected.HandleFunc("/stripe/keys/public", stripe_keys.ShowKeysHandler).Methods("GET")
+	protected.HandleFunc("/stripe/keys/public", stripe_keys.GetActivePublicKeyHandler).Methods("GET")
 	// Stripe webhook management
 	protected.HandleFunc("/stripe/webhook/add", stripe_webhook.AddWebhookHandler).Methods("POST")
 	protected.HandleFunc("/stripe/webhook/activate", stripe_webhook.ActivateWebhookHandler).Methods("POST")
