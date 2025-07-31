@@ -1,42 +1,30 @@
-############################################
-# Stage 1 — Build Frontend Using Node
-############################################
-FROM node:alpine AS frontend-build
+FROM node:20-alpine AS frontend-build
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+RUN npm install --legacy-peer-deps
 
 COPY . .
-RUN npm run build
+RUN npm run build -- --outDir /app/dist
 
-############################################
-# Stage 2 — Production Server with NGINX and ModSecurity
-############################################
-FROM debian AS production
 
-USER root
+FROM debian:stable-slim
 
-# Install NGINX with ModSecurity and headers-more
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         nginx \
         libnginx-mod-http-modsecurity \
         libnginx-mod-http-headers-more-filter \
         modsecurity-crs \
-        curl \
         ca-certificates && \
     rm -rf /var/lib/apt/lists/*
 
-# Add ModSecurity configuration
+RUN ln -s /usr/share/modsecurity-crs /etc/modsecurity/crs || true
+
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/modsec.conf /etc/modsecurity/modsecurity.conf
 
-# Add NGINX configuration
-COPY nginx/nginx.conf /etc/nginx/nginx.conf
-
-# Copy built frontend assets
-COPY --from=frontend-build /app/dist /usr/share/nginx/html
+COPY --from=frontend-build /app/dist/ /usr/share/nginx/html/
 
 EXPOSE 80
-
 CMD ["nginx", "-g", "daemon off;"]

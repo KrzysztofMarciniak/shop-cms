@@ -7,13 +7,17 @@ services:
       - ./backend:/src
       - goapi_logs:/var/log/goapi/
     environment:
+      - CACHE_SIZE=200
       - MONGO_URI=mongodb://mongo:27017/appdb
+      - ADMIN_PASSWORD=adminpassword
+      - ADMIN_MAIL=admin@admin.com
+      - DB_NAME=appdb
     networks:
       - internal-backend
       - monitoring
     expose:
-      - "8080"   # internal only API port
-      - "9091"   # metrics endpoint
+      - "8080"
+      - "9091"
 
   nginx:
     container_name: nginx
@@ -22,7 +26,6 @@ services:
       dockerfile: ./Dockerfile.prod
     ports:
       - "80:80"
-      - "443:443"
     depends_on:
       - api
     networks:
@@ -31,7 +34,6 @@ services:
       - monitoring
     volumes:
       - nginx_logs:/var/log/nginx/
-
 
   mongo:
     image: mongo
@@ -48,7 +50,7 @@ services:
       - monitoring
     expose:
       - "9090"
-      
+
   nginx-exporter:
     image: nginx/nginx-prometheus-exporter
     depends_on:
@@ -56,14 +58,14 @@ services:
     networks:
       - monitoring
     expose:
-      - "9113"      
+      - "9113"
     command:
       - "-nginx.scrape-uri=http://nginx:80/nginx_status"
-  
+
   grafana:
     image: grafana/grafana:latest
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin # <--- CHANGE THIS
+      - GF_SECURITY_ADMIN_PASSWORD=admin
     ports:
       - "3000:3000"
     volumes:
@@ -91,7 +93,7 @@ services:
     image: grafana/promtail
     volumes:
       - nginx_logs:/var/log/nginx/:ro
-      - promtail_positions:/tmp/promtail   
+      - promtail_positions:/tmp/promtail
       - goapi_logs:/var/log/goapi/:ro
       - ./monitoring/promtail-config.yaml:/etc/promtail/promtail-config.yaml:ro
     command: -config.file=/etc/promtail/promtail-config.yaml
