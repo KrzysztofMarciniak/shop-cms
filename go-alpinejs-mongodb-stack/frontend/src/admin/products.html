@@ -1,9 +1,9 @@
 {{> head }} {{> header }}
 
 <div class="flex-grow" x-data="productsApp()" x-init="loadBasic()">
-        <section class="py-16 w-full bg-primary-blue">
+        <section class="py-16 w-full theme-bg-main">
                 <div class="max-w-7xl mx-auto px-4">
-                        <div class="text-center text-white">
+                        <div class="text-center theme-text-bg">
                                 <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Products API</h1>
                                 <p class="text-xl font-light leading-relaxed opacity-90">View & manage products</p>
                         </div>
@@ -14,16 +14,16 @@
         <main class="max-w-6xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10">
                 <!-- Products Management Section -->
                 <section class="p-8">
-                        <div class="bg-white rounded-lg shadow-md">
+                        <div class="theme-bg rounded-lg shadow-md">
                                 <!-- Header -->
-                                <div class="border-b border-gray-200 px-8 pt-8 pb-6">
+                                <div class="border-b theme-border px-8 pt-8 pb-6">
                                         <div class="mb-8">
                                                 <h2
-                                                        class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4"
+                                                        class="text-3xl font-bold theme-text border-b theme-border pb-4"
                                                 >
                                                         Product Management
                                                 </h2>
-                                                <p class="text-gray-600 mt-2">
+                                                <p class="theme-text-sub mt-2">
                                                         View, edit, and manage your product inventory
                                                 </p>
                                         </div>
@@ -33,11 +33,11 @@
                                 <div class="p-8">
                                         <!-- Product List Header -->
                                         <div class="mb-6 flex items-center justify-between">
-                                                <h3 class="text-lg font-semibold text-gray-900">Product List</h3>
-                                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                                <h3 class="text-lg font-semibold theme-text">Product List</h3>
+                                                <div class="flex items-center space-x-2 text-sm theme-text-sub">
                                                         <span>Page</span>
                                                         <span
-                                                                class="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-blue-100 text-blue-800"
+                                                                class="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium theme-bg-main theme-text-bg"
                                                                 x-text="page"
                                                         ></span>
                                                         <span>of</span>
@@ -49,16 +49,16 @@
                                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                                                 <template x-for="p in list" :key="p.ID">
                                                         <div
-                                                                class="bg-gray-50 rounded-lg p-4 border border-gray-200 hover:bg-gray-100 hover:border-gray-300 transition-all duration-200 cursor-pointer"
+                                                                class="theme-bg-sub-alt rounded-lg p-4 border theme-border hover:theme-bg-sub hover:theme-border-main transition-all duration-200 cursor-pointer"
                                                                 @click="viewProduct(p.ID)"
                                                         >
                                                                 <div class="flex items-start justify-between mb-3">
                                                                         <div class="flex items-center space-x-3">
                                                                                 <div
-                                                                                        class="w-10 h-10 bg-gradient-to-br from-green-500 to-blue-600 rounded-lg flex items-center justify-center"
+                                                                                        class="w-10 h-10 theme-bg-main rounded-lg flex items-center justify-center"
                                                                                 >
                                                                                         <svg
-                                                                                                class="w-5 h-5 text-white"
+                                                                                                class="w-5 h-5 theme-text-bg"
                                                                                                 fill="none"
                                                                                                 stroke="currentColor"
                                                                                                 viewBox="0 0 24 24"
@@ -73,11 +73,11 @@
                                                                                 </div>
                                                                                 <div>
                                                                                         <h4
-                                                                                                class="text-base font-semibold text-gray-900 hover:text-blue-700 transition-colors"
+                                                                                                class="text-base font-semibold theme-text hover:theme-text-main transition-colors"
                                                                                                 x-text="p.Name"
                                                                                         ></h4>
                                                                                         <p
-                                                                                                class="text-sm text-gray-600"
+                                                                                                class="text-sm theme-text-sub"
                                                                                                 x-text="p.Category"
                                                                                         ></p>
                                                                                 </div>
@@ -85,16 +85,16 @@
                                                                 </div>
                                                                 <div class="flex items-center justify-between">
                                                                         <span
-                                                                                class="text-lg font-bold text-gray-900"
+                                                                                class="text-lg font-bold theme-text"
                                                                                 x-text="`$${p.Price.toFixed(2)}`"
                                                                         ></span>
                                                                         <div class="flex items-center space-x-2">
-                                                                                <span class="text-sm text-gray-600"
+                                                                                <span class="text-sm theme-text-sub"
                                                                                         >Stock:</span
                                                                                 >
                                                                                 <span
                                                                                         class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"
-                                                                                        :class="p.InStock > 10 ? 'bg-green-100 text-green-800' : p.InStock > 0 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'"
+                                                                                        :class="p.InStock > 10 ? 'theme-bg-success theme-text-success' : p.InStock > 0 ? 'theme-bg-sub theme-text' : 'theme-bg-error theme-text-error'"
                                                                                         x-text="p.InStock"
                                                                                 ></span>
                                                                         </div>
@@ -105,12 +105,12 @@
 
                                         <!-- Pagination -->
                                         <div
-                                                class="flex items-center justify-between bg-gray-50 px-6 py-4 border-t border-gray-200 rounded-b-lg"
+                                                class="flex items-center justify-between theme-bg-sub-alt px-6 py-4 border-t theme-border rounded-b-lg"
                                         >
                                                 <div class="flex items-center space-x-2">
-                                                        <span class="text-sm text-gray-700">Page</span>
+                                                        <span class="text-sm theme-text">Page</span>
                                                         <span
-                                                                class="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-blue-100 text-blue-800"
+                                                                class="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium theme-bg-main theme-text-bg"
                                                                 x-text="page"
                                                         ></span>
                                                 </div>
@@ -118,7 +118,7 @@
                                                         <button
                                                                 @click="page > 1 && (page--, loadBasic())"
                                                                 :disabled="page <= 1"
-                                                                class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150"
+                                                                class="inline-flex items-center px-4 py-2 text-sm font-medium theme-text theme-bg border theme-border rounded-md hover:theme-bg-sub disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150"
                                                         >
                                                                 <svg
                                                                         class="w-4 h-4 mr-2"
@@ -138,7 +138,7 @@
                                                         <button
                                                                 @click="page < totalPages && (page++, loadBasic())"
                                                                 :disabled="page >= totalPages"
-                                                                class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150"
+                                                                class="inline-flex items-center px-4 py-2 text-sm font-medium theme-text theme-bg border theme-border rounded-md hover:theme-bg-sub disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150"
                                                         >
                                                                 Next
                                                                 <svg
@@ -164,23 +164,23 @@
                 <!-- Product Details Modal -->
                 <template x-if="selected">
                         <section class="p-8">
-                                <div class="bg-white rounded-lg shadow-md">
+                                <div class="theme-bg rounded-lg shadow-md">
                                         <!-- Product Details Header -->
-                                        <div class="border-b border-gray-200 px-8 pt-8 pb-6">
+                                        <div class="border-b theme-border px-8 pt-8 pb-6">
                                                 <div class="flex items-center justify-between">
                                                         <div>
                                                                 <h2
-                                                                        class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4"
+                                                                        class="text-3xl font-bold theme-text border-b theme-border pb-4"
                                                                 >
                                                                         Product Details
                                                                 </h2>
-                                                                <p class="text-gray-600 mt-2">
+                                                                <p class="theme-text-sub mt-2">
                                                                         Edit product information and view change history
                                                                 </p>
                                                         </div>
                                                         <button
                                                                 @click="selected = null; selectedHistory = []"
-                                                                class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                                                                class="p-2 theme-text-sub hover:theme-text hover:theme-bg-sub rounded-lg transition-colors"
                                                         >
                                                                 <svg
                                                                         class="w-6 h-6"
@@ -202,21 +202,21 @@
                                         <div class="p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
                                                 <!-- Product Edit Form -->
                                                 <div>
-                                                        <h3 class="text-lg font-semibold text-gray-900 mb-6">
+                                                        <h3 class="text-lg font-semibold theme-text mb-6">
                                                                 Edit Product
                                                         </h3>
 
                                                         <!-- Product JSON Preview -->
                                                         <div
-                                                                class="mb-6 bg-gray-50 rounded-lg p-4 border-l-4 border-blue-400"
+                                                                class="mb-6 theme-bg-sub-alt rounded-lg p-4 border-l-4 theme-border-main"
                                                         >
                                                                 <h4
-                                                                        class="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2"
+                                                                        class="text-sm font-semibold theme-text uppercase tracking-wide mb-2"
                                                                 >
                                                                         Product Data
                                                                 </h4>
                                                                 <pre
-                                                                        class="bg-gray-100 p-4 rounded text-xs overflow-auto max-h-32 text-gray-700"
+                                                                        class="theme-bg-sub p-4 rounded text-xs overflow-auto max-h-32 theme-text"
                                                                         x-text="JSON.stringify(selected, null, 2)"
                                                                 ></pre>
                                                         </div>
@@ -225,26 +225,26 @@
                                                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                                         <div>
                                                                                 <label
-                                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                                         >Product Name</label
                                                                                 >
                                                                                 <input
                                                                                         type="text"
                                                                                         x-model="selected.Name"
-                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                                         placeholder="Enter product name"
                                                                                         required
                                                                                 />
                                                                         </div>
                                                                         <div>
                                                                                 <label
-                                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                                         >Category</label
                                                                                 >
                                                                                 <input
                                                                                         type="text"
                                                                                         x-model="selected.Category"
-                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                                         placeholder="Enter category"
                                                                                 />
                                                                         </div>
@@ -252,13 +252,13 @@
 
                                                                 <div>
                                                                         <label
-                                                                                class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                class="block text-sm font-semibold theme-text mb-2"
                                                                                 >Description</label
                                                                         >
                                                                         <textarea
                                                                                 x-model="selected.Description"
                                                                                 rows="3"
-                                                                                class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                                 placeholder="Enter product description"
                                                                         ></textarea>
                                                                 </div>
@@ -266,39 +266,39 @@
                                                                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                                                                         <div>
                                                                                 <label
-                                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                                         >Price</label
                                                                                 >
                                                                                 <input
                                                                                         type="number"
                                                                                         step="0.01"
                                                                                         x-model.number="selected.Price"
-                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                                         placeholder="0.00"
                                                                                         required
                                                                                 />
                                                                         </div>
                                                                         <div>
                                                                                 <label
-                                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                                         >Currency</label
                                                                                 >
                                                                                 <input
                                                                                         type="text"
                                                                                         x-model="selected.Currency"
-                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                                         placeholder="usd / eur / pln"
                                                                                 />
                                                                         </div>
                                                                         <div>
                                                                                 <label
-                                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                                         >Stock</label
                                                                                 >
                                                                                 <input
                                                                                         type="number"
                                                                                         x-model.number="selected.InStock"
-                                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                                         placeholder="0"
                                                                                         required
                                                                                 />
@@ -310,10 +310,10 @@
                                                                                 <input
                                                                                         type="checkbox"
                                                                                         x-model="selected.Active"
-                                                                                        class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                                                                        class="w-4 h-4 theme-text-main theme-border rounded focus:ring-main focus:ring-2"
                                                                                 />
                                                                                 <span
-                                                                                        class="text-sm font-medium text-gray-700"
+                                                                                        class="text-sm font-medium theme-text"
                                                                                         >Active Product</span
                                                                                 >
                                                                         </label>
@@ -323,47 +323,37 @@
                                                                         <button
                                                                                 type="button"
                                                                                 @click="deleteProduct"
-                                                                                class="px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200"
+                                                                                class="px-6 py-3 theme-bg-error theme-text-bg font-semibold rounded-lg hover:theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main transition-colors duration-200"
                                                                         >
                                                                                 Delete Product
                                                                         </button>
                                                                         <button
                                                                                 type="submit"
-                                                                                class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200"
+                                                                                class="px-8 py-3 theme-bg-main theme-text-bg font-semibold rounded-lg hover:theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main transition-colors duration-200"
                                                                         >
                                                                                 Update Product
                                                                         </button>
                                                                 </div>
                                                         </form>
 
-                                                        <!-- Messages -->
-                                                        <template x-if="message">
-                                                                <div class="mt-6">
-                                                                        <div
-                                                                                class="p-4 rounded-lg border"
-                                                                                :class="messageType === 'error' ? 'bg-red-50 border-red-200 text-red-800' : 'bg-green-50 border-green-200 text-green-800'"
-                                                                                x-text="message"
-                                                                        ></div>
-                                                                </div>
-                                                        </template>
                                                 </div>
 
                                                 <!-- Change History -->
                                                 <div>
-                                                        <h3 class="text-lg font-semibold text-gray-900 mb-6">
+                                                        <h3 class="text-lg font-semibold theme-text mb-6">
                                                                 Change History
                                                         </h3>
                                                         <div
-                                                                class="bg-gray-50 rounded-lg border border-gray-200 max-h-[600px] overflow-hidden"
+                                                                class="theme-bg-sub-alt rounded-lg border theme-border max-h-[600px] overflow-hidden"
                                                         >
                                                                 <div class="max-h-[600px] overflow-y-auto p-6">
                                                                         <template x-if="selectedHistory.length === 0">
                                                                                 <div class="text-center py-12">
                                                                                         <div
-                                                                                                class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                                                                                                class="w-16 h-16 theme-bg-sub rounded-full flex items-center justify-center mx-auto mb-4"
                                                                                         >
                                                                                                 <svg
-                                                                                                        class="w-8 h-8 text-gray-400"
+                                                                                                        class="w-8 h-8 theme-text-sub"
                                                                                                         fill="none"
                                                                                                         stroke="currentColor"
                                                                                                         viewBox="0 0 24 24"
@@ -377,11 +367,11 @@
                                                                                                 </svg>
                                                                                         </div>
                                                                                         <h4
-                                                                                                class="text-lg font-semibold text-gray-900 mb-2"
+                                                                                                class="text-lg font-semibold theme-text mb-2"
                                                                                         >
                                                                                                 No History Found
                                                                                         </h4>
-                                                                                        <p class="text-gray-600">
+                                                                                        <p class="theme-text-sub">
                                                                                                 No changes have been
                                                                                                 recorded for this
                                                                                                 product yet.
@@ -393,7 +383,7 @@
                                                                                 :key="h.ID"
                                                                         >
                                                                                 <div
-                                                                                        class="bg-white rounded-lg p-4 border border-gray-200 mb-4 border-l-4 border-l-blue-400"
+                                                                                        class="theme-bg rounded-lg p-4 border theme-border mb-4 border-l-4 theme-border-main"
                                                                                 >
                                                                                         <div
                                                                                                 class="flex items-start justify-between mb-3"
@@ -402,10 +392,10 @@
                                                                                                         class="flex items-center space-x-3"
                                                                                                 >
                                                                                                         <div
-                                                                                                                class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center"
+                                                                                                                class="w-8 h-8 theme-bg-main rounded-full flex items-center justify-center"
                                                                                                         >
                                                                                                                 <svg
-                                                                                                                        class="w-4 h-4 text-blue-600"
+                                                                                                                        class="w-4 h-4 theme-text-bg"
                                                                                                                         fill="none"
                                                                                                                         stroke="currentColor"
                                                                                                                         viewBox="0 0 24 24"
@@ -420,11 +410,11 @@
                                                                                                         </div>
                                                                                                         <div>
                                                                                                                 <h4
-                                                                                                                        class="font-semibold text-gray-900"
+                                                                                                                        class="font-semibold theme-text"
                                                                                                                         x-text="h.Field"
                                                                                                                 ></h4>
                                                                                                                 <p
-                                                                                                                        class="text-sm text-gray-500"
+                                                                                                                        class="text-sm theme-text-sub"
                                                                                                                 >
                                                                                                                         Field
                                                                                                                         Updated
@@ -432,7 +422,7 @@
                                                                                                         </div>
                                                                                                 </div>
                                                                                                 <div
-                                                                                                        class="text-right text-sm text-gray-500"
+                                                                                                        class="text-right text-sm theme-text-sub"
                                                                                                 >
                                                                                                         <div
                                                                                                                 class="font-medium"
@@ -444,7 +434,7 @@
                                                                                                 </div>
                                                                                         </div>
                                                                                         <div
-                                                                                                class="text-sm text-gray-600 space-y-2 ml-11"
+                                                                                                class="text-sm theme-text space-y-2 ml-11"
                                                                                         >
                                                                                                 <div
                                                                                                         class="flex items-start space-x-2"
@@ -454,7 +444,7 @@
                                                                                                                 >From:</span
                                                                                                         >
                                                                                                         <span
-                                                                                                                class="line-through text-red-600 break-all"
+                                                                                                                class="line-through theme-text-error break-all"
                                                                                                                 x-text="h.OldValue || 'N/A'"
                                                                                                         ></span>
                                                                                                 </div>
@@ -466,7 +456,7 @@
                                                                                                                 >To:</span
                                                                                                         >
                                                                                                         <span
-                                                                                                                class="text-green-600 font-medium break-all"
+                                                                                                                class="theme-text-success font-medium break-all"
                                                                                                                 x-text="h.NewValue || 'N/A'"
                                                                                                         ></span>
                                                                                                 </div>
@@ -478,7 +468,7 @@
                                                                                                                 >By:</span
                                                                                                         >
                                                                                                         <span
-                                                                                                                class="text-gray-900"
+                                                                                                                class="theme-text"
                                                                                                                 x-text="h.ChangedBy"
                                                                                                         ></span>
                                                                                                 </div>
@@ -495,16 +485,16 @@
 
                 <!-- Add New Product Section -->
                 <section class="p-8">
-                        <div class="bg-white rounded-lg shadow-md">
+                        <div class="theme-bg rounded-lg shadow-md">
                                 <!-- Add Product Header -->
-                                <div class="border-b border-gray-200 px-8 pt-8 pb-6">
+                                <div class="border-b theme-border px-8 pt-8 pb-6">
                                         <div>
                                                 <h2
-                                                        class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4"
+                                                        class="text-3xl font-bold theme-text border-b theme-border pb-4"
                                                 >
                                                         Add New Product
                                                 </h2>
-                                                <p class="text-gray-600 mt-2">Create a new product in your inventory</p>
+                                                <p class="theme-text-sub mt-2">Create a new product in your inventory</p>
                                         </div>
                                 </div>
 
@@ -513,26 +503,26 @@
                                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                         <div>
                                                                 <label
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                         >SKU</label
                                                                 >
                                                                 <input
                                                                         type="text"
                                                                         x-model="newProduct.SKU"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         placeholder="Enter product SKU"
                                                                         required
                                                                 />
                                                         </div>
                                                         <div>
                                                                 <label
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                         >Product Name</label
                                                                 >
                                                                 <input
                                                                         type="text"
                                                                         x-model="newProduct.Name"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         placeholder="Enter product name"
                                                                         required
                                                                 />
@@ -554,25 +544,25 @@
                                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                         <div>
                                                                 <label
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                         >Category</label
                                                                 >
                                                                 <input
                                                                         type="text"
                                                                         x-model="newProduct.Category"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         placeholder="Enter category"
                                                                 />
                                                         </div>
                                                         <div>
                                                                 <label
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                         >Stock Quantity</label
                                                                 >
                                                                 <input
                                                                         type="number"
                                                                         x-model.number="newProduct.InStock"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         placeholder="Enter stock quantity"
                                                                         required
                                                                 />
@@ -582,21 +572,21 @@
                                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                         <div>
                                                                 <label
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                         >Price</label
                                                                 >
                                                                 <input
                                                                         type="number"
                                                                         step="0.01"
                                                                         x-model.number="newProduct.Price"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         placeholder="0.00"
                                                                         required
                                                                 />
                                                         </div>
                                                         <div>
                                                                 <label
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="block text-sm font-semibold theme-text mb-2"
                                                                         >Currency</label
                                                                 >
                                                                 <a href="https://docs.stripe.com/currencies">
@@ -605,8 +595,8 @@
                                                                 <input
                                                                         type="text"
                                                                         x-model="newProduct.Currency"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-400"
-                                                                        placeholder="usd / eur / pln"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
+                                                                        placeholder="usd (default if empty)"
                                                                 />
                                                         </div>
                                                 </div>
@@ -616,9 +606,9 @@
                                                                 <input
                                                                         type="checkbox"
                                                                         x-model="newProduct.Active"
-                                                                        class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                                                        class="w-4 h-4 theme-text-main theme-border rounded focus:ring-main focus:ring-2"
                                                                 />
-                                                                <span class="text-sm font-medium text-gray-700"
+                                                                <span class="text-sm font-medium theme-text"
                                                                         >Active Product</span
                                                                 >
                                                         </label>
@@ -627,7 +617,7 @@
                                                 <div class="flex justify-end pt-6">
                                                         <button
                                                                 type="submit"
-                                                                class="px-8 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200 flex items-center space-x-2"
+                                                                class="px-8 py-3 theme-bg-success theme-text-bg font-semibold rounded-lg hover:theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main transition-colors duration-200 flex items-center space-x-2"
                                                         >
                                                                 <svg
                                                                         class="w-5 h-5"
@@ -646,16 +636,6 @@
                                                         </button>
                                                 </div>
 
-                                                <!-- Add Product Messages -->
-                                                <template x-if="messageAdd">
-                                                        <div class="mt-6">
-                                                                <div
-                                                                        class="p-4 rounded-lg border"
-                                                                        :class="messageAddType === 'error' ? 'bg-red-50 border-red-200 text-red-800' : 'bg-green-50 border-green-200 text-green-800'"
-                                                                        x-text="messageAdd"
-                                                                ></div>
-                                                        </div>
-                                                </template>
                                         </form>
                                 </div>
                         </div>
@@ -669,8 +649,6 @@
                         list: [],
                         selected: null,
                         selectedHistory: [],
-                        message: '',
-                        messageType: '',
                         page: 1,
                         limit: 20,
                         total: 0,
@@ -684,13 +662,10 @@
                                 InStock: null,
                                 Active: true,
                         },
-                        messageAdd: '',
-                        messageAddType: '',
                         get totalPages() {
                                 return Math.ceil(this.total / this.limit) || 1;
                         },
                         async loadBasic() {
-                                this.message = '';
                                 try {
                                         const res = await fetch(`/api/products?page=${this.page}`);
                                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -700,13 +675,12 @@
                                         this.total = data.total || 0;
                                         this.selected = null;
                                 } catch (e) {
-                                        this.message = `Load failed: ${e.message}`;
-                                        this.messageType = 'error';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Failed to load products at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         async viewProduct(id) {
                                 if (!id) return;
-                                this.message = '';
                                 try {
                                         const [res1, res2] = await Promise.all([
                                                 fetch(`/api/products/view?id=${id}`),
@@ -716,13 +690,12 @@
                                         this.selected = await res1.json();
                                         this.selectedHistory = await res2.json();
                                 } catch (e) {
-                                        this.message = `View failed: ${e.message}`;
-                                        this.messageType = 'error';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Failed to load product details at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         async updateProduct() {
                                 if (!this.selected || !this.selected.SKU) return;
-                                this.message = '';
                                 try {
                                         const res = await fetch('/api/products', {
                                                 method: 'PATCH',
@@ -730,19 +703,19 @@
                                                 body: JSON.stringify(this.selected),
                                         });
                                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                        this.message = 'Updated successfully.';
-                                        this.messageType = 'success';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`✅ Product "${this.selected.Name}" updated successfully at ${currentTime}`, 'success', 5000);
                                         await this.loadBasic();
                                         this.selected = null;
                                         this.selectedHistory = [];
                                 } catch (e) {
-                                        this.message = `Update failed: ${e.message}`;
-                                        this.messageType = 'error';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.selected?.Name || 'Unknown product';
+                                        showNotificationWithFallback(`❌ Failed to update "${productName}" at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         async deleteProduct() {
                                 if (!this.selected || !this.selected.SKU) return;
-                                this.message = '';
                                 try {
                                         const res = await fetch('/api/products', {
                                                 method: 'DELETE',
@@ -750,32 +723,63 @@
                                                 body: JSON.stringify({ sku: this.selected.SKU }),
                                         });
                                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                        this.message = 'Deleted successfully.';
-                                        this.messageType = 'success';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.selected?.Name || 'Product';
+                                        showNotificationWithFallback(`🗑️ Product "${productName}" deleted successfully at ${currentTime}`, 'success', 5000);
                                         this.selected = null;
                                         this.selectedHistory = [];
                                         await this.loadBasic();
                                 } catch (e) {
-                                        this.message = `Delete failed: ${e.message}`;
-                                        this.messageType = 'error';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.selected?.Name || 'Unknown product';
+                                        showNotificationWithFallback(`❌ Failed to delete "${productName}" at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         async addProduct() {
-                                this.messageAdd = '';
+                                console.log('addProduct called!', this.newProduct);
                                 try {
+                                        // Validate required fields
+                                        if (!this.newProduct.SKU || !this.newProduct.Name || !this.newProduct.Price || !this.newProduct.InStock) {
+                                                window.showGlobalNotification('Please fill in all required fields (SKU, Name, Price, Stock)', 'error');
+                                                return;
+                                        }
+                                        
+                                        // Set default currency if empty
+                                        if (!this.newProduct.Currency || this.newProduct.Currency.trim() === '') {
+                                                this.newProduct.Currency = 'usd';
+                                        }
+                                        
+                                        console.log('Making API request...');
+                                        console.log('Request data:', JSON.stringify(this.newProduct, null, 2));
                                         const res = await fetch('/api/products', {
                                                 method: 'POST',
                                                 headers: { 'Content-Type': 'application/json' },
                                                 body: JSON.stringify(this.newProduct),
                                         });
-                                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                        this.messageAdd = 'Product added successfully.';
-                                        this.messageAddType = 'success';
+                                        console.log('API response:', res);
+                                        
+                                        if (!res.ok) {
+                                                let errorText;
+                                                try {
+                                                        const errorJson = await res.json();
+                                                        errorText = errorJson.message || errorJson.error || JSON.stringify(errorJson);
+                                                        console.error('API error (JSON):', errorJson);
+                                                } catch (e) {
+                                                        errorText = await res.text();
+                                                        console.error('API error (text):', errorText);
+                                                }
+                                                throw new Error(`HTTP ${res.status}: ${errorText}`);
+                                        }
+                                        
+                                        // Show notification
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`✅ Product "${this.newProduct.Name}" added successfully at ${currentTime}`, 'success', 5000);
                                         this.resetNewProduct();
                                         await this.loadBasic();
                                 } catch (e) {
-                                        this.messageAdd = `Add failed: ${e.message}`;
-                                        this.messageAddType = 'error';
+                                        console.error('Add product error:', e);
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Failed to add product at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         resetNewProduct() {
@@ -791,6 +795,98 @@
                                 };
                         },
                 };
+        }
+
+        // Register the Alpine.js component
+        document.addEventListener('alpine:init', () => {
+                Alpine.data('productsApp', productsApp);
+        });
+
+        // Simple fallback notification system for admin pages
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
         }
 </script>
 

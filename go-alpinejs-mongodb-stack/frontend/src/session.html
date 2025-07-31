@@ -2,13 +2,13 @@
 
 <div class="flex-grow">
         <!-- Hero Section -->
-        <section class="py-16 w-full bg-primary-blue">
+        <section class="py-16 w-full theme-bg-sub-alt">
                 <div class="max-w-7xl mx-auto px-4">
-                        <div class="text-center text-white">
-                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight" x-text="window.Lang.t('SessionList_Title')">
+                        <div class="text-center">
+                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight theme-text-main" x-text="window.Lang.t('SessionList_Title')">
                                         SESSION MANAGEMENT
                                 </h1>
-                                <p class="text-xl font-light leading-relaxed opacity-90">
+                                <p class="text-xl font-light leading-relaxed opacity-90 theme-text">
                                         <span x-text="window.Lang.t('Session_Hero_Subtitle')">Manage your active sessions and security settings</span>
                                 </p>
                         </div>
@@ -16,33 +16,33 @@
         </section>
 
         <!-- Main Content -->
-        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 bg-bright-blue">
+        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 theme-bg-sub-alt">
                 <!-- Session Management -->
-                <section class="p-8" x-data="sessionManager()">
-                        <div class="bg-white rounded-lg shadow-md p-8">
+                <section x-data="sessionManager()">
+                        <div class="theme-bg rounded-lg shadow-md p-8">
                                 <div class="mb-8">
-                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4" x-text="window.Lang.t('Session_ActiveSessions')">Active Sessions</h2>
-                                        <p class="text-gray-600 mt-2" x-text="window.Lang.t('Session_ViewManage')">View and manage your active login sessions</p>
+                                        <h2 class="text-3xl font-bold theme-text pb-4" style="border-bottom: 1px solid var(--sub-color);" x-text="window.Lang.t('Session_ActiveSessions')">Active Sessions</h2>
+                                        <p class="theme-text-sub mt-2" x-text="window.Lang.t('Session_ViewManage')">View and manage your active login sessions</p>
                                 </div>
 
                                 <form @submit.prevent="submit" class="space-y-6">
                                         <!-- Search Parameters -->
                                         <div class="space-y-6">
-                                                <h3 class="text-lg font-semibold text-gray-900" x-text="window.Lang.t('Session_SearchParameters')">Search Parameters</h3>
+                                                <h3 class="text-lg font-semibold theme-text" x-text="window.Lang.t('Session_SearchParameters')">Search Parameters</h3>
                                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                         <div>
-                                                                <label for="after" class="block text-sm font-semibold text-gray-900 mb-2" x-text="window.Lang.t('SessionList_After')">After Date</label>
+                                                                <label for="after" class="block text-sm font-semibold theme-text mb-2" x-text="window.Lang.t('SessionList_After')">After Date</label>
                                                                 <input
                                                                         type="datetime-local"
                                                                         id="after"
                                                                         name="after"
                                                                         x-model="after"
                                                                         :max="maxDate"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main focus:border-main transition-colors"
                                                                 />
                                                         </div>
                                                         <div>
-                                                                <label for="limit" class="block text-sm font-semibold text-gray-900 mb-2" x-text="window.Lang.t('SessionList_Limit')">Limit</label>
+                                                                <label for="limit" class="block text-sm font-semibold theme-text mb-2" x-text="window.Lang.t('SessionList_Limit')">Limit</label>
                                                                 <input
                                                                         type="number"
                                                                         id="limit"
@@ -50,23 +50,20 @@
                                                                         min="1"
                                                                         max="100"
                                                                         x-model.number="limit"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main focus:border-main transition-colors"
                                                                         x-bind:placeholder="window.Lang.t('Session_LimitPlaceholder')"
                                                                 />
                                                         </div>
                                                 </div>
                                         </div>
 
-                                        <!-- Messages -->
-                                        <p x-show="successMessage" x-text="window.Lang.t(successMessage)" class="p-3 bg-green-100 text-green-800 rounded-lg" x-cloak></p>
-                                        <p x-show="errorMessage" x-text="window.Lang.t(errorMessage)" class="p-3 bg-red-100 text-red-800 rounded-lg" x-cloak></p>
 
                                         <!-- Submit Button -->
                                         <div class="flex justify-end pt-6">
                                                 <button
                                                         type="submit"
                                                         :disabled="loading"
-                                                        class="px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2"
+                                                        class="px-8 py-3 rounded-lg theme-bg-main theme-text-bg font-semibold hover:opacity-90 disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2"
                                                         :class="{ 'pointer-events-none': loading }"
                                                 >
                                                         <svg x-show="loading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -82,11 +79,11 @@
                                 <!-- Session Results -->
                                 <template x-if="records.length">
                                         <div class="mt-8">
-                                                <div class="bg-gray-50 rounded-lg p-6 border-l-4 border-l-teal">
-                                                        <h3 class="text-lg font-semibold text-gray-900 mb-6" x-text="window.Lang.t('Session_SessionList')">Session List</h3>
+                                                <div class="theme-bg-sub rounded-lg p-6 border-l-4 theme-border-main">
+                                                        <h3 class="text-lg font-semibold theme-text mb-6" x-text="window.Lang.t('Session_SessionList')">Session List</h3>
                                                         <div class="space-y-4">
                                                                 <template x-for="rec in records" :key="rec.id">
-                                                                        <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
+                                                                        <div class="theme-bg rounded-lg p-4 shadow-sm border theme-border">
                                                                                 <div class="flex items-center justify-between mb-3">
                                                                                         <div class="flex items-center space-x-3">
                                                                                                 <div class="flex-shrink-0">
@@ -124,7 +121,7 @@
                                                                                                 </template>
                                                                                         </div>
                                                                                 </div>
-                                                                                <div class="text-sm text-gray-600 space-y-1">
+                                                                                <div class="text-sm theme-text-sub space-y-1">
                                                                                         <div class="flex items-center">
                                                                                                 <span class="font-medium" x-text="window.Lang.t('Session_Issued')">Issued:</span>
                                                                                                 <span x-text="formatDate(rec.issuedAt)" class="ml-2"></span>
@@ -152,8 +149,6 @@
                         maxDate: new Date().toISOString().slice(0, 16),
                         limit: 20,
                         loading: false,
-                        errorMessage: '',
-                        successMessage: '',
                         records: [],
 
                         formatDate(ts) {
@@ -161,8 +156,6 @@
                         },
 
                         async submit() {
-                                this.errorMessage = '';
-                                this.successMessage = '';
                                 this.loading = true;
                                 this.records = [];
 
@@ -175,14 +168,42 @@
                                 try {
                                         const res = await fetch('/api/sessions/list?' + params);
                                         const data = await res.json();
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        
                                         if (!res.ok) {
-                                                this.errorMessage = data.lang_code || 'Generic_Error_Server';
+                                                let errorMessage = 'Failed to load sessions';
+                                                if (res.status === 401) {
+                                                        errorMessage = 'Authentication required. Please log in again.';
+                                                } else if (res.status === 403) {
+                                                        errorMessage = 'Access denied. You don\'t have permission to view sessions.';
+                                                } else if (res.status >= 500) {
+                                                        errorMessage = 'Server error. Please try again in a few moments.';
+                                                } else if (data && data.message) {
+                                                        errorMessage = data.message;
+                                                }
+                                                showNotificationWithFallback(`❌ Session loading failed at ${currentTime}: ${errorMessage}`, 'error', 6000);
                                         } else {
                                                 this.records = data.records || [];
-                                                this.successMessage = data.lang_code || 'SessionList_Success';
+                                                const sessionCount = this.records.length;
+                                                const validSessions = this.records.filter(r => r.valid).length;
+                                                const currentSession = this.records.find(r => r.isCurrent);
+                                                
+                                                if (sessionCount === 0) {
+                                                        showNotificationWithFallback(`📭 No sessions found at ${currentTime}. No active sessions match your search criteria.`, 'info', 4000);
+                                                } else {
+                                                        let message = `✅ Successfully loaded ${sessionCount} session${sessionCount !== 1 ? 's' : ''} at ${currentTime}`;
+                                                        if (validSessions !== sessionCount) {
+                                                                message += `. ${validSessions} valid, ${sessionCount - validSessions} expired`;
+                                                        }
+                                                        if (currentSession) {
+                                                                message += `. Current session: ${currentSession.valid ? 'Active' : 'Expired'}`;
+                                                        }
+                                                        showNotificationWithFallback(message + '.', 'success', 5000);
+                                                }
                                         }
-                                } catch {
-                                        this.errorMessage = 'Generic_Error_Server';
+                                } catch (error) {
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Network error while loading sessions at ${currentTime}: ${error.message || 'Connection failed'}`, 'error', 6000);
                                 } finally {
                                         this.loading = false;
                                 }
@@ -190,25 +211,141 @@
 
                         async revokeSession(id) {
                                 this.loading = true;
+                                const targetSession = this.records.find(r => r.id === id);
+                                const sessionInfo = targetSession ? `Session from ${this.formatDate(targetSession.issuedAt)}` : 'Session';
+                                
                                 try {
                                         const res = await fetch('/api/sessions/revoke', {
                                                 method: 'POST',
                                                 headers: { 'Content-Type': 'application/json' },
                                                 body: JSON.stringify({ ids: [id] }),
                                         });
+                                        
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        
                                         if (res.ok) {
+                                                showNotificationWithFallback(`🔒 ${sessionInfo} revoked successfully at ${currentTime}! The session has been terminated.`, 'success', 5000);
+                                                // Reload session list to reflect changes
                                                 this.submit();
                                         } else {
-                                                const err = await res.json().catch(() => ({}));
-                                                this.errorMessage = err.lang_code || 'Generic_Error_Server';
+                                                let errorMessage = 'Failed to revoke session';
+                                                if (res.status === 401) {
+                                                        errorMessage = 'Authentication required. Please log in again.';
+                                                } else if (res.status === 403) {
+                                                        errorMessage = 'Access denied. You don\'t have permission to revoke sessions.';
+                                                } else if (res.status === 404) {
+                                                        errorMessage = 'Session not found or already expired.';
+                                                } else if (res.status >= 500) {
+                                                        errorMessage = 'Server error. Please try again in a few moments.';
+                                                } else {
+                                                        try {
+                                                                const err = await res.json();
+                                                                if (err.message) errorMessage = err.message;
+                                                        } catch (e) {
+                                                                // Use default message
+                                                        }
+                                                }
+                                                showNotificationWithFallback(`❌ Session revocation failed at ${currentTime}: ${errorMessage}`, 'error', 6000);
                                         }
-                                } catch {
-                                        this.errorMessage = 'Generic_Error_Server';
+                                } catch (error) {
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Network error while revoking ${sessionInfo.toLowerCase()} at ${currentTime}: ${error.message || 'Connection failed'}`, 'error', 6000);
                                 } finally {
                                         this.loading = false;
                                 }
                         },
                 };
+        }
+
+        // Simple fallback notification system for session page
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else if (type === 'info') {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                } else {
+                        notification.className += ' bg-gray-50 border-gray-400 text-gray-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                type === 'info' ?
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
         }
 </script>
 

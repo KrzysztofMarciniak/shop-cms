@@ -1,9 +1,10 @@
 {{> head }} {{> header }}
 
-<main class="max-w-4xl mx-auto py-8 px-4 bg-white shadow-md rounded mt-6">
-        <h1 class="text-3xl font-bold mb-6" x-text="window.Lang.t('Terms_Title')"></h1>
-
-        <section class="prose max-w-none" x-text="window.Lang.t('Terms_Text')"></section>
+<main class="max-w-4xl mx-auto py-8 px-4 theme-bg shadow-md rounded mt-6">
+    <div class="theme-card p-8 rounded-lg">
+        <h1 class="text-3xl font-bold theme-text-main mb-6" x-text="window.Lang.t('Terms_Title')">Terms of Service</h1>
+        <section class="prose max-w-none theme-text" x-text="window.Lang.t('Terms_Text')">Terms of service content will be displayed here.</section>
+    </div>
 </main>
 
 {{> footer }}

@@ -2,11 +2,11 @@
 
 <div class="flex-grow">
         <!-- Hero Section -->
-        <section class="py-16 w-full bg-primary-blue">
+        <section class="py-16 w-full theme-bg-sub-alt">
                 <div class="max-w-7xl mx-auto px-4">
-                        <div class="text-center text-white">
-                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight" x-text="window.Lang.t('Profile_Hero_Title')">PROFILE</h1>
-                                <p class="text-xl font-light leading-relaxed opacity-90">
+                        <div class="text-center">
+                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight theme-text-main" x-text="window.Lang.t('Profile_Hero_Title')">PROFILE</h1>
+                                <p class="text-xl font-light leading-relaxed opacity-90 theme-text">
                                         <span x-text="window.Lang.t('Profile_Hero_Subtitle')">Manage your account settings and preferences</span>
                                 </p>
                         </div>
@@ -15,19 +15,19 @@
 
         <!-- Main Content -->
         <main
-                class="max-w-6xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10"
+                class="max-w-6xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 theme-bg-sub-alt"
                 x-data="profileApp()"
                 x-init="init()"
         >
                 <!-- Profile Navigation and Content -->
-                <section class="p-8">
-                        <div class="bg-white rounded-lg shadow-md">
+                <section>
+                        <div class="theme-bg rounded-lg shadow-md">
                                 <!-- Navigation Tabs -->
-                                <div class="border-b border-gray-200 px-8 pt-8">
+                                <div class="px-8 pt-8" style="border-bottom: 1px solid var(--sub-color);">
                                         <nav class="flex space-x-8">
                                                 <button
                                                         @click="activeTab = 'view'"
-                                                        :class="activeTab === 'view' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
+                                                        :class="activeTab === 'view' ? 'theme-border-main theme-text-main' : 'border-transparent theme-text-sub hover:theme-text'"
                                                         class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center space-x-2"
                                                 >
                                                         <svg
@@ -47,7 +47,7 @@
                                                 </button>
                                                 <button
                                                         @click="activeTab = 'edit'"
-                                                        :class="activeTab === 'edit' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
+                                                        :class="activeTab === 'edit' ? 'theme-border-main theme-text-main' : 'border-transparent theme-text-sub hover:theme-text'"
                                                         class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center space-x-2"
                                                 >
                                                         <svg
@@ -800,33 +800,6 @@
                                                 </div>
                                         </div>
 
-                                        <!-- Messages -->
-                                        <div class="mt-6 space-y-4">
-                                                <p
-                                                        x-show="profileForm.successMessage"
-                                                        x-text="profileForm.successMessage"
-                                                        class="p-4 bg-green-100 text-green-800 rounded-lg border border-green-200"
-                                                        x-cloak
-                                                ></p>
-                                                <p
-                                                        x-show="profileForm.errorMessage"
-                                                        x-text="profileForm.errorMessage"
-                                                        class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200"
-                                                        x-cloak
-                                                ></p>
-                                                <p
-                                                        x-show="passwordForm.successMessage"
-                                                        x-text="passwordForm.successMessage"
-                                                        class="p-4 bg-green-100 text-green-800 rounded-lg border border-green-200"
-                                                        x-cloak
-                                                ></p>
-                                                <p
-                                                        x-show="passwordForm.errorMessage"
-                                                        x-text="passwordForm.errorMessage"
-                                                        class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200"
-                                                        x-cloak
-                                                ></p>
-                                        </div>
                                 </div>
                         </div>
                 </section>
@@ -847,11 +820,11 @@
                         historyError: '',
                         profileDataLoaded: false,
                         profileLoadingPromise: null,
-                        profileForm: window.useFormHandler('/api/users/me', 'PATCH', ['firstName', 'surname', 'email']),
+                        profileForm: window.useFormHandler('/api/users/me', 'PATCH', ['firstName', 'surname', 'email'], true),
                         passwordForm: window.useFormHandler('/api/users/me/password', 'POST', [
                                 'currentPassword',
                                 'newPassword',
-                        ]),
+                        ], true),
 
                         async init() {
                                 // Only load if not already loaded
@@ -905,9 +878,7 @@
                                         return data;
                                 } catch (error) {
                                         console.log('❌ Profile fetch error:', error); // Debug log
-                                        this.profileForm.errorMessage = window.Lang.t(
-                                                'UserUpdate_Error_CouldNotLoadProfile'
-                                        );
+                                        window.showGlobalNotification(window.Lang.t('UserUpdate_Error_CouldNotLoadProfile'), 'error');
                                         throw error;
                                 }
                         },
@@ -920,8 +891,18 @@
                                                 this.profile.firstName = this.update.firstName;
                                                 this.profile.surname = this.update.surname;
                                                 this.profile.email = this.update.email;
+                                                
+                                                // Show success notification
+                                                const currentTime = new Date().toLocaleTimeString();
+                                                const userName = this.update.firstName || 'Profile';
+                                                showNotificationWithFallback(`✅ ${userName}'s profile updated successfully at ${currentTime}! Changes saved.`, 'success', 5000);
                                         })
-                                        .catch(() => {});
+                                        .catch((error) => {
+                                                // Show error notification
+                                                const currentTime = new Date().toLocaleTimeString();
+                                                const errorMessage = error?.message || 'Unknown error occurred';
+                                                showNotificationWithFallback(`❌ Failed to update profile at ${currentTime}: ${errorMessage}`, 'error', 6000);
+                                        });
                         },
 
                         updatePassword() {
@@ -933,8 +914,18 @@
                                         .then(() => {
                                                 this.password.current = '';
                                                 this.password.new = '';
+                                                
+                                                // Show success notification
+                                                const currentTime = new Date().toLocaleTimeString();
+                                                const userName = this.profile.firstName || 'User';
+                                                showNotificationWithFallback(`🔒 ${userName}'s password changed successfully at ${currentTime}! Your account is now more secure.`, 'success', 5000);
                                         })
-                                        .catch(() => {});
+                                        .catch((error) => {
+                                                // Show error notification
+                                                const currentTime = new Date().toLocaleTimeString();
+                                                const errorMessage = error?.message || 'Unknown error occurred';
+                                                showNotificationWithFallback(`❌ Failed to change password at ${currentTime}: ${errorMessage}`, 'error', 6000);
+                                        });
                         },
 
                         async loadHistory() {
@@ -979,6 +970,97 @@
         document.addEventListener('alpine:init', () => {
                 Alpine.data('profileApp', profileApp);
         });
+
+        // Simple fallback notification system for profile page
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else if (type === 'info') {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                } else {
+                        notification.className += ' bg-gray-50 border-gray-400 text-gray-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                type === 'info' ?
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
+        }
 </script>
 
 {{> footer }}

@@ -2,16 +2,16 @@
 
 <div class="flex-grow">
         <!-- Hero Section -->
-        <section class="py-16 w-full bg-primary-blue">
-                <div class="max-w-7xl mx-auto px-4">
-                        <div class="text-center text-white">
+        <section class="login-hero-bg">
+                <div class="login-hero-container">
+                        <div class="login-hero-text">
                                 <h1
-                                        class="text-4xl md:text-5xl font-bold mb-4 tracking-tight"
+                                        class="login-hero-title"
                                         x-text="window.Lang.t('Login_Title')"
                                 >
                                         LOGIN
                                 </h1>
-                                <p class="text-xl font-light leading-relaxed opacity-90" x-text="window.Lang.t('H1_Login_Hero_Section')">
+                                <p class="login-hero-subtitle" x-text="window.Lang.t('H1_Login_Hero_Section')">
                                         Welcome back to your fashion journey
                                 </p>
                         </div>
@@ -19,58 +19,60 @@
         </section>
 
         <!-- Main Content -->
-        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10">
+        <main class="login-main-container">
                 <!-- Login Form -->
-                <section class="p-8">
-                        <div class="bg-white rounded-lg shadow-md p-8">
-                                <div class="mb-8">
-                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4" x-text="window.Lang.t('Welcome_Back')">
+                <section>
+                        <div class="login-form-container">
+                                <div class="login-form-header">
+                                        <h2 class="login-form-title" x-text="window.Lang.t('Welcome_Back')">
                                                 Welcome Back
                                         </h2>
-                                        <p class="text-gray-600 mt-2" x-text="window.Lang.t('Sign_In_To_Continue')">Sign in to your account to continue</p>
+                                        <p class="login-form-subtitle" x-text="window.Lang.t('Sign_In_To_Continue')">Sign in to your account to continue</p>
                                 </div>
 
-                                <form id="loginForm" x-data="loginForm()" @submit.prevent="submit" class="space-y-6">
+                                <form id="loginForm" x-data="loginForm()" @submit.prevent="submit" class="login-form">
                                         <!-- Login Credentials -->
-                                        <div class="space-y-6">
-                                                <h3 class="text-lg font-semibold text-gray-900" x-text="window.Lang.t('Account_Credentials')">Account Credentials</h3>
-                                                <div class="space-y-4">
+                                        <div class="login-credentials-section">
+                                                <h3 class="login-section-title" x-text="window.Lang.t('Account_Credentials')">Account Credentials</h3>
+                                                <div class="login-inputs-container">
                                                         <div class="input-group">
                                                                 <label
                                                                         for="email"
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="login-form-label"
                                                                         x-text="window.Lang.t('Login_Email')"
                                                                         >Email Address</label
                                                                 >
-                                                                <input
-                                                                        id="email"
-                                                                        name="email"
-                                                                        type="email"
-                                                                        required
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
-                                                                        placeholder="Enter your email address"
-                                                                        x-model="email"
-                                                                />
-                                                                <div class="input-icon">
-                                                                        <svg
-                                                                                class="w-5 h-5"
-                                                                                fill="none"
-                                                                                stroke="currentColor"
-                                                                                viewBox="0 0 24 24"
-                                                                        >
-                                                                                <path
-                                                                                        stroke-linecap="round"
-                                                                                        stroke-linejoin="round"
-                                                                                        stroke-width="2"
-                                                                                        d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
-                                                                                />
-                                                                        </svg>
+                                                                <div class="relative">
+                                                                        <input
+                                                                                id="email"
+                                                                                name="email"
+                                                                                type="email"
+                                                                                required
+                                                                                class="login-form-input pr-10"
+                                                                                placeholder="Enter your email address"
+                                                                                x-model="email"
+                                                                        />
+                                                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                                                                <svg
+                                                                                        class="w-5 h-5 text-gray-400"
+                                                                                        fill="none"
+                                                                                        stroke="currentColor"
+                                                                                        viewBox="0 0 24 24"
+                                                                                >
+                                                                                        <path
+                                                                                                stroke-linecap="round"
+                                                                                                stroke-linejoin="round"
+                                                                                                stroke-width="2"
+                                                                                                d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
+                                                                                        />
+                                                                                </svg>
+                                                                        </div>
                                                                 </div>
                                                         </div>
                                                         <div class="input-group">
                                                                 <label
                                                                         for="password"
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="login-form-label"
                                                                         x-text="window.Lang.t('Login_Password')"
                                                                         >Password</label
                                                                 >
@@ -80,14 +82,14 @@
                                                                         :type="showPassword ? 'text' : 'password'"
                                                                         required
                                                                         minlength="8"
-                                                                        class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
+                                                                        class="login-form-input-password"
                                                                         placeholder="Enter your password"
                                                                         x-model="password"
                                                                 />
                                                                 <button
                                                                         type="button"
                                                                         @click="showPassword = !showPassword"
-                                                                        class="absolute right-3 top-9 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
+                                                                        class="login-password-toggle"
                                                                         :title="showPassword ? 'Hide password' : 'Show password'"
                                                                 >
                                                                         <svg x-show="!showPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -105,21 +107,18 @@
                                         </div>
 
                                         <!-- Additional Options -->
-                                        <div
-                                                class="bg-gray-50 rounded-lg p-6 border-l-4 border-l-teal"
-                                                class="border-l-teal"
-                                        >
-                                                <div class="flex items-center justify-between">
-                                                        <div class="flex items-center space-x-3">
+                                        <div class="login-options-container">
+                                                <div class="login-options-flex">
+                                                        <div class="login-remember-section">
                                                                 <input
                                                                         type="checkbox"
                                                                         x-model="rememberme"
                                                                         id="remember"
-                                                                        class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                                                        class="login-checkbox"
                                                                 />
                                                                 <label
                                                                         for="remember"
-                                                                        class="text-sm text-gray-700 cursor-pointer"
+                                                                        class="login-checkbox-label"
                                                                         x-text="window.Lang.t('Remember_Me')"
                                                                 >
                                                                         Remember me
@@ -127,7 +126,7 @@
                                                         </div>
                                                         <a
                                                                 href="/forgot-password"
-                                                                class="text-sm text-blue-600 hover:text-blue-800 font-medium"
+                                                                class="login-forgot-link"
                                                                 x-text="window.Lang.t('Forgot_Password')"
                                                         >
                                                                 Forgot password?
@@ -135,37 +134,24 @@
                                                 </div>
                                         </div>
 
-                                        <!-- Messages -->
-                                        <p
-                                                x-show="successMessage"
-                                                x-text="successMessage"
-                                                class="p-4 bg-green-100 text-green-800 rounded-lg border border-green-200"
-                                                x-cloak
-                                        ></p>
-                                        <p
-                                                x-show="errorMessage"
-                                                x-text="errorMessage"
-                                                class="p-4 bg-red-100 text-red-800 rounded-lg border border-red-200"
-                                                x-cloak
-                                        ></p>
 
                                         <!-- Submit Button -->
-                                        <div class="flex flex-col space-y-4 pt-6">
+                                        <div class="login-submit-container">
                                                 <button
                                                         type="submit"
                                                         :disabled="loading"
-                                                        class="w-full px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center justify-center space-x-2"
-                                                        :class="{ 'pointer-events-none': loading }"
+                                                        class="login-submit-button"
+                                                        :class="{ 'login-submit-button-disabled': loading }"
                                                 >
                                                         <svg
                                                                 x-show="loading"
-                                                                class="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                                                                class="login-loading-spinner"
                                                                 xmlns="http://www.w3.org/2000/svg"
                                                                 fill="none"
                                                                 viewBox="0 0 24 24"
                                                         >
                                                                 <circle
-                                                                        class="opacity-25"
+                                                                        class="login-loading-spinner-circle"
                                                                         cx="12"
                                                                         cy="12"
                                                                         r="10"
@@ -173,7 +159,7 @@
                                                                         stroke-width="4"
                                                                 ></circle>
                                                                 <path
-                                                                        class="opacity-75"
+                                                                        class="login-loading-spinner-path"
                                                                         fill="currentColor"
                                                                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                                                                 />
@@ -188,12 +174,12 @@
                                                         >
                                                 </button>
 
-                                                <div class="text-center">
-                                                        <p class="text-gray-600" x-text="window.Lang.t('Don't_have_an_account?')">
+                                                <div class="login-registration-container">
+                                                        <p class="login-registration-text" x-text="window.Lang.t('Don't_have_an_account?')">
                                                                 Don't have an account?
                                                                 <a
                                                                         href="/register"
-                                                                        class="text-blue-600 hover:text-blue-800 font-medium"
+                                                                        class="login-registration-link"
                                                                         x-text="window.Lang.t('Creat_One_Here')"
                                                                 >
                                                                         Create one here
@@ -207,110 +193,93 @@
         </main>
 </div>
 
-<style>
-        input:-webkit-autofill,
-        input:-webkit-autofill:hover,
-        input:-webkit-autofill:focus,
-        input:-webkit-autofill:active {
-                -webkit-box-shadow: 0 0 0 30px #f9fafb inset !important;
-                -webkit-text-fill-color: #111827 !important;
-                transition: background-color 5000s ease-in-out 0s !important;
-                -webkit-transition: background-color 5000s ease-in-out 0s !important;
-                transition-delay: 0s !important;
-        }
-
-        .input-group {
-                position: relative;
-        }
-
-        .input-group input {
-                transition: all 0.3s ease;
-                transform: translateY(0);
-        }
-
-        .input-group input:focus {
-                transform: translateY(-2px);
-                box-shadow: 0 8px 25px -8px rgba(59, 130, 246, 0.15);
-                background-color: #ffffff !important;
-        }
-
-        .input-group input:hover {
-                transform: translateY(-1px);
-                box-shadow: 0 4px 12px -4px rgba(107, 114, 128, 0.1);
-        }
-
-        input::placeholder {
-                color: #9ca3af !important;
-                opacity: 1 !important;
-                transition: all 0.3s ease !important;
-        }
-
-        input:focus::placeholder {
-                color: #6b7280 !important;
-                transform: translateY(-1px);
-                font-size: 0.9em;
-        }
-
-        .input-icon {
-                position: absolute;
-                right: 0.75rem;
-                top: 0;
-                bottom: 0;
-                width: 2rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                transition: all 0.3s ease;
-                color: #9ca3af;
-                pointer-events: none;
-        }
-
-        .input-group:focus-within .input-icon {
-                color: #3b82f6;
-                transform: scale(1.1);
-        }
-</style>
-
 <script>
         function loginForm() {
-                const handler = window.useFormHandler('/api/login', 'POST', ['email', 'password', 'rememberme']);
-
                 return {
                         email: '',
                         password: '',
                         showPassword: false,
                         rememberme: false,
-                        errorMessage: '',
-                        successMessage: '',
                         loading: false,
 
                         async submit() {
-                                this.errorMessage = '';
-                                this.successMessage = '';
-
                                 if (!/.+@.+\..+/.test(this.email)) {
-                                        this.errorMessage = window.Lang.t('Generic_Error_InvalidEmail');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Invalid email format at ${currentTime}. Please enter a valid email address.`, 'error', 6000);
                                         return;
                                 }
 
                                 this.loading = true;
 
                                 try {
-                                        await handler.handle({
-                                                email: this.email.trim().toLowerCase(),
-                                                password: this.password,
-                                                rememberme: this.rememberme,
+                                        const response = await fetch('/api/login', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                credentials: 'include',
+                                                body: JSON.stringify({
+                                                        email: this.email.trim().toLowerCase(),
+                                                        password: this.password,
+                                                        rememberme: this.rememberme,
+                                                }),
                                         });
 
-                                        this.errorMessage = handler.errorMessage;
-                                        this.successMessage = handler.successMessage;
+                                        const currentTime = new Date().toLocaleTimeString();
 
-                                        if (!this.errorMessage) {
-                                                window.location.href = '/';
+                                        if (!response.ok) {
+                                                let errorMessage = 'Login failed';
+                                                let notificationIcon = '❌';
+                                                
+                                                try {
+                                                        const errorData = await response.json();
+                                                        errorMessage = errorData.message || errorData.error || `HTTP ${response.status}`;
+                                                } catch (e) {
+                                                        errorMessage = `HTTP ${response.status}`;
+                                                }
+
+                                                // Customize message based on status code
+                                                if (response.status === 401) {
+                                                        notificationIcon = '🔒';
+                                                        errorMessage = 'Invalid email or password. Please check your credentials and try again.';
+                                                } else if (response.status === 429) {
+                                                        notificationIcon = '⏰';
+                                                        errorMessage = 'Too many login attempts. Please wait a moment before trying again.';
+                                                } else if (response.status === 403) {
+                                                        notificationIcon = '🚫';
+                                                        errorMessage = 'Account access denied. Please contact support if this continues.';
+                                                } else if (response.status >= 500) {
+                                                        notificationIcon = '🔧';
+                                                        errorMessage = 'Server error. Please try again in a few moments.';
+                                                }
+
+                                                showNotificationWithFallback(`${notificationIcon} Login failed at ${currentTime}: ${errorMessage}`, 'error', 6000);
+                                                return;
                                         }
-                                } catch {
-                                        this.errorMessage = handler.errorMessage;
-                                        this.successMessage = '';
+
+                                        // Login successful - store success data for home page notification
+                                        let loginData = { 
+                                                success: true, 
+                                                time: currentTime,
+                                                userName: null 
+                                        };
+                                        
+                                        try {
+                                                const userData = await response.json();
+                                                if (userData && userData.user && userData.user.firstName) {
+                                                        loginData.userName = userData.user.firstName;
+                                                }
+                                        } catch (e) {
+                                                // If no user data, use generic message
+                                        }
+                                        
+                                        // Store login success data in sessionStorage for home page
+                                        sessionStorage.setItem('loginSuccess', JSON.stringify(loginData));
+                                        
+                                        // Redirect immediately to home page
+                                        window.location.href = '/';
+
+                                } catch (error) {
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Network error during login at ${currentTime}: ${error.message || 'Connection failed'}`, 'error', 6000);
                                 } finally {
                                         this.loading = false;
                                 }
@@ -321,6 +290,97 @@
         document.addEventListener('alpine:init', () => {
                 Alpine.data('loginForm', loginForm);
         });
+
+        // Simple fallback notification system for login page
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else if (type === 'info') {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                } else {
+                        notification.className += ' bg-gray-50 border-gray-400 text-gray-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                type === 'info' ?
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
+        }
 </script>
 
 {{> footer }}

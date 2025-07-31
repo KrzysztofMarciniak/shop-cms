@@ -10,12 +10,8 @@ function ensureLangCookie() {
                 document.cookie = `lang=${chosen}; path=/; max-age=31536000`;
         }
 }
-function ensureThemeLocal() {
-        if (!localStorage.getItem('theme')) {
-                localStorage.setItem('theme', 'dark');
-        }
-}
-export function useFormHandler(url, method = 'POST', fields = []) {
+
+export function useFormHandler(url, method = 'POST', fields = [], useGlobalNotifications = false) {
         return {
                 loading: false,
                 errorMessage: '',
@@ -43,16 +39,28 @@ export function useFormHandler(url, method = 'POST', fields = []) {
 
                                 if (!response.ok) throw result;
 
-                                this.successMessage = result.lang_code
+                                const successMsg = result.lang_code
                                         ? window.Lang.t(result.lang_code)
                                         : result.message
                                           ? window.Lang.t(result.message)
                                           : '';
 
+                                this.successMessage = successMsg;
+                                
+                                if (useGlobalNotifications && successMsg) {
+                                        window.showGlobalNotification(successMsg, 'success');
+                                }
+
                                 return result;
                         } catch (error) {
                                 const code = error.lang_code || 'Generic_Error_Network';
-                                this.errorMessage = window.Lang.t(code);
+                                const errorMsg = window.Lang.t(code);
+                                this.errorMessage = errorMsg;
+                                
+                                if (useGlobalNotifications && errorMsg) {
+                                        window.showGlobalNotification(errorMsg, 'error');
+                                }
+                                
                                 throw error;
                         } finally {
                                 this.loading = false;
@@ -65,33 +73,75 @@ export function useFormHandler(url, method = 'POST', fields = []) {
 window.globalNotificationState = {
         show: false,
         message: '',
-        type: 'success'
+        type: 'success',
+        timeout: null
 };
 
-window.showGlobalNotification = function(message, type = 'success') {
-        window.globalNotificationState.message = message;
-        window.globalNotificationState.type = type;
-        window.globalNotificationState.show = true;
+window.showGlobalNotification = function(message, type = 1, duration = 4000) {
+        const state = window.globalNotificationState;
+        
+        // Clear existing timeout if notification is already showing
+        if (state.timeout) {
+                clearTimeout(state.timeout);
+                state.timeout = null;
+        }
+        
+        state.message = message;
+        state.type = type;
+        state.show = true;
         
         // Trigger cart update event if it's a cart-related notification
         if (message.toLowerCase().includes('cart') || message.toLowerCase().includes('added')) {
                 window.dispatchEvent(new CustomEvent('cartUpdated'));
         }
         
-        // Auto-hide after 4 seconds
-        setTimeout(() => {
-                window.globalNotificationState.show = false;
-        }, 4000);
+        // Auto-hide after specified duration
+        if (duration > 0) {
+                state.timeout = setTimeout(() => {
+                        state.show = false;
+                        state.timeout = null;
+                }, duration);
+        }
+};
+
+window.hideGlobalNotification = function() {
+        const state = window.globalNotificationState;
+        if (state.timeout) {
+                clearTimeout(state.timeout);
+                state.timeout = null;
+        }
+        state.show = false;
 };
 
 (async () => {
         ensureLangCookie();
-        ensureThemeLocal();
+        
         await Lang.init();
         window.Lang = Lang;
         window.useFormHandler = useFormHandler;
         Alpine.data('lang', () => Lang);
         window.Alpine = Alpine;
+        
+        // Helper to watch for form handler messages and show global notifications
+        window.watchFormMessages = function(formHandler) {
+                const originalHandle = formHandler.handle.bind(formHandler);
+                formHandler.handle = async function(data) {
+                        try {
+                                const result = await originalHandle(data);
+                                if (formHandler.successMessage) {
+                                        window.showGlobalNotification(formHandler.successMessage, 'success');
+                                }
+                                return result;
+                        } catch (error) {
+                                if (formHandler.errorMessage) {
+                                        window.showGlobalNotification(formHandler.errorMessage, 'error');
+                                }
+                                throw error;
+                        }
+                };
+                return formHandler;
+        };
+        
         Alpine.start();
     	delete Alpine.version;
     	delete window.Alpine.version;

@@ -2,9 +2,9 @@
 
 <div class="flex-grow">
         <!-- Hero Section -->
-        <section class="py-16 w-full bg-primary-blue">
+        <section class="py-16 w-full theme-bg-main">
                 <div class="max-w-7xl mx-auto px-4">
-                        <div class="text-center text-white">
+                        <div class="text-center theme-text-bg">
                                 <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight" x-text="window.Lang.t('Permissions_Hero_Title')">Roles & Permissions</h1>
                                 <p class="text-xl font-light leading-relaxed opacity-90" x-text="window.Lang.t('Permissions_Hero_Subtitle')">Manage system roles and access permissions</p>
                         </div>
@@ -12,92 +12,92 @@
         </section>
 
         <!-- Main Content -->
-        <main class="max-w-6xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 bg-bright-blue">
+        <main class="max-w-6xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 theme-bg">
                 <!-- Warning Section -->
                 <section class="p-8">
-                        <div class="bg-amber-50 border-l-4 border-amber-400 rounded-lg p-6 mb-8">
+                        <div class="theme-bg-sub-alt border-l-4 theme-border-main rounded-lg p-6 mb-8">
                                 <div class="flex items-start">
                                         <div class="flex-shrink-0">
-                                                <svg class="h-6 w-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <svg class="h-6 w-6 theme-text-main" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.268 18.5c-.77.833.192 2.5 1.732 2.5z" />
                                                 </svg>
                                         </div>
                                         <div class="ml-3">
-                                                <h3 class="text-lg font-semibold text-amber-800" x-text="window.Lang.t('Permissions_Warning_Title')">Advanced Configuration</h3>
-                                                <p class="text-amber-700 mt-1" x-text="window.Lang.t('Permissions_Warning_Text')">Only advanced users should modify these settings. System permissions and default roles are protected.</p>
+                                                <h3 class="text-lg font-semibold theme-text-main" x-text="window.Lang.t('Permissions_Warning_Title')">Advanced Configuration</h3>
+                                                <p class="theme-text mt-1" x-text="window.Lang.t('Permissions_Warning_Text')">Only advanced users should modify these settings. System permissions and default roles are protected.</p>
                                         </div>
                                 </div>
                         </div>
 
                         <!-- Permissions Management -->
-                        <div class="bg-white rounded-lg shadow-md mb-8">
-                                <div class="px-8 py-6 border-b border-gray-200">
-                                        <h2 class="text-2xl font-bold text-gray-900" x-text="window.Lang.t('Permissions_Management_Title')">Permissions Management</h2>
-                                        <p class="text-gray-600 mt-2" x-text="window.Lang.t('Permissions_Management_Subtitle')">View and manage system permissions</p>
+                        <div class="theme-bg rounded-lg shadow-md mb-8">
+                                <div class="px-8 py-6 border-b theme-border">
+                                        <h2 class="text-2xl font-bold theme-text" x-text="window.Lang.t('Permissions_Management_Title')">Permissions Management</h2>
+                                        <p class="theme-text-sub mt-2" x-text="window.Lang.t('Permissions_Management_Subtitle')">View and manage system permissions</p>
                                 </div>
                                 
                                 <!-- Permissions List -->
                                 <div class="p-8">
-                                        <h3 class="text-lg font-semibold text-gray-900 mb-4" x-text="window.Lang.t('Permissions_Current_Title')">Current Permissions</h3>
+                                        <h3 class="text-lg font-semibold theme-text mb-4" x-text="window.Lang.t('Permissions_Current_Title')">Current Permissions</h3>
                                         <div id="permissions-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
                                         
                                         <!-- Permission Forms -->
                                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                                                 <!-- Add Permission -->
-                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                <div class="theme-bg-sub-alt rounded-lg p-6">
                                                         <form id="add-permission-form" class="space-y-4">
-                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4" x-text="window.Lang.t('Permissions_Add_Title')">Add Permission</h4>
+                                                                <h4 class="text-lg font-semibold theme-text mb-4" x-text="window.Lang.t('Permissions_Add_Title')">Add Permission</h4>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Add_Name_Label')">Name</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Add_Name_Label')">Name</label>
                                                                         <input type="text" name="name" x-bind:placeholder="window.Lang.t('Permissions_Add_Name_Placeholder')" required 
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-main transition-colors" />
                                                                 </div>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Add_Description_Label')">Description</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Add_Description_Label')">Description</label>
                                                                         <input type="text" name="description" x-bind:placeholder="window.Lang.t('Permissions_Add_Description_Placeholder')"
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-main transition-colors" />
                                                                 </div>
-                                                                <button type="submit" class="w-full px-4 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                <button type="submit" class="w-full px-4 py-3 theme-bg-success theme-text-bg font-semibold rounded-lg hover:theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 transition-colors duration-200">
                                                                         <span x-text="window.Lang.t('Permissions_Add_Button')">Add Permission</span>
                                                                 </button>
                                                         </form>
                                                 </div>
 
                                                 <!-- Update Permission -->
-                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                <div class="theme-bg-sub-alt rounded-lg p-6">
                                                         <form id="update-permission-form" class="space-y-4">
-                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4" x-text="window.Lang.t('Permissions_Update_Title')">Update Permission</h4>
+                                                                <h4 class="text-lg font-semibold theme-text mb-4" x-text="window.Lang.t('Permissions_Update_Title')">Update Permission</h4>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Update_CurrentName_Label')">Current Name</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Update_CurrentName_Label')">Current Name</label>
                                                                         <input type="text" name="name" x-bind:placeholder="window.Lang.t('Permissions_Update_CurrentName_Placeholder')" required
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-main transition-colors" />
                                                                 </div>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Update_NewName_Label')">New Name</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Update_NewName_Label')">New Name</label>
                                                                         <input type="text" name="new_name" x-bind:placeholder="window.Lang.t('Permissions_Update_NewName_Placeholder')"
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-main transition-colors" />
                                                                 </div>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Update_NewDescription_Label')">New Description</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Update_NewDescription_Label')">New Description</label>
                                                                         <input type="text" name="description" x-bind:placeholder="window.Lang.t('Permissions_Update_NewDescription_Placeholder')"
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-main transition-colors" />
                                                                 </div>
-                                                                <button type="submit" class="w-full px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                <button type="submit" class="w-full px-4 py-3 theme-bg-main theme-text-bg font-semibold rounded-lg hover:theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 transition-colors duration-200">
                                                                         <span x-text="window.Lang.t('Permissions_Update_Button')">Update Permission</span>
                                                                 </button>
                                                         </form>
                                                 </div>
 
                                                 <!-- Delete Permission -->
-                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                <div class="theme-bg-sub-alt rounded-lg p-6">
                                                         <form id="delete-permission-form" class="space-y-4">
-                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4" x-text="window.Lang.t('Permissions_Delete_Title')">Delete Permission</h4>
+                                                                <h4 class="text-lg font-semibold theme-text mb-4" x-text="window.Lang.t('Permissions_Delete_Title')">Delete Permission</h4>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Delete_Name_Label')">Permission Name</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Delete_Name_Label')">Permission Name</label>
                                                                         <input type="text" name="name" x-bind:placeholder="window.Lang.t('Permissions_Delete_Name_Placeholder')" required
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-error transition-colors" />
                                                                 </div>
-                                                                <button type="submit" class="w-full px-4 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                <button type="submit" class="w-full px-4 py-3 theme-bg-error theme-text-bg font-semibold rounded-lg hover:theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 transition-colors duration-200">
                                                                         <span x-text="window.Lang.t('Permissions_Delete_Button')">Delete Permission</span>
                                                                 </button>
                                                         </form>
@@ -107,72 +107,72 @@
                         </div>
 
                         <!-- Roles Management -->
-                        <div class="bg-white rounded-lg shadow-md">
-                                <div class="px-8 py-6 border-b border-gray-200">
-                                        <h2 class="text-2xl font-bold text-gray-900" x-text="window.Lang.t('Permissions_Roles_Management_Title')">Roles Management</h2>
-                                        <p class="text-gray-600 mt-2" x-text="window.Lang.t('Permissions_Roles_Management_Subtitle')">View and manage user roles and their permissions</p>
+                        <div class="theme-bg rounded-lg shadow-md">
+                                <div class="px-8 py-6 border-b theme-border">
+                                        <h2 class="text-2xl font-bold theme-text" x-text="window.Lang.t('Permissions_Roles_Management_Title')">Roles Management</h2>
+                                        <p class="theme-text-sub mt-2" x-text="window.Lang.t('Permissions_Roles_Management_Subtitle')">View and manage user roles and their permissions</p>
                                 </div>
                                 
                                 <!-- Roles List -->
                                 <div class="p-8">
-                                        <h3 class="text-lg font-semibold text-gray-900 mb-4" x-text="window.Lang.t('Permissions_Roles_Current_Title')">Current Roles</h3>
+                                        <h3 class="text-lg font-semibold theme-text mb-4" x-text="window.Lang.t('Permissions_Roles_Current_Title')">Current Roles</h3>
                                         <div id="roles-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
                                         
                                         <!-- Role Forms -->
                                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                                                 <!-- Add Role -->
-                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                <div class="theme-bg-sub-alt rounded-lg p-6">
                                                         <form id="add-role-form" class="space-y-4">
-                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4" x-text="window.Lang.t('Permissions_Roles_Add_Title')">Add Role</h4>
+                                                                <h4 class="text-lg font-semibold theme-text mb-4" x-text="window.Lang.t('Permissions_Roles_Add_Title')">Add Role</h4>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Roles_Add_Name_Label')">Role Name</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Roles_Add_Name_Label')">Role Name</label>
                                                                         <input type="text" name="name" x-bind:placeholder="window.Lang.t('Permissions_Roles_Add_Name_Placeholder')" required 
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-main transition-colors" />
                                                                 </div>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Roles_Add_Permissions_Label')">Permissions</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Roles_Add_Permissions_Label')">Permissions</label>
                                                                         <div id="add-role-perms" class="modern-checkbox-group"></div>
                                                                 </div>
-                                                                <button type="submit" class="w-full px-4 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                <button type="submit" class="w-full px-4 py-3 theme-bg-success theme-text-bg font-semibold rounded-lg hover:theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 transition-colors duration-200">
                                                                         <span x-text="window.Lang.t('Permissions_Roles_Add_Button')">Add Role</span>
                                                                 </button>
                                                         </form>
                                                 </div>
 
                                                 <!-- Update Role -->
-                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                <div class="theme-bg-sub-alt rounded-lg p-6">
                                                         <form id="update-role-form" class="space-y-4">
-                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4" x-text="window.Lang.t('Permissions_Roles_Update_Title')">Update Role</h4>
+                                                                <h4 class="text-lg font-semibold theme-text mb-4" x-text="window.Lang.t('Permissions_Roles_Update_Title')">Update Role</h4>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Roles_Update_ID_Label')">Role ID</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Roles_Update_ID_Label')">Role ID</label>
                                                                         <input type="text" name="id" x-bind:placeholder="window.Lang.t('Permissions_Roles_Update_ID_Placeholder')" required
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-main transition-colors" />
                                                                 </div>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Roles_Update_Name_Label')">New Name (optional)</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Roles_Update_Name_Label')">New Name (optional)</label>
                                                                         <input type="text" name="name" x-bind:placeholder="window.Lang.t('Permissions_Roles_Update_Name_Placeholder')"
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-main transition-colors" />
                                                                 </div>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Roles_Update_Permissions_Label')">Permissions</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Roles_Update_Permissions_Label')">Permissions</label>
                                                                         <div id="update-role-perms" class="modern-checkbox-group"></div>
                                                                 </div>
-                                                                <button type="submit" class="w-full px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                <button type="submit" class="w-full px-4 py-3 theme-bg-main theme-text-bg font-semibold rounded-lg hover:theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 transition-colors duration-200">
                                                                         <span x-text="window.Lang.t('Permissions_Roles_Update_Button')">Update Role</span>
                                                                 </button>
                                                         </form>
                                                 </div>
 
                                                 <!-- Delete Role -->
-                                                <div class="bg-gray-50 rounded-lg p-6">
+                                                <div class="theme-bg-sub-alt rounded-lg p-6">
                                                         <form id="delete-role-form" class="space-y-4">
-                                                                <h4 class="text-lg font-semibold text-gray-900 mb-4" x-text="window.Lang.t('Permissions_Roles_Delete_Title')">Delete Role</h4>
+                                                                <h4 class="text-lg font-semibold theme-text mb-4" x-text="window.Lang.t('Permissions_Roles_Delete_Title')">Delete Role</h4>
                                                                 <div>
-                                                                        <label class="block text-sm font-medium text-gray-700 mb-2" x-text="window.Lang.t('Permissions_Roles_Delete_ID_Label')">Role ID</label>
+                                                                        <label class="block text-sm font-medium theme-text mb-2" x-text="window.Lang.t('Permissions_Roles_Delete_ID_Label')">Role ID</label>
                                                                         <input type="text" name="id" x-bind:placeholder="window.Lang.t('Permissions_Roles_Delete_ID_Placeholder')" required
-                                                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors" />
+                                                                               class="w-full px-4 py-3 rounded-lg border theme-border theme-bg focus:outline-none focus:ring-2 focus:ring-error transition-colors" />
                                                                 </div>
-                                                                <button type="submit" class="w-full px-4 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200">
+                                                                <button type="submit" class="w-full px-4 py-3 theme-bg-error theme-text-bg font-semibold rounded-lg hover:theme-bg-sub focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2 transition-colors duration-200">
                                                                         <span x-text="window.Lang.t('Permissions_Roles_Delete_Button')">Delete Role</span>
                                                                 </button>
                                                         </form>
@@ -188,8 +188,8 @@
         .modern-checkbox-group {
                 max-height: 200px;
                 overflow-y: auto;
-                background: #fff;
-                border: 1px solid #d1d5db;
+                background-color: var(--bg-color);
+                border: 1px solid var(--sub-color);
                 border-radius: 0.5rem;
                 padding: 1rem;
         }
@@ -199,55 +199,55 @@
                 align-items: center;
                 padding: 0.75rem;
                 margin-bottom: 0.5rem;
-                background: #f9fafb;
-                border: 1px solid #e5e7eb;
+                background-color: var(--sub-alt-color);
+                border: 1px solid var(--sub-color);
                 border-radius: 0.5rem;
                 cursor: pointer;
                 transition: all 0.2s ease;
         }
 
         .modern-checkbox-group label:hover {
-                background: #f3f4f6;
-                border-color: #d1d5db;
+                background-color: var(--sub-color);
+                border-color: var(--main-color);
         }
 
         .modern-checkbox-group input[type="checkbox"] {
                 width: 1rem;
                 height: 1rem;
                 margin-right: 0.75rem;
-                accent-color: #3b82f6;
+                accent-color: var(--main-color);
         }
 
         .permission-card {
-                background: #f8fafc;
-                border: 1px solid #e2e8f0;
+                background-color: var(--sub-alt-color);
+                border: 1px solid var(--sub-color);
                 border-radius: 0.5rem;
                 padding: 1rem;
                 transition: all 0.2s ease;
         }
 
         .permission-card:hover {
-                border-color: #cbd5e1;
+                border-color: var(--main-color);
                 box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
         }
 
         .role-card {
-                background: #fefefe;
-                border: 1px solid #e5e7eb;
+                background-color: var(--sub-alt-color);
+                border: 1px solid var(--sub-color);
                 border-radius: 0.5rem;
                 padding: 1.25rem;
                 transition: all 0.2s ease;
         }
 
         .role-card:hover {
-                border-color: #d1d5db;
+                border-color: var(--main-color);
                 box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
         }
 
         .permission-badge {
                 display: inline-block;
-                background: #dbeafe;
-                color: #1e40af;
+                background-color: var(--main-color);
+                color: var(--bg-color);
                 padding: 0.25rem 0.5rem;
                 border-radius: 0.25rem;
                 font-size: 0.75rem;
@@ -272,6 +272,20 @@
                         populateCheckboxs(perms);
                 };
 
+                const fetchPermissionsOnly = async () => {
+                        const permRes = await fetch('/api/permissions');
+                        const perms = await permRes.json();
+                        allPerms = perms;
+                        renderPermissions(perms);
+                        populateCheckboxs(perms);
+                };
+
+                const fetchRolesOnly = async () => {
+                        const roleRes = await fetch('/api/roles/full');
+                        const roles = await roleRes.json();
+                        renderRoles(roles);
+                };
+
                 const renderPermissions = (perms) => {
                         const list = document.getElementById('permissions-list');
                         list.innerHTML = '';
@@ -280,10 +294,10 @@
                                 card.className = 'permission-card';
                                 card.innerHTML = `
                                         <div class="mb-2">
-                                                <h4 class="text-lg font-semibold text-gray-900">${p.Name}</h4>
-                                                <span class="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded inline-block mt-1">ID: ${p.ID}</span>
+                                                <h4 class="text-lg font-semibold theme-text">${p.Name}</h4>
+                                                <span class="text-xs font-mono theme-text-sub theme-bg-sub-alt px-2 py-1 rounded inline-block mt-1">ID: ${p.ID}</span>
                                         </div>
-                                        <p class="text-gray-600 text-sm">${p.Description || window.Lang?.t('Permissions_NoDescription') || 'No description available'}</p>
+                                        <p class="theme-text-sub text-sm">${p.Description || window.Lang?.t('Permissions_NoDescription') || 'No description available'}</p>
                                 `;
                                 list.appendChild(card);
                         });
@@ -302,12 +316,12 @@
                                 card.className = 'role-card';
                                 card.innerHTML = `
                                         <div class="flex items-start justify-between mb-3">
-                                                <h4 class="text-lg font-semibold text-gray-900">${r.Name}</h4>
-                                                <span class="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded">ID: ${r.ID}</span>
+                                                <h4 class="text-lg font-semibold theme-text">${r.Name}</h4>
+                                                <span class="text-xs font-mono theme-text-sub theme-bg-sub-alt px-2 py-1 rounded">ID: ${r.ID}</span>
                                         </div>
                                         <div>
-                                                <p class="text-sm font-medium text-gray-700 mb-2">${window.Lang?.t('Permissions_Roles_Add_Permissions_Label') || 'Permissions'}:</p>
-                                                <div class="flex flex-wrap">${permBadges || `<span class="text-gray-500 text-sm">${window.Lang?.t('Permissions_NoPermissions') || 'No permissions assigned'}</span>`}</div>
+                                                <p class="text-sm font-medium theme-text mb-2">${window.Lang?.t('Permissions_Roles_Add_Permissions_Label') || 'Permissions'}:</p>
+                                                <div class="flex flex-wrap">${permBadges || `<span class="theme-text-sub text-sm">${window.Lang?.t('Permissions_NoPermissions') || 'No permissions assigned'}</span>`}</div>
                                         </div>
                                 `;
                                 list.appendChild(card);
@@ -324,7 +338,7 @@
                                                 <input type="checkbox" value="${p.ID}" />
                                                 <span class="text-sm">
                                                         <strong>${p.Name}</strong>
-                                                        ${p.Description ? `<br><span class="text-gray-600">${p.Description}</span>` : ''}
+                                                        ${p.Description ? `<br><span class="theme-text-sub">${p.Description}</span>` : ''}
                                                 </span>
                                         `;
                                         container.appendChild(lbl);
@@ -337,73 +351,221 @@
                 document.getElementById('add-permission-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        await fetch('/api/permissions', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: f.name.value, description: f.description.value }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const response = await fetch('/api/permissions', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ name: f.name.value, description: f.description.value }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`✅ Permission "${f.name.value}" added successfully at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                fetchPermissionsOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to add permission "${f.name.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
                 document.getElementById('update-permission-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        await fetch('/api/permissions', {
-                                method: 'PATCH',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                        name: f.name.value,
-                                        new_name: f.new_name.value,
-                                        description: f.description.value,
-                                }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const response = await fetch('/api/permissions', {
+                                        method: 'PATCH',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({
+                                                name: f.name.value,
+                                                new_name: f.new_name.value,
+                                                description: f.description.value,
+                                        }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                const newName = f.new_name.value || f.name.value;
+                                showNotificationWithFallback(`🔄 Permission "${f.name.value}" updated to "${newName}" successfully at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                fetchPermissionsOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to update permission "${f.name.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
                 document.getElementById('delete-permission-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        await fetch('/api/permissions', {
-                                method: 'DELETE',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: f.name.value }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const response = await fetch('/api/permissions', {
+                                        method: 'DELETE',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ name: f.name.value }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`🗑️ Permission "${f.name.value}" deleted successfully at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                fetchPermissionsOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to delete permission "${f.name.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
 
                 document.getElementById('add-role-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        const selected = Array.from(document.querySelectorAll('#add-role-perms input:checked')).map(
-                                (i) => i.value
-                        );
-                        await fetch('/api/roles', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: f.name.value, permissions: selected }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const selected = Array.from(document.querySelectorAll('#add-role-perms input:checked')).map(
+                                        (i) => i.value
+                                );
+                                const response = await fetch('/api/roles', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ name: f.name.value, permissions: selected }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                const permCount = selected.length;
+                                showNotificationWithFallback(`✅ Role "${f.name.value}" added successfully with ${permCount} permission${permCount !== 1 ? 's' : ''} at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                document.querySelectorAll('#add-role-perms input:checked').forEach(cb => cb.checked = false);
+                                fetchRolesOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to add role "${f.name.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
 
                 document.getElementById('update-role-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        const selected = Array.from(document.querySelectorAll('#update-role-perms input:checked')).map(
-                                (i) => i.value
-                        );
-                        await fetch(`/api/roles?id=${f.id.value}`, {
-                                method: 'PATCH',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: f.name.value, permissions: selected }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const selected = Array.from(document.querySelectorAll('#update-role-perms input:checked')).map(
+                                        (i) => i.value
+                                );
+                                const response = await fetch(`/api/roles?id=${f.id.value}`, {
+                                        method: 'PATCH',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ name: f.name.value, permissions: selected }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                const permCount = selected.length;
+                                const roleName = f.name.value || `Role ID ${f.id.value}`;
+                                showNotificationWithFallback(`🔄 Role "${roleName}" updated successfully with ${permCount} permission${permCount !== 1 ? 's' : ''} at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                document.querySelectorAll('#update-role-perms input:checked').forEach(cb => cb.checked = false);
+                                fetchRolesOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                const roleName = f.name.value || `Role ID ${f.id.value}`;
+                                showNotificationWithFallback(`❌ Failed to update role "${roleName}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
 
                 document.getElementById('delete-role-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        await fetch(`/api/roles?id=${f.id.value}`, { method: 'DELETE' });
-                        fetchAndRender();
+                        try {
+                                const response = await fetch(`/api/roles?id=${f.id.value}`, { method: 'DELETE' });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`🗑️ Role with ID "${f.id.value}" deleted successfully at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                fetchRolesOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to delete role with ID "${f.id.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
         });
+
+        // Simple fallback notification system for admin pages
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
+        }
 </script>
 
 {{> footer }}

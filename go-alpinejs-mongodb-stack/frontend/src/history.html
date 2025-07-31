@@ -1,14 +1,14 @@
 {{> head }} {{> header }}
 
-<div class="flex-grow">
+<div class="history-main-container">
         <!-- Hero Section -->
-        <section class="py-16 w-full bg-primary-blue">
-                <div class="max-w-7xl mx-auto px-4">
-                        <div class="text-center text-white">
-                                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight" x-text="window.Lang.t('LoginHistory_Title')">
+        <section class="history-hero-section">
+                <div class="history-hero-container">
+                        <div class="history-hero-content">
+                                <h1 class="history-hero-title" x-text="window.Lang.t('LoginHistory_Title')">
                                         LOGIN HISTORY
                                 </h1>
-                                <p class="text-xl font-light leading-relaxed opacity-90" x-text="window.Lang.t('Track_Your_Account')">
+                                <p class="history-hero-subtitle" x-text="window.Lang.t('Track_Your_Account')">
                                         Track your account activity and login sessions
                                 </p>
                         </div>
@@ -16,33 +16,33 @@
         </section>
 
         <!-- Main Content -->
-        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 bg-bright-blue">
+        <main class="history-main-content">
                 <!-- History Form -->
-                <section class="p-8" x-data="loginHistoryForm()">
-                        <div class="bg-white rounded-lg shadow-md p-8">
-                                <div class="mb-8">
-                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4" x-text="window.Lang.t('Search_Login_History')">Search Login History</h2>
-                                        <p class="text-gray-600 mt-2" x-text="window.Lang.t('Filter_And_View')">Filter and view your recent login activity</p>
+                <section x-data="loginHistoryForm()">
+                        <div class="history-form-container">
+                                <div class="history-form-header">
+                                        <h2 class="history-form-title" x-text="window.Lang.t('Search_Login_History')">Search Login History</h2>
+                                        <p class="history-form-subtitle" x-text="window.Lang.t('Filter_And_View')">Filter and view your recent login activity</p>
                                 </div>
 
-                                <form @submit.prevent="submit" class="space-y-6">
+                                <form @submit.prevent="submit" class="history-form">
                                         <!-- Search Parameters -->
-                                        <div class="space-y-6">
-                                                <h3 class="text-lg font-semibold text-gray-900" x-text="window.Lang.t('Search_Parameters')">Search Parameters</h3>
-                                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                                        <div>
-                                                                <label for="after" class="block text-sm font-semibold text-gray-900 mb-2" x-text="window.Lang.t('LoginHistory_After')">After Date</label>
+                                        <div class="history-search-section">
+                                                <h3 class="history-search-title" x-text="window.Lang.t('Search_Parameters')">Search Parameters</h3>
+                                                <div class="history-search-grid">
+                                                        <div class="history-form-field-container">
+                                                                <label for="after" class="history-form-label" x-text="window.Lang.t('LoginHistory_After')">After Date</label>
                                                                 <input
                                                                         type="date"
                                                                         id="after"
                                                                         name="after"
                                                                         x-model="after"
                                                                         :max="maxDate"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                                                        class="history-form-input"
                                                                 />
                                                         </div>
-                                                        <div>
-                                                                <label for="limit" class="block text-sm font-semibold text-gray-900 mb-2" x-text="window.Lang.t('LoginHistory_Limit')">Limit</label>
+                                                        <div class="history-form-field-container">
+                                                                <label for="limit" class="history-form-label" x-text="window.Lang.t('LoginHistory_Limit')">Limit</label>
                                                                 <input
                                                                         type="number"
                                                                         id="limit"
@@ -50,26 +50,23 @@
                                                                         min="1"
                                                                         max="100"
                                                                         x-model.number="limit"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                                                        class="history-form-input"
                                                                         placeholder="Number of records (1-100)"
                                                                 />
                                                         </div>
                                                 </div>
                                         </div>
 
-                                        <!-- Messages -->
-                                        <p x-show="successMessage" x-text="window.Lang.t(successMessage)" class="p-3 bg-green-100 text-green-800 rounded-lg" x-cloak></p>
-                                        <p x-show="errorMessage" x-text="window.Lang.t(errorMessage)" class="p-3 bg-red-100 text-red-800 rounded-lg" x-cloak></p>
 
                                         <!-- Submit Button -->
-                                        <div class="flex justify-end pt-6">
+                                        <div class="history-submit-container">
                                                 <button
                                                         type="submit"
                                                         :disabled="loading"
-                                                        class="px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2"
-                                                        :class="{ 'pointer-events-none': loading }"
+                                                        class="history-submit-button"
+                                                        :class="{ 'history-submit-button-disabled': loading }"
                                                 >
-                                                        <svg x-show="loading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                        <svg x-show="loading" class="history-loading-spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                                         </svg>
@@ -81,30 +78,30 @@
 
                                 <!-- History Results -->
                                 <template x-if="records.length">
-                                        <div class="mt-8">
-                                                <div class="bg-gray-50 rounded-lg p-6 border-l-4 border-l-teal">
-                                                        <h3 class="text-lg font-semibold text-gray-900 mb-6" x-text="window.Lang.t('Login_History_Results')">Login History Results</h3>
-                                                        <div class="space-y-4">
+                                        <div class="history-results-container">
+                                                <div class="history-results-content">
+                                                        <h3 class="history-results-title" x-text="window.Lang.t('Login_History_Results')">Login History Results</h3>
+                                                        <div class="history-records-list">
                                                                 <template x-for="rec in records" :key="rec.ID">
-                                                                        <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200">
-                                                                                <div class="flex items-center justify-between mb-2">
-                                                                                        <div class="flex items-center space-x-3">
-                                                                                                <div class="flex-shrink-0">
-                                                                                                        <div :class="rec.Success ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium">
+                                                                        <div class="history-record-item">
+                                                                                <div class="history-record-header">
+                                                                                        <div class="history-record-left-section">
+                                                                                                <div class="history-record-status-container">
+                                                                                                        <div :class="rec.Success ? 'history-status-success' : 'history-status-failure'" class="history-status-badge">
                                                                                                                 <span x-text="rec.Success ? window.Lang.t('LoginHistory_Success') : window.Lang.t('LoginHistory_Failure')"></span>
                                                                                                         </div>
                                                                                                 </div>
-                                                                                                <div class="text-sm font-medium text-gray-900" x-text="formatDate(rec.Timestamp)"></div>
+                                                                                                <div class="history-record-timestamp" x-text="formatDate(rec.Timestamp)"></div>
                                                                                         </div>
                                                                                 </div>
-                                                                                <div class="text-sm text-gray-600 space-y-1">
-                                                                                        <div class="flex items-center space-x-2">
-                                                                                                <span class="font-medium">IP:</span>
-                                                                                                <span x-text="rec.IP"></span>
+                                                                                <div class="history-record-details">
+                                                                                        <div class="history-record-detail-row">
+                                                                                                <span class="history-record-detail-label">IP:</span>
+                                                                                                <span class="history-record-detail-value" x-text="rec.IP"></span>
                                                                                         </div>
-                                                                                        <div class="flex items-start space-x-2">
-                                                                                                <span class="font-medium">User Agent:</span>
-                                                                                                <span x-text="rec.UserAgent" class="break-all"></span>
+                                                                                        <div class="history-record-detail-row-start">
+                                                                                                <span class="history-record-detail-label">User Agent:</span>
+                                                                                                <span x-text="rec.UserAgent" class="history-record-detail-value-breakable"></span>
                                                                                         </div>
                                                                                 </div>
                                                                         </div>
@@ -129,8 +126,6 @@
                         maxDate: new Date().toISOString().slice(0, 10),
                         limit: 50,
                         loading: false,
-                        errorMessage: '',
-                        successMessage: '',
                         records: [],
 
                         formatDate(ts) {
@@ -138,8 +133,6 @@
                         },
 
                         async submit() {
-                                this.errorMessage = '';
-                                this.successMessage = '';
                                 this.records = [];
                                 this.loading = true;
 
@@ -156,26 +149,122 @@
                                         const res = await fetch('/api/history?' + params);
                                         if (!res.ok) {
                                                 const err = await res.json().catch(() => ({}));
-                                                this.errorMessage =
-                                                        err.lang_code || window.Lang.t('Generic_Error_Server');
+                                                const currentTime = new Date().toLocaleTimeString();
+                                                const errorMsg = window.Lang.t(err.lang_code || 'Generic_Error_Server');
+                                                showNotificationWithFallback(`❌ Failed to load history at ${currentTime}: ${errorMsg}`, 'error', 6000);
                                                 return;
                                         }
 
                                         const data = await res.json();
                                         if (!data.records || data.records.length === 0) {
                                                 this.records = [];
-                                                this.successMessage = 'Generic_Zero_Results';
+                                                const currentTime = new Date().toLocaleTimeString();
+                                                showNotificationWithFallback(`📭 No history records found for the selected criteria at ${currentTime}`, 'info', 4000);
                                         } else {
                                                 this.records = data.records;
-                                                this.successMessage = data.lang_code || '';
+                                                const currentTime = new Date().toLocaleTimeString();
+                                                const recordCount = data.records.length;
+                                                showNotificationWithFallback(`✅ Successfully loaded ${recordCount} history record${recordCount !== 1 ? 's' : ''} at ${currentTime}`, 'success', 5000);
                                         }
-                                } catch {
-                                        this.errorMessage = window.Lang.t('Generic_Error_Server');
+                                } catch (error) {
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Network error while loading history at ${currentTime}: ${error.message || 'Connection failed'}`, 'error', 6000);
                                 } finally {
                                         this.loading = false;
                                 }
                         },
                 };
+        }
+
+        // Simple fallback notification system for history page
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else if (type === 'info') {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                } else {
+                        notification.className += ' bg-gray-50 border-gray-400 text-gray-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                type === 'info' ?
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
         }
 </script>
 

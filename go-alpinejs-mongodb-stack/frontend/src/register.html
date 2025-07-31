@@ -2,16 +2,16 @@
 
 <div class="flex-grow">
         <!-- Hero Section -->
-        <section class="py-16 w-full bg-primary-blue">
+        <section class="py-16 w-full theme-bg-sub-alt">
                 <div class="max-w-7xl mx-auto px-4">
-                        <div class="text-center text-white">
+                        <div class="text-center">
                                 <h1
-                                        class="text-4xl md:text-5xl font-bold mb-4 tracking-tight"
+                                        class="text-4xl md:text-5xl font-bold mb-4 tracking-tight theme-text-main"
                                         x-text="window.Lang.t('Register_TitlePage')"
                                 >
                                         REGISTER
                                 </h1>
-                                <p class="text-xl font-light leading-relaxed opacity-90">
+                                <p class="text-xl font-light leading-relaxed opacity-90 theme-text">
                                         <span x-text="window.Lang.t('Register_Hero_Subtitle')">Join our community and start your fashion journey</span>
                                 </p>
                         </div>
@@ -19,15 +19,15 @@
         </section>
 
         <!-- Main Content -->
-        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 bg-bright-blue">
+        <main class="max-w-4xl mx-auto mt-8 mb-16 rounded-lg shadow-xl overflow-hidden relative z-10 theme-bg-sub-alt">
                 <!-- Registration Form -->
                 <section class="p-8">
-                        <div class="bg-white rounded-lg shadow-md p-8">
+                        <div class="theme-bg rounded-lg shadow-md p-8">
                                 <div class="mb-8">
-                                        <h2 class="text-3xl font-bold text-gray-900 border-b border-gray-200 pb-4">
+                                        <h2 class="text-3xl font-bold theme-text pb-4" style="border-bottom: 1px solid var(--sub-color);">
                                                 <span x-text="window.Lang.t('Register_Form_Title')">Create Your Account</span>
                                         </h2>
-                                        <p class="text-gray-600 mt-2" x-text="window.Lang.t('Register_Form_Subtitle')">Fill in your details to get started</p>
+                                        <p class="theme-text-sub mt-2" x-text="window.Lang.t('Register_Form_Subtitle')">Fill in your details to get started</p>
                                 </div>
 
                                 <form
@@ -38,7 +38,7 @@
                                 >
                                         <!-- Personal Information -->
                                         <div class="space-y-6">
-                                                <h3 class="text-lg font-semibold text-gray-900">
+                                                <h3 class="text-lg font-semibold theme-text">
                                                         <span x-text="window.Lang.t('Register_PersonalInfo')">Personal Information</span>
                                                 </h3>
                                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -54,7 +54,7 @@
                                                                         type="text"
                                                                         required
                                                                         minlength="1"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         x-bind:placeholder="window.Lang.t('Register_FirstNamePlaceholder')"
                                                                         x-model="firstName"
                                                                 />
@@ -62,7 +62,7 @@
                                                         <div>
                                                                 <label
                                                                         for="surname"
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="form-label"
                                                                         x-text="window.Lang.t('Register_Surname')"
                                                                 ></label>
                                                                 <input
@@ -71,7 +71,7 @@
                                                                         type="text"
                                                                         required
                                                                         minlength="1"
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         x-bind:placeholder="window.Lang.t('Register_SurnamePlaceholder')"
                                                                         x-model="surname"
                                                                 />
@@ -81,12 +81,12 @@
 
                                         <!-- Account Credentials -->
                                         <div class="space-y-6">
-                                                <h3 class="text-lg font-semibold text-gray-900" x-text="window.Lang.t('Register_AccountCredentials')">Account Credentials</h3>
+                                                <h3 class="text-lg font-semibold theme-text" x-text="window.Lang.t('Register_AccountCredentials')">Account Credentials</h3>
                                                 <div class="space-y-4">
                                                         <div>
                                                                 <label
                                                                         for="email"
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="form-label"
                                                                         x-text="window.Lang.t('Register_Email')"
                                                                 ></label>
                                                                 <input
@@ -94,7 +94,7 @@
                                                                         name="email"
                                                                         type="email"
                                                                         required
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         x-bind:placeholder="window.Lang.t('Register_EmailPlaceholder')"
                                                                         x-model="email"
                                                                 />
@@ -102,7 +102,7 @@
                                                         <div>
                                                                 <label
                                                                         for="emailRepeat"
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="form-label"
                                                                         x-text="window.Lang.t('Register_EmailRepeat')"
                                                                 ></label>
                                                                 <input
@@ -110,7 +110,7 @@
                                                                         name="emailRepeat"
                                                                         type="email"
                                                                         required
-                                                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
+                                                                        class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         x-bind:placeholder="window.Lang.t('Register_EmailRepeatPlaceholder')"
                                                                         x-model="emailRepeat"
                                                                 />
@@ -120,7 +120,7 @@
                                                         <div class="relative">
                                                                 <label
                                                                         for="password"
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="form-label"
                                                                         x-text="window.Lang.t('Register_Password')"
                                                                 ></label>
                                                                 <input
@@ -129,14 +129,14 @@
                                                                         :type="showPassword ? 'text' : 'password'"
                                                                         required
                                                                         minlength="8"
-                                                                        class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
+                                                                        class="w-full px-4 py-3 pr-12 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         x-bind:placeholder="window.Lang.t('Register_PasswordPlaceholder')"
                                                                         x-model="password"
                                                                 />
                                                                 <button
                                                                         type="button"
                                                                         @click="showPassword = !showPassword"
-                                                                        class="absolute right-3 top-9 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
+                                                                        class="absolute right-3 top-9 p-1 theme-text-sub hover:theme-text focus:outline-none focus:theme-text transition-colors"
                                                                         :title="showPassword ? window.Lang.t('Register_HidePassword') : window.Lang.t('Register_ShowPassword')"
                                                                 >
                                                                         <svg
@@ -193,7 +193,7 @@
                                                         <div class="relative">
                                                                 <label
                                                                         for="passwordRepeat"
-                                                                        class="block text-sm font-semibold text-gray-900 mb-2"
+                                                                        class="form-label"
                                                                         x-text="window.Lang.t('Register_PasswordRepeat')"
                                                                 ></label>
                                                                 <input
@@ -202,14 +202,14 @@
                                                                         :type="showPasswordRepeat ? 'text' : 'password'"
                                                                         required
                                                                         minlength="8"
-                                                                        class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-300 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors placeholder-gray-500"
+                                                                        class="w-full px-4 py-3 pr-12 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
                                                                         x-bind:placeholder="window.Lang.t('Register_PasswordRepeatPlaceholder')"
                                                                         x-model="passwordRepeat"
                                                                 />
                                                                 <button
                                                                         type="button"
                                                                         @click="showPasswordRepeat = !showPasswordRepeat"
-                                                                        class="absolute right-3 top-9 p-1 text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600 transition-colors"
+                                                                        class="absolute right-3 top-9 p-1 theme-text-sub hover:theme-text focus:outline-none focus:theme-text transition-colors"
                                                                         :title="showPasswordRepeat ? window.Lang.t('Register_HidePassword') : window.Lang.t('Register_ShowPassword')"
                                                                 >
                                                                         <svg
@@ -267,8 +267,8 @@
                                         </div>
 
                                         <!-- Terms & Conditions -->
-                                        <div class="bg-gray-50 rounded-lg p-6 border-l-4 border-l-teal">
-                                                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                                        <div class="theme-bg-sub-alt rounded-lg p-6 border-l-4 theme-border-main">
+                                                <h3 class="text-lg font-semibold theme-text mb-4">
                                                         <span x-text="window.Lang.t('Register_TermsConditions')">Terms & Conditions</span>
                                                 </h3>
                                                 <div class="space-y-4">
@@ -279,14 +279,14 @@
                                                                         x-model="acceptedTerms"
                                                                         :value="true"
                                                                         required
-                                                                        class="mt-1 w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                                                        class="mt-1 w-5 h-5 theme-text-main theme-border rounded focus:ring-main focus:ring-2"
                                                                 />
-                                                                <span class="text-sm text-gray-700">
+                                                                <span class="text-sm theme-text">
                                                                         <span x-text="window.Lang.t('Register_AgreeToThe')">I agree to the</span>
                                                                         <a
                                                                                 href="/terms"
                                                                                 target="_blank"
-                                                                                class="text-blue-600 underline hover:text-blue-800 font-medium"
+                                                                                class="theme-text-main underline hover:theme-text font-medium"
                                                                                 x-text="window.Lang.t('Register_Terms')"
                                                                                 >Terms of Service</a
                                                                         >
@@ -299,14 +299,14 @@
                                                                         x-model="acceptedPrivacy"
                                                                         :value="true"
                                                                         required
-                                                                        class="mt-1 w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                                                        class="mt-1 w-5 h-5 theme-text-main theme-border rounded focus:ring-main focus:ring-2"
                                                                 />
-                                                                <span class="text-sm text-gray-700">
+                                                                <span class="text-sm theme-text">
                                                                         <span x-text="window.Lang.t('Register_AgreeToThe')">I agree to the</span>
                                                                         <a
                                                                                 href="/privacy"
                                                                                 target="_blank"
-                                                                                class="text-blue-600 underline hover:text-blue-800 font-medium"
+                                                                                class="theme-text-main underline hover:theme-text font-medium"
                                                                                 x-text="window.Lang.t('Register_Privacy')"
                                                                                 >Privacy Policy</a
                                                                         >
@@ -315,26 +315,13 @@
                                                 </div>
                                         </div>
 
-                                        <!-- Messages -->
-                                        <p
-                                                x-show="successMessage"
-                                                x-text="successMessage"
-                                                class="p-3 bg-green-100 text-green-800 rounded"
-                                                x-cloak
-                                        ></p>
-                                        <p
-                                                x-show="errorMessage"
-                                                x-text="errorMessage"
-                                                class="p-3 bg-red-100 text-red-800 rounded"
-                                                x-cloak
-                                        ></p>
 
                                         <!-- Submit Button -->
                                         <div class="flex justify-end pt-6">
                                                 <button
                                                         type="submit"
                                                         :disabled="loading"
-                                                        class="px-8 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2"
+                                                        class="px-8 py-3 rounded-lg theme-bg-main theme-text-bg font-semibold hover:theme-bg-sub disabled:opacity-50 transition-colors duration-300 flex items-center space-x-2"
                                                         :class="{ 'pointer-events-none': loading }"
                                                 >
                                                         <svg
@@ -381,19 +368,19 @@
         input:-webkit-autofill:hover,
         input:-webkit-autofill:focus,
         input:-webkit-autofill:active {
-                -webkit-box-shadow: 0 0 0 30px #f9fafb inset !important;
-                -webkit-text-fill-color: #111827 !important;
+                -webkit-box-shadow: 0 0 0 30px var(--sub-alt-color) inset !important;
+                -webkit-text-fill-color: var(--text-color) !important;
                 transition: background-color 5000s ease-in-out 0s !important;
         }
 
         input::placeholder {
-                color: #6b7280 !important;
+                color: var(--sub-color) !important;
                 opacity: 1 !important;
         }
 
         input[type='email']::placeholder,
         input[type='password']::placeholder {
-                color: #4b5563 !important;
+                color: var(--sub-color) !important;
                 opacity: 1 !important;
                 font-weight: 400;
         }
@@ -406,7 +393,7 @@
                         'surname',
                         'email',
                         'password',
-                ]);
+                ], true);
 
                 return {
                         firstName: '',
@@ -419,13 +406,9 @@
                         showPasswordRepeat: false,
                         acceptedTerms: false,
                         acceptedPrivacy: false,
-                        errorMessage: '',
-                        successMessage: '',
                         loading: false,
 
                         async submit() {
-                                this.errorMessage = '';
-                                this.successMessage = '';
                                 this.firstName = this.firstName.trim();
                                 this.surname = this.surname.trim();
                                 this.email = this.email.trim().toLowerCase();
@@ -439,31 +422,38 @@
                                         !this.password ||
                                         !this.passwordRepeat
                                 ) {
-                                        this.errorMessage = window.Lang.t('Register_Error_RequiredField');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Registration failed at ${currentTime}: All fields are required. Please fill in all information.`, 'error', 6000);
                                         return;
                                 }
                                 if (!/.+@.+\..+/.test(this.email)) {
-                                        this.errorMessage = window.Lang.t('Generic_Error_InvalidEmail');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Invalid email format at ${currentTime}: Please enter a valid email address (e.g., user@example.com).`, 'error', 6000);
                                         return;
                                 }
                                 if (this.email !== this.emailRepeat) {
-                                        this.errorMessage = window.Lang.t('Generic_Error_EmailMismatch');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Email mismatch at ${currentTime}: The email addresses don't match. Please check and try again.`, 'error', 6000);
                                         return;
                                 }
                                 if (this.password.length < 8) {
-                                        this.errorMessage = window.Lang.t('Register_Error_WeakPassword');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Weak password at ${currentTime}: Password must be at least 8 characters long for security.`, 'error', 6000);
                                         return;
                                 }
                                 if (this.password !== this.passwordRepeat) {
-                                        this.errorMessage = window.Lang.t('Register_Error_PasswordMismatch');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Password mismatch at ${currentTime}: The passwords don't match. Please check and try again.`, 'error', 6000);
                                         return;
                                 }
                                 if (!this.acceptedTerms) {
-                                        this.errorMessage = window.Lang.t('Register_Error_Terms');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Terms required at ${currentTime}: Please accept the Terms of Service to continue registration.`, 'error', 6000);
                                         return;
                                 }
                                 if (!this.acceptedPrivacy) {
-                                        this.errorMessage = window.Lang.t('Register_Error_Privacy');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Privacy policy required at ${currentTime}: Please accept the Privacy Policy to continue registration.`, 'error', 6000);
                                         return;
                                 }
 
@@ -477,10 +467,13 @@
                                                 password: this.password,
                                         });
 
-                                        this.successMessage = handler.successMessage;
-                                        this.errorMessage = handler.errorMessage;
-
-                                        if (!this.errorMessage) {
+                                        if (!handler.errorMessage) {
+                                                // Registration successful
+                                                const currentTime = new Date().toLocaleTimeString();
+                                                const userName = this.firstName || 'User';
+                                                showNotificationWithFallback(`🎉 Welcome ${userName}! Registration completed successfully at ${currentTime}. You can now sign in to your account!`, 'success', 7000);
+                                                
+                                                // Clear form fields
                                                 this.firstName =
                                                         this.surname =
                                                         this.email =
@@ -491,9 +484,27 @@
                                                 this.acceptedTerms = false;
                                                 this.acceptedPrivacy = false;
                                         }
-                                } catch {
-                                        this.errorMessage = handler.errorMessage;
-                                        this.successMessage = '';
+                                } catch (error) {
+                                        // Enhanced error handling with timestamps
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        let errorMessage = 'Registration failed';
+                                        
+                                        if (error && error.message) {
+                                                errorMessage = error.message;
+                                        } else if (handler.errorMessage) {
+                                                errorMessage = handler.errorMessage;
+                                        }
+                                        
+                                        // Customize message based on common registration errors
+                                        if (errorMessage.toLowerCase().includes('email') && errorMessage.toLowerCase().includes('exist')) {
+                                                showNotificationWithFallback(`📧 Email already registered at ${currentTime}: This email is already in use. Please try logging in or use a different email.`, 'error', 6000);
+                                        } else if (errorMessage.toLowerCase().includes('validation')) {
+                                                showNotificationWithFallback(`❌ Validation error at ${currentTime}: Please check your information and try again.`, 'error', 6000);
+                                        } else if (errorMessage.toLowerCase().includes('server')) {
+                                                showNotificationWithFallback(`🔧 Server error at ${currentTime}: Registration temporarily unavailable. Please try again in a few moments.`, 'error', 6000);
+                                        } else {
+                                                showNotificationWithFallback(`❌ Registration failed at ${currentTime}: ${errorMessage}`, 'error', 6000);
+                                        }
                                 } finally {
                                         this.loading = false;
                                 }
@@ -504,6 +515,97 @@
         document.addEventListener('alpine:init', () => {
                 Alpine.data('registerForm', registerForm);
         });
+
+        // Simple fallback notification system for register page
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else if (type === 'info') {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                } else {
+                        notification.className += ' bg-gray-50 border-gray-400 text-gray-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                type === 'info' ?
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
+        }
 </script>
 
 {{> footer }}
