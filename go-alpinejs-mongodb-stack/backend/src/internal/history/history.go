@@ -56,7 +56,6 @@ func LoginHistoryHandler(w http.ResponseWriter, r *http.Request) {
 		SetSort(bson.D{{Key: "timestamp", Value: -1}}).
 		SetLimit(limit)
 
-	// Use FindManyDecodedIn to get the LoginAttempts
 	attempts, err := db.FindManyDecodedIn[models.LoginAttempt]("logins", filter, opts)
 	if err != nil {
 		respond.ServerErrorWithText(w)
