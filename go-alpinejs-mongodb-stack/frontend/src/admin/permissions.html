@@ -272,6 +272,20 @@
                         populateCheckboxs(perms);
                 };
 
+                const fetchPermissionsOnly = async () => {
+                        const permRes = await fetch('/api/permissions');
+                        const perms = await permRes.json();
+                        allPerms = perms;
+                        renderPermissions(perms);
+                        populateCheckboxs(perms);
+                };
+
+                const fetchRolesOnly = async () => {
+                        const roleRes = await fetch('/api/roles/full');
+                        const roles = await roleRes.json();
+                        renderRoles(roles);
+                };
+
                 const renderPermissions = (perms) => {
                         const list = document.getElementById('permissions-list');
                         list.innerHTML = '';
@@ -337,73 +351,221 @@
                 document.getElementById('add-permission-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        await fetch('/api/permissions', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: f.name.value, description: f.description.value }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const response = await fetch('/api/permissions', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ name: f.name.value, description: f.description.value }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`✅ Permission "${f.name.value}" added successfully at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                fetchPermissionsOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to add permission "${f.name.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
                 document.getElementById('update-permission-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        await fetch('/api/permissions', {
-                                method: 'PATCH',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                        name: f.name.value,
-                                        new_name: f.new_name.value,
-                                        description: f.description.value,
-                                }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const response = await fetch('/api/permissions', {
+                                        method: 'PATCH',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({
+                                                name: f.name.value,
+                                                new_name: f.new_name.value,
+                                                description: f.description.value,
+                                        }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                const newName = f.new_name.value || f.name.value;
+                                showNotificationWithFallback(`🔄 Permission "${f.name.value}" updated to "${newName}" successfully at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                fetchPermissionsOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to update permission "${f.name.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
                 document.getElementById('delete-permission-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        await fetch('/api/permissions', {
-                                method: 'DELETE',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: f.name.value }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const response = await fetch('/api/permissions', {
+                                        method: 'DELETE',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ name: f.name.value }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`🗑️ Permission "${f.name.value}" deleted successfully at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                fetchPermissionsOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to delete permission "${f.name.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
 
                 document.getElementById('add-role-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        const selected = Array.from(document.querySelectorAll('#add-role-perms input:checked')).map(
-                                (i) => i.value
-                        );
-                        await fetch('/api/roles', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: f.name.value, permissions: selected }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const selected = Array.from(document.querySelectorAll('#add-role-perms input:checked')).map(
+                                        (i) => i.value
+                                );
+                                const response = await fetch('/api/roles', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ name: f.name.value, permissions: selected }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                const permCount = selected.length;
+                                showNotificationWithFallback(`✅ Role "${f.name.value}" added successfully with ${permCount} permission${permCount !== 1 ? 's' : ''} at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                document.querySelectorAll('#add-role-perms input:checked').forEach(cb => cb.checked = false);
+                                fetchRolesOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to add role "${f.name.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
 
                 document.getElementById('update-role-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        const selected = Array.from(document.querySelectorAll('#update-role-perms input:checked')).map(
-                                (i) => i.value
-                        );
-                        await fetch(`/api/roles?id=${f.id.value}`, {
-                                method: 'PATCH',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ name: f.name.value, permissions: selected }),
-                        });
-                        fetchAndRender();
+                        try {
+                                const selected = Array.from(document.querySelectorAll('#update-role-perms input:checked')).map(
+                                        (i) => i.value
+                                );
+                                const response = await fetch(`/api/roles?id=${f.id.value}`, {
+                                        method: 'PATCH',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({ name: f.name.value, permissions: selected }),
+                                });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                const permCount = selected.length;
+                                const roleName = f.name.value || `Role ID ${f.id.value}`;
+                                showNotificationWithFallback(`🔄 Role "${roleName}" updated successfully with ${permCount} permission${permCount !== 1 ? 's' : ''} at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                document.querySelectorAll('#update-role-perms input:checked').forEach(cb => cb.checked = false);
+                                fetchRolesOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                const roleName = f.name.value || `Role ID ${f.id.value}`;
+                                showNotificationWithFallback(`❌ Failed to update role "${roleName}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
 
                 document.getElementById('delete-role-form').onsubmit = async (e) => {
                         e.preventDefault();
                         const f = e.target;
-                        await fetch(`/api/roles?id=${f.id.value}`, { method: 'DELETE' });
-                        fetchAndRender();
+                        try {
+                                const response = await fetch(`/api/roles?id=${f.id.value}`, { method: 'DELETE' });
+                                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`🗑️ Role with ID "${f.id.value}" deleted successfully at ${currentTime}`, 'success', 5000);
+                                f.reset();
+                                fetchRolesOnly();
+                        } catch (error) {
+                                const currentTime = new Date().toLocaleTimeString();
+                                showNotificationWithFallback(`❌ Failed to delete role with ID "${f.id.value}" at ${currentTime}: ${error.message}`, 'error', 6000);
+                        }
                 };
         });
+
+        // Simple fallback notification system for admin pages
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
+        }
 </script>
 
 {{> footer }}

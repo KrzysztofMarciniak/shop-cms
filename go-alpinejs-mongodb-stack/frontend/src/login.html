@@ -42,29 +42,31 @@
                                                                         x-text="window.Lang.t('Login_Email')"
                                                                         >Email Address</label
                                                                 >
-                                                                <input
-                                                                        id="email"
-                                                                        name="email"
-                                                                        type="email"
-                                                                        required
-                                                                        class="login-form-input"
-                                                                        placeholder="Enter your email address"
-                                                                        x-model="email"
-                                                                />
-                                                                <div class="input-icon">
-                                                                        <svg
-                                                                                class="w-5 h-5"
-                                                                                fill="none"
-                                                                                stroke="currentColor"
-                                                                                viewBox="0 0 24 24"
-                                                                        >
-                                                                                <path
-                                                                                        stroke-linecap="round"
-                                                                                        stroke-linejoin="round"
-                                                                                        stroke-width="2"
-                                                                                        d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
-                                                                                />
-                                                                        </svg>
+                                                                <div class="relative">
+                                                                        <input
+                                                                                id="email"
+                                                                                name="email"
+                                                                                type="email"
+                                                                                required
+                                                                                class="login-form-input pr-10"
+                                                                                placeholder="Enter your email address"
+                                                                                x-model="email"
+                                                                        />
+                                                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                                                                <svg
+                                                                                        class="w-5 h-5 text-gray-400"
+                                                                                        fill="none"
+                                                                                        stroke="currentColor"
+                                                                                        viewBox="0 0 24 24"
+                                                                                >
+                                                                                        <path
+                                                                                                stroke-linecap="round"
+                                                                                                stroke-linejoin="round"
+                                                                                                stroke-width="2"
+                                                                                                d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
+                                                                                        />
+                                                                                </svg>
+                                                                        </div>
                                                                 </div>
                                                         </div>
                                                         <div class="input-group">
@@ -132,19 +134,6 @@
                                                 </div>
                                         </div>
 
-                                        <!-- Messages -->
-                                        <p
-                                                x-show="successMessage"
-                                                x-text="successMessage"
-                                                class="login-success-message"
-                                                x-cloak
-                                        ></p>
-                                        <p
-                                                x-show="errorMessage"
-                                                x-text="errorMessage"
-                                                class="login-error-message"
-                                                x-cloak
-                                        ></p>
 
                                         <!-- Submit Button -->
                                         <div class="login-submit-container">
@@ -206,44 +195,91 @@
 
 <script>
         function loginForm() {
-                const handler = window.useFormHandler('/api/login', 'POST', ['email', 'password', 'rememberme']);
-
                 return {
                         email: '',
                         password: '',
                         showPassword: false,
                         rememberme: false,
-                        errorMessage: '',
-                        successMessage: '',
                         loading: false,
 
                         async submit() {
-                                this.errorMessage = '';
-                                this.successMessage = '';
-
                                 if (!/.+@.+\..+/.test(this.email)) {
-                                        this.errorMessage = window.Lang.t('Generic_Error_InvalidEmail');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Invalid email format at ${currentTime}. Please enter a valid email address.`, 'error', 6000);
                                         return;
                                 }
 
                                 this.loading = true;
 
                                 try {
-                                        await handler.handle({
-                                                email: this.email.trim().toLowerCase(),
-                                                password: this.password,
-                                                rememberme: this.rememberme,
+                                        const response = await fetch('/api/login', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                credentials: 'include',
+                                                body: JSON.stringify({
+                                                        email: this.email.trim().toLowerCase(),
+                                                        password: this.password,
+                                                        rememberme: this.rememberme,
+                                                }),
                                         });
 
-                                        this.errorMessage = handler.errorMessage;
-                                        this.successMessage = handler.successMessage;
+                                        const currentTime = new Date().toLocaleTimeString();
 
-                                        if (!this.errorMessage) {
-                                                window.location.href = '/';
+                                        if (!response.ok) {
+                                                let errorMessage = 'Login failed';
+                                                let notificationIcon = '❌';
+                                                
+                                                try {
+                                                        const errorData = await response.json();
+                                                        errorMessage = errorData.message || errorData.error || `HTTP ${response.status}`;
+                                                } catch (e) {
+                                                        errorMessage = `HTTP ${response.status}`;
+                                                }
+
+                                                // Customize message based on status code
+                                                if (response.status === 401) {
+                                                        notificationIcon = '🔒';
+                                                        errorMessage = 'Invalid email or password. Please check your credentials and try again.';
+                                                } else if (response.status === 429) {
+                                                        notificationIcon = '⏰';
+                                                        errorMessage = 'Too many login attempts. Please wait a moment before trying again.';
+                                                } else if (response.status === 403) {
+                                                        notificationIcon = '🚫';
+                                                        errorMessage = 'Account access denied. Please contact support if this continues.';
+                                                } else if (response.status >= 500) {
+                                                        notificationIcon = '🔧';
+                                                        errorMessage = 'Server error. Please try again in a few moments.';
+                                                }
+
+                                                showNotificationWithFallback(`${notificationIcon} Login failed at ${currentTime}: ${errorMessage}`, 'error', 6000);
+                                                return;
                                         }
-                                } catch {
-                                        this.errorMessage = handler.errorMessage;
-                                        this.successMessage = '';
+
+                                        // Login successful - store success data for home page notification
+                                        let loginData = { 
+                                                success: true, 
+                                                time: currentTime,
+                                                userName: null 
+                                        };
+                                        
+                                        try {
+                                                const userData = await response.json();
+                                                if (userData && userData.user && userData.user.firstName) {
+                                                        loginData.userName = userData.user.firstName;
+                                                }
+                                        } catch (e) {
+                                                // If no user data, use generic message
+                                        }
+                                        
+                                        // Store login success data in sessionStorage for home page
+                                        sessionStorage.setItem('loginSuccess', JSON.stringify(loginData));
+                                        
+                                        // Redirect immediately to home page
+                                        window.location.href = '/';
+
+                                } catch (error) {
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Network error during login at ${currentTime}: ${error.message || 'Connection failed'}`, 'error', 6000);
                                 } finally {
                                         this.loading = false;
                                 }
@@ -254,6 +290,97 @@
         document.addEventListener('alpine:init', () => {
                 Alpine.data('loginForm', loginForm);
         });
+
+        // Simple fallback notification system for login page
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else if (type === 'info') {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                } else {
+                        notification.className += ' bg-gray-50 border-gray-400 text-gray-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                type === 'info' ?
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
+        }
 </script>
 
 {{> footer }}

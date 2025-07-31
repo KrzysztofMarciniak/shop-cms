@@ -90,14 +90,48 @@ func UpdatePermissionHandler(w http.ResponseWriter, r *http.Request) {
 		respond.UnauthorizedWithText(w)
 		return
 	}
-	var req models.Permission
+	var req struct {
+		Name        string `json:"name"`
+		NewName     string `json:"new_name"`
+		Description string `json:"description"`
+	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil || req.Name == "" {
 		respond.BadRequest(w, "invalid input")
 		return
 	}
-	update := bson.M{"$set": bson.M{
+	
+	// Prepare update fields
+	updateFields := bson.M{
 		"description": req.Description,
-	}}
+	}
+	
+	// If new_name is provided and different from current name, update it
+	if req.NewName != "" && req.NewName != req.Name {
+		// Check if new name already exists
+		count, err := db.CountInCached("permissions", bson.M{"name": req.NewName})
+		if err != nil {
+			respond.ServerErrorWithText(w)
+			return
+		}
+		if count > 0 {
+			respond.BadRequest(w, "permission name already exists")
+			return
+		}
+		
+		// Update the name
+		updateFields["name"] = req.NewName
+		
+		// Update all roles that reference the old permission name
+		roleFilter := bson.M{"permissions": req.Name}
+		roleUpdate := bson.M{"$set": bson.M{"permissions.$": req.NewName}}
+		_, err = db.UpdateManyIn("roles", roleFilter, roleUpdate)
+		if err != nil {
+			respond.ServerErrorWithText(w)
+			return
+		}
+	}
+	
+	update := bson.M{"$set": updateFields}
 	_, err := db.UpdateOneIn("permissions", bson.M{"name": req.Name}, update)
 	if err != nil {
 		respond.ServerErrorWithText(w)

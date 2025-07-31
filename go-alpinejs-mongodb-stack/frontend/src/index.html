@@ -1,6 +1,6 @@
 {{> head }} {{> header }}
 
-<div x-data="homeApp()" x-init="loadProducts()">
+<div x-data="homeApp()" x-init="init(); loadProducts()">
         <!-- Hero Section -->
         <section class="index-hero-section">
                 <div class="index-hero-image-container">
@@ -354,6 +354,40 @@
                         limit: 12,
                         hasMore: true,
 
+                        init() {
+                                // Check for login success notification
+                                this.checkLoginSuccess();
+                        },
+
+                        checkLoginSuccess() {
+                                const loginSuccess = sessionStorage.getItem('loginSuccess');
+                                if (loginSuccess) {
+                                        try {
+                                                const loginData = JSON.parse(loginSuccess);
+                                                if (loginData.success) {
+                                                        // Remove the stored data
+                                                        sessionStorage.removeItem('loginSuccess');
+                                                        
+                                                        // Show success notification
+                                                        let message;
+                                                        if (loginData.userName) {
+                                                                message = `🎉 Welcome back, ${loginData.userName}! Login successful at ${loginData.time}. Happy shopping!`;
+                                                        } else {
+                                                                message = `🎉 Welcome back! Login successful at ${loginData.time}. Happy shopping!`;
+                                                        }
+                                                        
+                                                        // Small delay to ensure page is loaded
+                                                        setTimeout(() => {
+                                                                showNotificationWithFallback(message, 'success', 5000);
+                                                        }, 500);
+                                                }
+                                        } catch (e) {
+                                                // Invalid login data, ignore
+                                                sessionStorage.removeItem('loginSuccess');
+                                        }
+                                }
+                        },
+
                         async loadProducts() {
                                 this.loading = true;
                                 this.error = '';
@@ -394,5 +428,96 @@
                                 }
                         },
                 };
+        }
+
+        // Simple fallback notification system for home page
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else if (type === 'info') {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                } else {
+                        notification.className += ' bg-gray-50 border-gray-400 text-gray-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                type === 'info' ?
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
         }
 </script>

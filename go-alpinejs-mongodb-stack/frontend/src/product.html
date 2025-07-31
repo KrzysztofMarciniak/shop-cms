@@ -2,34 +2,6 @@
 
 <div class="product-main-container" x-data="productApp()" x-init="loadProduct()">
 
-        <!-- Notification Toast -->
-        <div x-show="notification.show" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-2" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform translate-y-2" class="product-notification-container">
-                <div class="product-notification-content" :class="notification.type === 'success' ? 'product-notification-success' : notification.type === 'error' ? 'product-notification-error' : 'product-notification-info'">
-                        <div class="product-notification-inner">
-                                <div class="product-notification-icon-container">
-                                        <svg x-show="notification.type === 'success'" class="product-notification-icon-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                        <svg x-show="notification.type === 'error'" class="product-notification-icon-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                        <svg x-show="notification.type === 'info'" class="product-notification-icon-info" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                </div>
-                                <div class="product-notification-message">
-                                        <p class="product-notification-text" x-text="notification.message"></p>
-                                </div>
-                                <div class="product-notification-close-container">
-                                        <button @click="notification.show = false" class="product-notification-close-button">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                                </svg>
-                                        </button>
-                                </div>
-                        </div>
-                </div>
-        </div>
 
         <!-- Loading State -->
         <template x-if="loading">
@@ -314,21 +286,8 @@
                         error: '',
                         quantity: 1,
                         addingToCart: false,
-                        notification: {
-                                show: false,
-                                message: '',
-                                type: 'success' // 'success', 'error', 'info'
-                        },
-
                         showNotification(message, type = 'success') {
-                                this.notification.message = message;
-                                this.notification.type = type;
-                                this.notification.show = true;
-                                
-                                // Auto-hide after 4 seconds
-                                setTimeout(() => {
-                                        this.notification.show = false;
-                                }, 4000);
+                                showNotificationWithFallback(message, type);
                         },
 
                         async loadProduct() {
@@ -389,8 +348,11 @@
                                                 throw new Error(msg || 'Failed to add to cart');
                                         }
 
-                                        // Show success notification
-                                        this.showNotification('Added to cart successfully!', 'success');
+                                        // Show success notification with timestamp
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.product.Name || 'Product';
+                                        const quantityText = this.quantity > 1 ? ` (${this.quantity} items)` : '';
+                                        this.showNotification(`🛒 ${productName}${quantityText} added to cart successfully at ${currentTime}!`, 'success');
                                         
                                         // Update cart count in localStorage (increment by quantity)
                                         const currentCount = parseInt(localStorage.getItem('cartItemCount') || '0', 10);

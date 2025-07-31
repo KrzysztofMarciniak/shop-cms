@@ -25,34 +25,6 @@
                 </div>
         </div>
 
-        <!-- Notification Toast -->
-        <div x-show="notification.show" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-2" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform translate-y-2" class="cart-notification-container">
-                <div class="cart-notification-content" :class="notification.type === 'success' ? 'cart-notification-success' : notification.type === 'error' ? 'cart-notification-error' : 'cart-notification-info'">
-                        <div class="cart-notification-inner">
-                                <div class="cart-notification-icon-container">
-                                        <svg x-show="notification.type === 'success'" class="cart-notification-icon-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                        <svg x-show="notification.type === 'error'" class="cart-notification-icon-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                        <svg x-show="notification.type === 'info'" class="cart-notification-icon-info" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                </div>
-                                <div class="cart-notification-message">
-                                        <p class="cart-notification-text" x-text="notification.message"></p>
-                                </div>
-                                <div class="cart-notification-close-container">
-                                        <button @click="notification.show = false" class="cart-notification-close-button">
-                                                <svg class="cart-notification-close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                                </svg>
-                                        </button>
-                                </div>
-                        </div>
-                </div>
-        </div>
 
         <!-- Main Content -->
         <div class="cart-content-wrapper">
@@ -268,21 +240,8 @@
                         showTooltip: {},
                         showCheckoutTooltip: false,
                         clearingCart: false,
-                        notification: {
-                                show: false,
-                                message: '',
-                                type: 'success' // 'success', 'error', 'info'
-                        },
-
                         showNotification(message, type = 'success') {
-                                this.notification.message = message;
-                                this.notification.type = type;
-                                this.notification.show = true;
-                                
-                                // Auto-hide after 4 seconds
-                                setTimeout(() => {
-                                        this.notification.show = false;
-                                }, 4000);
+                                showNotificationWithFallback(message, type);
                         },
 
                         updateLocalStorageCart() {
@@ -369,7 +328,9 @@
                                         this.cart.items[index].quantity = quantity;
                                         await this.loadCart();
                                 } catch (e) {
-                                        this.showNotification(e.message || 'Error updating item', 'error');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.cart.items[index]?.name || 'Product';
+                                        this.showNotification(`❌ Failed to update ${productName} quantity at ${currentTime}: ${e.message || 'Unknown error occurred'}`, 'error');
                                         await this.loadCart();
                                 } finally {
                                         this.updating[index] = false;
@@ -393,12 +354,17 @@
                                                 throw new Error(msg || 'Failed to toggle item');
                                         }
                                         await this.loadCart();
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.cart.items[index]?.name || 'Product';
+                                        const statusText = wasActive ? 'activated' : 'deactivated';
                                         this.showNotification(
-                                                `Item ${!wasActive ? 'deactivated' : 'activated'} successfully`,
+                                                `✅ ${productName} ${statusText} successfully at ${currentTime}!`,
                                                 'success'
                                         );
                                 } catch (e) {
-                                        this.showNotification(e.message || 'Error toggling item', 'error');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.cart.items[index]?.name || 'Product';
+                                        this.showNotification(`❌ Failed to toggle ${productName} status at ${currentTime}: ${e.message || 'Unknown error occurred'}`, 'error');
                                         await this.loadCart();
                                 } finally {
                                         this.updating[index] = false;
@@ -420,11 +386,14 @@
                                                 const msg = await res.text();
                                                 throw new Error(msg || 'Failed to remove item');
                                         }
+                                        const productName = this.cart.items[index]?.name || 'Product';
                                         this.cart.items.splice(index, 1);
                                         await this.loadCart();
-                                        this.showNotification('Item removed successfully', 'success');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        this.showNotification(`🗑️ ${productName} removed from cart successfully at ${currentTime}!`, 'success');
                                 } catch (e) {
-                                        this.showNotification(e.message || 'Error removing item', 'error');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        this.showNotification(`❌ Failed to remove item from cart at ${currentTime}: ${e.message || 'Unknown error occurred'}`, 'error');
                                         await this.loadCart();
                                 } finally {
                                         this.updating[index] = false;
@@ -456,7 +425,8 @@
                                         // Update localStorage with cleared cart data
                                         this.updateLocalStorageCart();
                                 } catch (e) {
-                                        this.showNotification(e.message || 'Error clearing cart', 'error');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        this.showNotification(`❌ Failed to clear cart at ${currentTime}: ${e.message || 'Unknown error occurred'}`, 'error');
                                         await this.loadCart();
                                 } finally {
                                         this.clearingCart = false;
@@ -474,6 +444,97 @@
                         hour: '2-digit',
                         minute: '2-digit',
                 });
+        }
+
+        // Simple fallback notification system for cart page
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else if (type === 'info') {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                } else {
+                        notification.className += ' bg-gray-50 border-gray-400 text-gray-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                type === 'info' ?
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
         }
 </script>
 

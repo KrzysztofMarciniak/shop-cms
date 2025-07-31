@@ -315,19 +315,6 @@
                                                 </div>
                                         </div>
 
-                                        <!-- Messages -->
-                                        <p
-                                                x-show="successMessage"
-                                                x-text="successMessage"
-                                                class="p-3 theme-bg-success theme-text-success rounded"
-                                                x-cloak
-                                        ></p>
-                                        <p
-                                                x-show="errorMessage"
-                                                x-text="errorMessage"
-                                                class="p-3 theme-bg-error theme-text-error rounded"
-                                                x-cloak
-                                        ></p>
 
                                         <!-- Submit Button -->
                                         <div class="flex justify-end pt-6">
@@ -406,7 +393,7 @@
                         'surname',
                         'email',
                         'password',
-                ]);
+                ], true);
 
                 return {
                         firstName: '',
@@ -419,13 +406,9 @@
                         showPasswordRepeat: false,
                         acceptedTerms: false,
                         acceptedPrivacy: false,
-                        errorMessage: '',
-                        successMessage: '',
                         loading: false,
 
                         async submit() {
-                                this.errorMessage = '';
-                                this.successMessage = '';
                                 this.firstName = this.firstName.trim();
                                 this.surname = this.surname.trim();
                                 this.email = this.email.trim().toLowerCase();
@@ -439,31 +422,38 @@
                                         !this.password ||
                                         !this.passwordRepeat
                                 ) {
-                                        this.errorMessage = window.Lang.t('Register_Error_RequiredField');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Registration failed at ${currentTime}: All fields are required. Please fill in all information.`, 'error', 6000);
                                         return;
                                 }
                                 if (!/.+@.+\..+/.test(this.email)) {
-                                        this.errorMessage = window.Lang.t('Generic_Error_InvalidEmail');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Invalid email format at ${currentTime}: Please enter a valid email address (e.g., user@example.com).`, 'error', 6000);
                                         return;
                                 }
                                 if (this.email !== this.emailRepeat) {
-                                        this.errorMessage = window.Lang.t('Generic_Error_EmailMismatch');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Email mismatch at ${currentTime}: The email addresses don't match. Please check and try again.`, 'error', 6000);
                                         return;
                                 }
                                 if (this.password.length < 8) {
-                                        this.errorMessage = window.Lang.t('Register_Error_WeakPassword');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Weak password at ${currentTime}: Password must be at least 8 characters long for security.`, 'error', 6000);
                                         return;
                                 }
                                 if (this.password !== this.passwordRepeat) {
-                                        this.errorMessage = window.Lang.t('Register_Error_PasswordMismatch');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Password mismatch at ${currentTime}: The passwords don't match. Please check and try again.`, 'error', 6000);
                                         return;
                                 }
                                 if (!this.acceptedTerms) {
-                                        this.errorMessage = window.Lang.t('Register_Error_Terms');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Terms required at ${currentTime}: Please accept the Terms of Service to continue registration.`, 'error', 6000);
                                         return;
                                 }
                                 if (!this.acceptedPrivacy) {
-                                        this.errorMessage = window.Lang.t('Register_Error_Privacy');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Privacy policy required at ${currentTime}: Please accept the Privacy Policy to continue registration.`, 'error', 6000);
                                         return;
                                 }
 
@@ -477,10 +467,13 @@
                                                 password: this.password,
                                         });
 
-                                        this.successMessage = handler.successMessage;
-                                        this.errorMessage = handler.errorMessage;
-
-                                        if (!this.errorMessage) {
+                                        if (!handler.errorMessage) {
+                                                // Registration successful
+                                                const currentTime = new Date().toLocaleTimeString();
+                                                const userName = this.firstName || 'User';
+                                                showNotificationWithFallback(`🎉 Welcome ${userName}! Registration completed successfully at ${currentTime}. You can now sign in to your account!`, 'success', 7000);
+                                                
+                                                // Clear form fields
                                                 this.firstName =
                                                         this.surname =
                                                         this.email =
@@ -491,9 +484,27 @@
                                                 this.acceptedTerms = false;
                                                 this.acceptedPrivacy = false;
                                         }
-                                } catch {
-                                        this.errorMessage = handler.errorMessage;
-                                        this.successMessage = '';
+                                } catch (error) {
+                                        // Enhanced error handling with timestamps
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        let errorMessage = 'Registration failed';
+                                        
+                                        if (error && error.message) {
+                                                errorMessage = error.message;
+                                        } else if (handler.errorMessage) {
+                                                errorMessage = handler.errorMessage;
+                                        }
+                                        
+                                        // Customize message based on common registration errors
+                                        if (errorMessage.toLowerCase().includes('email') && errorMessage.toLowerCase().includes('exist')) {
+                                                showNotificationWithFallback(`📧 Email already registered at ${currentTime}: This email is already in use. Please try logging in or use a different email.`, 'error', 6000);
+                                        } else if (errorMessage.toLowerCase().includes('validation')) {
+                                                showNotificationWithFallback(`❌ Validation error at ${currentTime}: Please check your information and try again.`, 'error', 6000);
+                                        } else if (errorMessage.toLowerCase().includes('server')) {
+                                                showNotificationWithFallback(`🔧 Server error at ${currentTime}: Registration temporarily unavailable. Please try again in a few moments.`, 'error', 6000);
+                                        } else {
+                                                showNotificationWithFallback(`❌ Registration failed at ${currentTime}: ${errorMessage}`, 'error', 6000);
+                                        }
                                 } finally {
                                         this.loading = false;
                                 }
@@ -504,6 +515,97 @@
         document.addEventListener('alpine:init', () => {
                 Alpine.data('registerForm', registerForm);
         });
+
+        // Simple fallback notification system for register page
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else if (type === 'info') {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                } else {
+                        notification.className += ' bg-gray-50 border-gray-400 text-gray-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                type === 'info' ?
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
+        }
 </script>
 
 {{> footer }}

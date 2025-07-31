@@ -336,16 +336,6 @@
                                                                 </div>
                                                         </form>
 
-                                                        <!-- Messages -->
-                                                        <template x-if="message">
-                                                                <div class="mt-6">
-                                                                        <div
-                                                                                class="p-4 rounded-lg border"
-                                                                                :class="messageType === 'error' ? 'theme-bg-error theme-border-error theme-text-error' : 'theme-bg-success theme-border-main theme-text-success'"
-                                                                                x-text="message"
-                                                                        ></div>
-                                                                </div>
-                                                        </template>
                                                 </div>
 
                                                 <!-- Change History -->
@@ -606,7 +596,7 @@
                                                                         type="text"
                                                                         x-model="newProduct.Currency"
                                                                         class="w-full px-4 py-3 rounded-lg border theme-border theme-bg-sub-alt focus:outline-none focus:ring-2 focus:ring-main transition-colors theme-text-sub"
-                                                                        placeholder="usd / eur / pln"
+                                                                        placeholder="usd (default if empty)"
                                                                 />
                                                         </div>
                                                 </div>
@@ -646,16 +636,6 @@
                                                         </button>
                                                 </div>
 
-                                                <!-- Add Product Messages -->
-                                                <template x-if="messageAdd">
-                                                        <div class="mt-6">
-                                                                <div
-                                                                        class="p-4 rounded-lg border"
-                                                                        :class="messageAddType === 'error' ? 'theme-bg-error theme-border-error theme-text-error' : 'theme-bg-success theme-border-main theme-text-success'"
-                                                                        x-text="messageAdd"
-                                                                ></div>
-                                                        </div>
-                                                </template>
                                         </form>
                                 </div>
                         </div>
@@ -669,8 +649,6 @@
                         list: [],
                         selected: null,
                         selectedHistory: [],
-                        message: '',
-                        messageType: '',
                         page: 1,
                         limit: 20,
                         total: 0,
@@ -684,13 +662,10 @@
                                 InStock: null,
                                 Active: true,
                         },
-                        messageAdd: '',
-                        messageAddType: '',
                         get totalPages() {
                                 return Math.ceil(this.total / this.limit) || 1;
                         },
                         async loadBasic() {
-                                this.message = '';
                                 try {
                                         const res = await fetch(`/api/products?page=${this.page}`);
                                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -700,13 +675,12 @@
                                         this.total = data.total || 0;
                                         this.selected = null;
                                 } catch (e) {
-                                        this.message = `Load failed: ${e.message}`;
-                                        this.messageType = 'error';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Failed to load products at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         async viewProduct(id) {
                                 if (!id) return;
-                                this.message = '';
                                 try {
                                         const [res1, res2] = await Promise.all([
                                                 fetch(`/api/products/view?id=${id}`),
@@ -716,13 +690,12 @@
                                         this.selected = await res1.json();
                                         this.selectedHistory = await res2.json();
                                 } catch (e) {
-                                        this.message = `View failed: ${e.message}`;
-                                        this.messageType = 'error';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Failed to load product details at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         async updateProduct() {
                                 if (!this.selected || !this.selected.SKU) return;
-                                this.message = '';
                                 try {
                                         const res = await fetch('/api/products', {
                                                 method: 'PATCH',
@@ -730,19 +703,19 @@
                                                 body: JSON.stringify(this.selected),
                                         });
                                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                        this.message = 'Updated successfully.';
-                                        this.messageType = 'success';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`✅ Product "${this.selected.Name}" updated successfully at ${currentTime}`, 'success', 5000);
                                         await this.loadBasic();
                                         this.selected = null;
                                         this.selectedHistory = [];
                                 } catch (e) {
-                                        this.message = `Update failed: ${e.message}`;
-                                        this.messageType = 'error';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.selected?.Name || 'Unknown product';
+                                        showNotificationWithFallback(`❌ Failed to update "${productName}" at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         async deleteProduct() {
                                 if (!this.selected || !this.selected.SKU) return;
-                                this.message = '';
                                 try {
                                         const res = await fetch('/api/products', {
                                                 method: 'DELETE',
@@ -750,32 +723,63 @@
                                                 body: JSON.stringify({ sku: this.selected.SKU }),
                                         });
                                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                        this.message = 'Deleted successfully.';
-                                        this.messageType = 'success';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.selected?.Name || 'Product';
+                                        showNotificationWithFallback(`🗑️ Product "${productName}" deleted successfully at ${currentTime}`, 'success', 5000);
                                         this.selected = null;
                                         this.selectedHistory = [];
                                         await this.loadBasic();
                                 } catch (e) {
-                                        this.message = `Delete failed: ${e.message}`;
-                                        this.messageType = 'error';
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const productName = this.selected?.Name || 'Unknown product';
+                                        showNotificationWithFallback(`❌ Failed to delete "${productName}" at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         async addProduct() {
-                                this.messageAdd = '';
+                                console.log('addProduct called!', this.newProduct);
                                 try {
+                                        // Validate required fields
+                                        if (!this.newProduct.SKU || !this.newProduct.Name || !this.newProduct.Price || !this.newProduct.InStock) {
+                                                window.showGlobalNotification('Please fill in all required fields (SKU, Name, Price, Stock)', 'error');
+                                                return;
+                                        }
+                                        
+                                        // Set default currency if empty
+                                        if (!this.newProduct.Currency || this.newProduct.Currency.trim() === '') {
+                                                this.newProduct.Currency = 'usd';
+                                        }
+                                        
+                                        console.log('Making API request...');
+                                        console.log('Request data:', JSON.stringify(this.newProduct, null, 2));
                                         const res = await fetch('/api/products', {
                                                 method: 'POST',
                                                 headers: { 'Content-Type': 'application/json' },
                                                 body: JSON.stringify(this.newProduct),
                                         });
-                                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                        this.messageAdd = 'Product added successfully.';
-                                        this.messageAddType = 'success';
+                                        console.log('API response:', res);
+                                        
+                                        if (!res.ok) {
+                                                let errorText;
+                                                try {
+                                                        const errorJson = await res.json();
+                                                        errorText = errorJson.message || errorJson.error || JSON.stringify(errorJson);
+                                                        console.error('API error (JSON):', errorJson);
+                                                } catch (e) {
+                                                        errorText = await res.text();
+                                                        console.error('API error (text):', errorText);
+                                                }
+                                                throw new Error(`HTTP ${res.status}: ${errorText}`);
+                                        }
+                                        
+                                        // Show notification
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`✅ Product "${this.newProduct.Name}" added successfully at ${currentTime}`, 'success', 5000);
                                         this.resetNewProduct();
                                         await this.loadBasic();
                                 } catch (e) {
-                                        this.messageAdd = `Add failed: ${e.message}`;
-                                        this.messageAddType = 'error';
+                                        console.error('Add product error:', e);
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`❌ Failed to add product at ${currentTime}: ${e.message}`, 'error', 6000);
                                 }
                         },
                         resetNewProduct() {
@@ -791,6 +795,98 @@
                                 };
                         },
                 };
+        }
+
+        // Register the Alpine.js component
+        document.addEventListener('alpine:init', () => {
+                Alpine.data('productsApp', productsApp);
+        });
+
+        // Simple fallback notification system for admin pages
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
         }
 </script>
 

@@ -67,11 +67,6 @@
                                                 </div>
                                         </template>
                                         
-                                        <template x-if="errorMessage">
-                                                <div class="admin-error-container">
-                                                        <p class="admin-error-text" x-text="errorMessage"></p>
-                                                </div>
-                                        </template>
 
                                         <!-- User Table -->
                                         <div class="admin-table-container" x-show="users.length > 0">
@@ -470,7 +465,6 @@
                         limit: 50,
                         hasFull: false,
                         loading: false,
-                        errorMessage: '',
                         fullProfile: null,
                         newPassword: '',
                         showAdminPassword: false,
@@ -480,8 +474,7 @@
 
                         initializeHandlers() {
                                 if (!window.Lang?.t) {
-                                        this.errorMessage =
-                                                'Language translation function is not defined. Please check your scripts.';
+                                        window.showGlobalNotification('Language translation function is not defined. Please check your scripts.', 'error');
                                         console.error('window.Lang.t is undefined');
                                         return false;
                                 }
@@ -490,7 +483,6 @@
 
                         async fetchUsers() {
                                 this.loading = true;
-                                this.errorMessage = '';
                                 try {
                                         console.log('Fetching users for page:', this.page);
                                         const response = await fetch(`/api/users?page=${this.page}`, {
@@ -511,10 +503,10 @@
                                 } catch (error) {
                                         console.error('Fetch users error:', error);
                                         this.users = [];
-                                        this.errorMessage =
-                                                error.message && window.Lang.t(error.message)
+                                        const errorMsg = error.message && window.Lang.t(error.message)
                                                         ? window.Lang.t(error.message)
                                                         : window.Lang.t('Generic_Error_Server');
+                                        window.showGlobalNotification(errorMsg, 'error');
                                 } finally {
                                         this.loading = false;
                                 }
@@ -565,13 +557,15 @@
                                                 throw new Error(errorData.lang_code || 'Server error');
                                         }
                                         this.newPassword = '';
-                                        this.errorMessage = window.Lang.t('UserUpdate_Success');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`🔑 Password reset successfully for ${p.firstName} ${p.surname} at ${currentTime}`, 'success', 5000);
                                 } catch (error) {
                                         console.error('Password update error:', error);
-                                        this.errorMessage =
-                                                error.message && window.Lang.t(error.message)
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const errorMsg = error.message && window.Lang.t(error.message)
                                                         ? window.Lang.t(error.message)
                                                         : window.Lang.t('Generic_Error_Server');
+                                        showNotificationWithFallback(`❌ Failed to reset password for ${p.firstName} ${p.surname} at ${currentTime}: ${errorMsg}`, 'error', 6000);
                                 }
                         },
 
@@ -591,15 +585,20 @@
                                                 const errorData = await response.json();
                                                 throw new Error(errorData.lang_code || 'Server error');
                                         }
-                                        this.errorMessage = window.Lang.t('UserUpdate_Success');
-                                        // Refetch the full profile to reflect changes
-                                        this.loadFullProfile(p.id);
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`👤 Roles updated successfully for ${p.firstName} ${p.surname} at ${currentTime}`, 'success', 5000);
+                                        // Update the main user list locally (no network request needed)
+                                        const userIndex = this.users.findIndex((user) => user.id === p.id);
+                                        if (userIndex !== -1) {
+                                                this.users[userIndex].roles = p.roles;
+                                        }
                                 } catch (error) {
                                         console.error('Role update error:', error);
-                                        this.errorMessage =
-                                                error.message && window.Lang.t(error.message)
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const errorMsg = error.message && window.Lang.t(error.message)
                                                         ? window.Lang.t(error.message)
                                                         : window.Lang.t('Generic_Error_Server');
+                                        showNotificationWithFallback(`❌ Failed to update roles for ${p.firstName} ${p.surname} at ${currentTime}: ${errorMsg}`, 'error', 6000);
                                 }
                         },
 
@@ -623,37 +622,23 @@
                                                 const errorData = await response.json();
                                                 throw new Error(errorData.lang_code || 'Server error');
                                         }
-                                        this.errorMessage = window.Lang.t('UserUpdate_Success');
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        showNotificationWithFallback(`✅ Profile updated successfully for ${p.firstName} ${p.surname} at ${currentTime}`, 'success', 5000);
 
-                                        // Fetch general info after update
-                                        const generalResponse = await fetch(`/api/users/${p.id}`, {
-                                                method: 'GET',
-                                                headers: {
-                                                        Accept: 'application/json',
-                                                },
-                                                credentials: 'include',
-                                        });
-                                        if (!generalResponse.ok) {
-                                                const errorData = await generalResponse.json();
-                                                throw new Error(errorData.lang_code || 'Server error');
-                                        }
-                                        const data = await generalResponse.json();
-
-                                        // Update the main user list
+                                        // Update the main user list locally (no network request needed)
                                         const userIndex = this.users.findIndex((user) => user.id === p.id);
                                         if (userIndex !== -1) {
-                                                this.users[userIndex].firstName = data.firstName;
-                                                this.users[userIndex].surname = data.surname;
+                                                this.users[userIndex].firstName = p.firstName;
+                                                this.users[userIndex].surname = p.surname;
+                                                this.users[userIndex].email = p.email;
                                         }
-
-                                        // Refetch the full profile
-                                        this.loadFullProfile(p.id);
                                 } catch (error) {
                                         console.error('Admin update error:', error);
-                                        this.errorMessage =
-                                                error.message && window.Lang.t(error.message)
+                                        const currentTime = new Date().toLocaleTimeString();
+                                        const errorMsg = error.message && window.Lang.t(error.message)
                                                         ? window.Lang.t(error.message)
                                                         : window.Lang.t('Generic_Error_Server');
+                                        showNotificationWithFallback(`❌ Failed to update profile for ${p.firstName} ${p.surname} at ${currentTime}: ${errorMsg}`, 'error', 6000);
                                 }
                         },
 
@@ -735,6 +720,93 @@
                                 }
                         },
                 };
+        }
+
+        // Simple fallback notification system for admin pages
+        function showNotificationWithFallback(message, type = 'success', duration = 5000) {
+                // Try the global notification system first
+                if (window.showGlobalNotification && window.globalNotificationState) {
+                        window.showGlobalNotification(message, type, duration);
+                        
+                        // Check if it's working after a short delay
+                        setTimeout(() => {
+                                const notificationEl = document.querySelector('[x-show="notification.show"]');
+                                const isVisible = notificationEl && window.getComputedStyle(notificationEl).display !== 'none';
+                                
+                                if (!isVisible) {
+                                        // Global system isn't working, use fallback
+                                        showFallbackNotification(message, type, duration);
+                                }
+                        }, 200);
+                } else {
+                        // Global system not available, use fallback
+                        showFallbackNotification(message, type, duration);
+                }
+        }
+        
+        function showFallbackNotification(message, type, duration) {
+                // Remove any existing fallback notifications
+                const existing = document.getElementById('fallback-notification');
+                if (existing) {
+                        existing.remove();
+                }
+                
+                // Create our own notification element
+                const notification = document.createElement('div');
+                notification.id = 'fallback-notification';
+                notification.className = `fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border-l-4 transition-all duration-300 transform translate-x-full`;
+                
+                // Style based on type
+                if (type === 'success') {
+                        notification.className += ' bg-green-50 border-green-400 text-green-800';
+                } else if (type === 'error') {
+                        notification.className += ' bg-red-50 border-red-400 text-red-800';
+                } else {
+                        notification.className += ' bg-blue-50 border-blue-400 text-blue-800';
+                }
+                
+                notification.innerHTML = `
+                        <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                        ${type === 'success' ? 
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' :
+                                                '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                                        }
+                                </div>
+                                <div class="ml-3 flex-1">
+                                        <p class="text-sm font-medium">${message}</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="inline-flex text-gray-400 hover:text-gray-600 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                        </button>
+                                </div>
+                        </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Animate in
+                requestAnimationFrame(() => {
+                        notification.classList.remove('translate-x-full');
+                        notification.classList.add('translate-x-0');
+                });
+                
+                // Auto-hide after duration
+                if (duration > 0) {
+                        setTimeout(() => {
+                                if (notification.parentElement) {
+                                        notification.classList.add('translate-x-full');
+                                        setTimeout(() => {
+                                                if (notification.parentElement) {
+                                                        notification.remove();
+                                                }
+                                        }, 300);
+                                }
+                        }, duration);
+                }
         }
 </script>
 {{> footer }}
