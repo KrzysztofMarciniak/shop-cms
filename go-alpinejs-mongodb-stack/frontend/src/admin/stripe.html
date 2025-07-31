@@ -1,21 +1,38 @@
 {{> head }} {{> header }}
 
-<div x-data="stripeKeys()" x-init="fetchKeys()" style="flex-grow: 1">
+<div
+        x-data="stripeAdmin()"
+        x-init="init()"
+        style="
+                flex-grow: 1;
+                font-family:
+                        system-ui,
+                        -apple-system,
+                        'Segoe UI',
+                        Roboto,
+                        'Helvetica Neue',
+                        Arial;
+        "
+>
         <!-- Header -->
         <section style="padding: 2rem; text-align: center; background: #222; color: #fff">
-                <h1 style="font-size: 2rem; margin-bottom: 0.5rem">Stripe Keys</h1>
-                <p>Manage Stripe public and private keys</p>
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem">Stripe Admin</h1>
+                <p>Manage Stripe keys & webhook secrets</p>
         </section>
 
         <!-- Main -->
-        <main style="max-width: 900px; margin: 2rem auto; background: #f9f9f9; border-radius: 8px; padding: 2rem">
+        <main
+                style="
+                        max-width: 1000px;
+                        margin: 2rem auto;
+                        background: #fff;
+                        border-radius: 8px;
+                        padding: 2rem;
+                        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+                "
+        >
+                <!-- Keys -->
                 <section>
-                        <div style="margin-bottom: 2rem">
-                                <h2 style="font-size: 1.5rem">Keys Management</h2>
-                                <p style="color: #555">View and manage your Stripe keys</p>
-                        </div>
-
-                        <!-- Controls -->
                         <div
                                 style="
                                         display: flex;
@@ -24,66 +41,86 @@
                                         margin-bottom: 1rem;
                                 "
                         >
-                                <h3 style="font-size: 1.1rem">Current Keys</h3>
-                                <button @click="fetchKeys()">Refresh</button>
+                                <div>
+                                        <h2 style="margin: 0 0 0.25rem 0">Keys Management</h2>
+                                        <p style="margin: 0; color: #666">
+                                                View and manage your Stripe public & private keys
+                                        </p>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem">
+                                        <button type="button" @click="fetchKeys()">Refresh Keys</button>
+                                </div>
                         </div>
 
-                        <!-- Empty State -->
                         <template x-if="keys.length === 0">
-                                <div style="padding: 1rem; border: 1px solid #ccc; border-radius: 5px">
+                                <div
+                                        style="
+                                                padding: 1rem;
+                                                border: 1px solid #e5e7eb;
+                                                border-radius: 6px;
+                                                margin-bottom: 1rem;
+                                        "
+                                >
                                         No keys found.
                                 </div>
                         </template>
 
-                        <!-- Keys Grid -->
                         <div
                                 style="
                                         display: grid;
-                                        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                                        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
                                         gap: 1rem;
+                                        margin-bottom: 1.5rem;
                                 "
                                 x-show="keys.length > 0"
                         >
                                 <template x-for="(k, idx) in keys" :key="k.id || idx">
-                                        <div style="border: 1px solid #ccc; border-radius: 5px; padding: 1rem">
+                                        <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem">
                                                 <div
                                                         style="
                                                                 display: flex;
                                                                 justify-content: space-between;
-                                                                align-items: center;
+                                                                align-items: start;
                                                                 margin-bottom: 0.5rem;
                                                         "
                                                 >
                                                         <div>
                                                                 <div
-                                                                        style="font-weight: bold"
+                                                                        style="font-weight: 600"
                                                                         x-text="capitalize(k.type) + ' Key'"
                                                                 ></div>
                                                                 <div
-                                                                        style="font-size: 0.8rem; color: #666"
+                                                                        style="
+                                                                                margin-top: 0.25rem;
+                                                                                color: #666;
+                                                                                font-size: 0.85rem;
+                                                                        "
                                                                         x-text="'ID: ' + k.id"
                                                                 ></div>
                                                         </div>
                                                         <div>
                                                                 <span
                                                                         x-text="k.isActive ? 'Active' : 'Inactive'"
-                                                                        :style="k.isActive ? 'color:green;font-weight:bold;' : 'color:red;font-weight:bold;'"
+                                                                        :style="k.isActive ? 'color:green;font-weight:600;' : 'color:#c02626;font-weight:600;'"
                                                                 ></span>
                                                         </div>
                                                 </div>
 
                                                 <div
                                                         style="
-                                                                font-family: monospace;
+                                                                font-family:
+                                                                        ui-monospace, SFMono-Regular, Menlo, Monaco,
+                                                                        'Roboto Mono', monospace;
                                                                 font-size: 0.9rem;
                                                                 word-break: break-all;
+                                                                color: #111;
                                                         "
                                                         x-text="k.key"
                                                 ></div>
 
                                                 <div
                                                         style="
-                                                                margin-top: 0.5rem;
+                                                                margin-top: 0.6rem;
                                                                 display: flex;
                                                                 gap: 0.5rem;
                                                                 flex-wrap: wrap;
@@ -99,7 +136,7 @@
                                                         >
                                                                 Deactivate
                                                         </button>
-                                                        <button style="color: red" @click="deleteKey(k.id, k.type)">
+                                                        <button style="color: #c02626" @click="deleteKey(k.id, k.type)">
                                                                 Delete
                                                         </button>
                                                 </div>
@@ -107,31 +144,181 @@
                                 </template>
                         </div>
 
-                        <!-- Add Key Form -->
-                        <div style="margin-top: 2rem; padding: 1rem; border: 1px solid #ccc; border-radius: 5px">
-                                <form @submit.prevent="addKey()">
-                                        <h4 style="margin-bottom: 1rem">Add Key</h4>
-
-                                        <div style="margin-bottom: 1rem">
-                                                <label>Key Type</label><br />
-                                                <select x-model="newKeyType" required>
-                                                        <option value="public">Public Key</option>
-                                                        <option value="private">Private Key</option>
+                        <!-- Add Key -->
+                        <div style="padding: 1rem; border: 1px solid #e5e7eb; border-radius: 6px">
+                                <form
+                                        @submit.prevent="addKey()"
+                                        style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center"
+                                >
+                                        <div style="min-width: 200px">
+                                                <label style="display: block; font-size: 0.9rem; margin-bottom: 0.25rem"
+                                                        >Key Type</label
+                                                >
+                                                <select
+                                                        x-model="newKeyType"
+                                                        style="
+                                                                width: 100%;
+                                                                padding: 0.5rem;
+                                                                border: 1px solid #d1d5db;
+                                                                border-radius: 6px;
+                                                        "
+                                                >
+                                                        <option value="public">Public</option>
+                                                        <option value="private">Private</option>
                                                 </select>
                                         </div>
 
-                                        <div style="margin-bottom: 1rem">
-                                                <label>Key Value</label><br />
+                                        <div style="flex: 1; min-width: 280px">
+                                                <label style="display: block; font-size: 0.9rem; margin-bottom: 0.25rem"
+                                                        >Key Value</label
+                                                >
                                                 <input
-                                                        type="text"
                                                         x-model="newKeyValue"
-                                                        required
-                                                        placeholder="Enter key"
-                                                        style="width: 100%"
+                                                        type="text"
+                                                        placeholder="sk_test_..."
+                                                        style="
+                                                                width: 100%;
+                                                                padding: 0.5rem;
+                                                                border: 1px solid #d1d5db;
+                                                                border-radius: 6px;
+                                                        "
                                                 />
                                         </div>
 
-                                        <button type="submit">Add Key</button>
+                                        <div>
+                                                <button type="submit">Add Key</button>
+                                        </div>
+                                </form>
+                        </div>
+                </section>
+
+                <!-- Divider -->
+                <div style="height: 1px; background: #f3f4f6; margin: 2rem 0"></div>
+
+                <!-- Webhooks -->
+                <section>
+                        <div
+                                style="
+                                        display: flex;
+                                        justify-content: space-between;
+                                        align-items: center;
+                                        margin-bottom: 1rem;
+                                "
+                        >
+                                <div>
+                                        <h2 style="margin: 0 0 0.25rem 0">Webhook Secrets</h2>
+                                        <p style="margin: 0; color: #666">Manage Stripe webhook signing secrets</p>
+                                </div>
+                                <div>
+                                        <button type="button" @click="fetchWebhooks()">Refresh Webhooks</button>
+                                </div>
+                        </div>
+
+                        <template x-if="webhooks.length === 0">
+                                <div
+                                        style="
+                                                padding: 1rem;
+                                                border: 1px solid #e5e7eb;
+                                                border-radius: 6px;
+                                                margin-bottom: 1rem;
+                                        "
+                                >
+                                        No webhook secrets found.
+                                </div>
+                        </template>
+
+                        <div
+                                style="
+                                        display: grid;
+                                        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                                        gap: 1rem;
+                                        margin-bottom: 1.5rem;
+                                "
+                                x-show="webhooks.length > 0"
+                        >
+                                <template x-for="(w, idx) in webhooks" :key="w.id || idx">
+                                        <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem">
+                                                <div
+                                                        style="
+                                                                display: flex;
+                                                                justify-content: space-between;
+                                                                align-items: start;
+                                                                margin-bottom: 0.5rem;
+                                                        "
+                                                >
+                                                        <div>
+                                                                <div style="font-weight: 600">Webhook Secret</div>
+                                                                <div
+                                                                        style="
+                                                                                margin-top: 0.25rem;
+                                                                                color: #666;
+                                                                                font-size: 0.85rem;
+                                                                        "
+                                                                        x-text="'ID: ' + w.id"
+                                                                ></div>
+                                                        </div>
+                                                        <div>
+                                                                <span
+                                                                        x-text="w.isActive ? 'Active' : 'Inactive'"
+                                                                        :style="w.isActive ? 'color:green;font-weight:600;' : 'color:#c02626;font-weight:600;'"
+                                                                ></span>
+                                                        </div>
+                                                </div>
+
+                                                <div
+                                                        style="
+                                                                font-family:
+                                                                        ui-monospace, SFMono-Regular, Menlo, Monaco,
+                                                                        'Roboto Mono', monospace;
+                                                                font-size: 0.9rem;
+                                                                word-break: break-all;
+                                                                color: #111;
+                                                        "
+                                                        x-text="w.secret"
+                                                ></div>
+
+                                                <div
+                                                        style="
+                                                                margin-top: 0.6rem;
+                                                                display: flex;
+                                                                gap: 0.5rem;
+                                                                flex-wrap: wrap;
+                                                        "
+                                                >
+                                                        <button @click="copySecret(w.secret)">Copy</button>
+                                                        <button x-show="!w.isActive" @click="activateWebhook(w.id)">
+                                                                Activate
+                                                        </button>
+                                                </div>
+                                        </div>
+                                </template>
+                        </div>
+
+                        <!-- Add Webhook -->
+                        <div style="padding: 1rem; border: 1px solid #e5e7eb; border-radius: 6px">
+                                <form
+                                        @submit.prevent="addWebhook()"
+                                        style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center"
+                                >
+                                        <div style="flex: 1; min-width: 320px">
+                                                <label style="display: block; font-size: 0.9rem; margin-bottom: 0.25rem"
+                                                        >Webhook Secret</label
+                                                >
+                                                <input
+                                                        x-model="newSecret"
+                                                        type="text"
+                                                        placeholder="whsec_..."
+                                                        style="
+                                                                width: 100%;
+                                                                padding: 0.5rem;
+                                                                border: 1px solid #d1d5db;
+                                                                border-radius: 6px;
+                                                        "
+                                                />
+                                        </div>
+                                        <div>
+                                                <button type="submit">Add Webhook</button>
+                                        </div>
                                 </form>
                         </div>
                 </section>
@@ -139,113 +326,195 @@
 </div>
 
 <script>
-        function stripeKeys() {
-                const BASE = '/api/stripe/keys';
+        function stripeAdmin() {
+                const KEYS_BASE = '/api/stripe/keys';
+                const WEBHOOK_BASE = '/api/stripe/webhook';
                 return {
+                        // keys
                         keys: [],
-                        newKeyValue: '',
                         newKeyType: 'public',
+                        newKeyValue: '',
 
+                        // webhooks
+                        webhooks: [],
+                        newSecret: '',
+
+                        init() {
+                                this.fetchKeys();
+                                this.fetchWebhooks();
+                        },
+
+                        /* ---------- Keys API ---------- */
                         async fetchKeys() {
                                 try {
-                                        const res = await fetch(BASE, { credentials: 'same-origin' });
+                                        const res = await fetch(KEYS_BASE, { credentials: 'same-origin' });
                                         if (!res.ok) throw new Error('HTTP ' + res.status);
                                         const data = await res.json();
+                                        // backend returns array of { id, type, key, isActive }
                                         this.keys = Array.isArray(data) ? data : [];
                                 } catch (err) {
-                                        showNotification('Failed to load keys: ' + err.message, 'error');
+                                        notify('Failed to load keys: ' + err.message, 'error');
                                         this.keys = [];
                                 }
                         },
 
                         async addKey() {
-                                if (!this.newKeyValue.trim()) return showNotification('Key required', 'error');
+                                if (!this.newKeyValue.trim()) return notify('Key required', 'error');
                                 try {
-                                        const res = await fetch(`${BASE}/${this.newKeyType}/add`, {
+                                        const res = await fetch(`${KEYS_BASE}/${this.newKeyType}/add`, {
                                                 method: 'POST',
                                                 headers: { 'Content-Type': 'application/json' },
                                                 credentials: 'same-origin',
-                                                body: JSON.stringify({ key: this.newKeyValue }),
+                                                body: JSON.stringify({ key: this.newKeyValue.trim() }),
                                         });
                                         if (!res.ok) throw new Error('HTTP ' + res.status);
-                                        showNotification('Key added', 'success');
+                                        notify('Key added', 'success');
                                         this.newKeyValue = '';
                                         this.fetchKeys();
                                 } catch (err) {
-                                        showNotification('Add key failed: ' + err.message, 'error');
+                                        notify('Add key failed: ' + err.message, 'error');
                                 }
                         },
 
                         async activateKey(id, type) {
                                 if (!id || !type) return;
                                 try {
-                                        const res = await fetch(`${BASE}/${type}/activate`, {
+                                        const res = await fetch(`${KEYS_BASE}/${type}/activate`, {
                                                 method: 'POST',
                                                 headers: { 'Content-Type': 'application/json' },
                                                 credentials: 'same-origin',
                                                 body: JSON.stringify({ id }),
                                         });
                                         if (!res.ok) throw new Error('HTTP ' + res.status);
-                                        showNotification('Activated key', 'success');
+                                        notify('Activated', 'success');
                                         this.fetchKeys();
                                 } catch (err) {
-                                        showNotification('Activate failed: ' + err.message, 'error');
+                                        notify('Activate failed: ' + err.message, 'error');
                                 }
                         },
 
                         async deactivateKey(id, type) {
                                 if (!id || !type) return;
                                 try {
-                                        const res = await fetch(`${BASE}/${type}/deactivate`, {
+                                        const res = await fetch(`${KEYS_BASE}/${type}/deactivate`, {
                                                 method: 'POST',
                                                 headers: { 'Content-Type': 'application/json' },
                                                 credentials: 'same-origin',
                                                 body: JSON.stringify({ id }),
                                         });
                                         if (!res.ok) throw new Error('HTTP ' + res.status);
-                                        showNotification('Deactivated key', 'success');
+                                        notify('Deactivated', 'success');
                                         this.fetchKeys();
                                 } catch (err) {
-                                        showNotification('Deactivate failed: ' + err.message, 'error');
+                                        notify('Deactivate failed: ' + err.message, 'error');
                                 }
                         },
 
                         async deleteKey(id, type) {
                                 if (!id || !type) return;
-                                if (!confirm('Delete this key?')) return;
+                                if (!confirm('Delete this key? This action is irreversible.')) return;
                                 try {
-                                        const res = await fetch(`${BASE}/${type}/delete`, {
+                                        const res = await fetch(`${KEYS_BASE}/${type}/delete`, {
                                                 method: 'POST',
                                                 headers: { 'Content-Type': 'application/json' },
                                                 credentials: 'same-origin',
                                                 body: JSON.stringify({ id }),
                                         });
                                         if (!res.ok) throw new Error('HTTP ' + res.status);
-                                        showNotification('Key deleted', 'success');
+                                        notify('Deleted', 'success');
                                         this.fetchKeys();
                                 } catch (err) {
-                                        showNotification('Delete failed: ' + err.message, 'error');
+                                        notify('Delete failed: ' + err.message, 'error');
                                 }
                         },
 
-                        async copyKey(val) {
+                        copyKey(val) {
                                 try {
-                                        await navigator.clipboard.writeText(val);
-                                        showNotification('Key copied', 'success');
+                                        navigator.clipboard.writeText(val);
+                                        notify('Key copied', 'success');
                                 } catch {
-                                        showNotification('Copy failed', 'error');
+                                        notify('Copy failed', 'error');
                                 }
                         },
 
+                        /* ---------- Webhooks API ---------- */
+
+                        async fetchWebhooks() {
+                                try {
+                                        // backend list endpoint expected: GET /api/stripe/webhook/list
+                                        const res = await fetch(`${WEBHOOK_BASE}/list`, { credentials: 'same-origin' });
+                                        if (!res.ok) {
+                                                // if server doesn't provide list, fall back to fetching active only
+                                                // GET /api/stripe/webhook/active could be implemented server-side; here we try list first.
+                                                throw new Error('HTTP ' + res.status);
+                                        }
+                                        const data = await res.json();
+                                        // expected array of { id, secret, isActive }
+                                        this.webhooks = Array.isArray(data) ? data : [];
+                                } catch (err) {
+                                        // keep UI usable — show an error but don't break keys UI
+                                        notify('Failed to load webhooks: ' + err.message, 'warn');
+                                        this.webhooks = [];
+                                }
+                        },
+
+                        async addWebhook() {
+                                if (!this.newSecret.trim()) return notify('Secret required', 'error');
+                                try {
+                                        const res = await fetch(`${WEBHOOK_BASE}/add`, {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                credentials: 'same-origin',
+                                                body: JSON.stringify({ secret: this.newSecret.trim() }),
+                                        });
+                                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                                        notify('Webhook added', 'success');
+                                        this.newSecret = '';
+                                        this.fetchWebhooks();
+                                } catch (err) {
+                                        notify('Add webhook failed: ' + err.message, 'error');
+                                }
+                        },
+
+                        async activateWebhook(id) {
+                                if (!id) return;
+                                try {
+                                        const res = await fetch(`${WEBHOOK_BASE}/activate`, {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                credentials: 'same-origin',
+                                                body: JSON.stringify({ id }),
+                                        });
+                                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                                        notify('Webhook activated', 'success');
+                                        this.fetchWebhooks();
+                                } catch (err) {
+                                        notify('Activate failed: ' + err.message, 'error');
+                                }
+                        },
+
+                        copySecret(val) {
+                                try {
+                                        navigator.clipboard.writeText(val);
+                                        notify('Secret copied', 'success');
+                                } catch {
+                                        notify('Copy failed', 'error');
+                                }
+                        },
+
+                        /* ---------- helpers ---------- */
                         capitalize(s) {
                                 return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
                         },
                 };
         }
 
-        function showNotification(msg, type) {
-                console.log(`[${type}] ${msg}`);
-                alert(msg);
+        function notify(msg, level) {
+                // minimal notifier - replace with your UI if needed
+                console.log(`[${level}] ${msg}`);
+                try {
+                        alert(msg);
+                } catch (e) {}
         }
 </script>
 

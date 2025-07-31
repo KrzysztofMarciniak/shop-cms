@@ -1,9 +1,10 @@
-package stripe
+package stripe_keys
 
 import (
 	"encoding/json"
 	"net/http"
 	"time"
+	"errors"
 
 	"backend/src/internal/db"
 	"backend/src/internal/middleware"
@@ -11,6 +12,7 @@ import (
 	"backend/src/internal/respond"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 // --- KeyType enum ---
@@ -56,9 +58,9 @@ func activateKey(id primitive.ObjectID, keyT keyType) error {
 	// Deactivate others of same type
 	filter := bson.M{"is_active": true}
 	if keyT == privateKey {
-		filter["PRIVATE_KEY"] = bson.M{"$ne": ""}
+		filter["private_key"] = bson.M{"$ne": ""}
 	} else {
-		filter["PUBLIC_KEY"] = bson.M{"$ne": ""}
+		filter["public_key"] = bson.M{"$ne": ""}
 	}
 
 	_, err = db.UpdateManyIn("stripe_keys", filter, bson.M{"$set": bson.M{"is_active": false, "updated_at": time.Now()}})
@@ -266,7 +268,7 @@ func DeactivatePublicKeyHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func DeactivatePrivateKeyHandler(w http.ResponseWriter, r *http.Request) {
-	DeactivatePublicKeyHandler(w, r) 
+	DeactivatePublicKeyHandler(w, r)
 }
 
 type showKeyResponse struct {
@@ -287,7 +289,6 @@ func ShowKeysHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// fetch all keys
 	keys, err := db.FindManyDecodedIn[models.STRIPE_KEYS]("stripe_keys", bson.M{})
 	if err != nil {
 		respond.ServerErrorWithText(w)
@@ -317,5 +318,76 @@ func ShowKeysHandler(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 
+	respond.JSON(w, http.StatusOK, resp)
+}
+
+// --- Helpers for fetching newest active keys ---
+
+func getNewestActivePrivateKey() (*models.STRIPE_KEYS, error) {
+	filter := bson.M{
+		"is_active":  true,
+		"private_key": bson.M{"$ne": ""},
+	}
+	opts := options.Find().SetSort(bson.D{{Key: "created_at", Value: -1}}).SetLimit(1)
+
+	keys, err := db.FindManyDecodedIn[models.STRIPE_KEYS]("stripe_keys", filter, opts)
+	if err != nil || len(keys) == 0 {
+		return nil, err
+	}
+	return &keys[0], nil
+}
+
+func getNewestActivePublicKey() (*models.STRIPE_KEYS, error) {
+	filter := bson.M{
+		"is_active": true,
+		"public_key": bson.M{"$ne": ""},
+	}
+	opts := options.Find().SetSort(bson.D{{Key: "created_at", Value: -1}}).SetLimit(1)
+
+	keys, err := db.FindManyDecodedIn[models.STRIPE_KEYS]("stripe_keys", filter, opts)
+	if err != nil || len(keys) == 0 {
+		return nil, err
+	}
+	return &keys[0], nil
+}
+
+// Returns the newest active private key string
+func GetActiveStripeKey() (string, error) {
+	keyModel, err := getNewestActivePrivateKey()
+	if err != nil {
+		return "", err
+	}
+	if keyModel == nil || keyModel.PRIVATE_KEY == "" {
+		return "", errors.New("no active stripe key found")
+	}
+	return keyModel.PRIVATE_KEY, nil
+}
+
+// Returns the newest active public key string
+func GetActivePublicStripeKey() (string, error) {
+	keyModel, err := getNewestActivePublicKey()
+	if err != nil {
+		return "", err
+	}
+	if keyModel == nil || keyModel.PUBLIC_KEY == "" {
+		return "", errors.New("no active public stripe key found")
+	}
+	return keyModel.PUBLIC_KEY, nil
+}
+func GetActivePublicKeyHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		respond.MethodNotAllowedWithText(w)
+		return
+	}
+
+	key, err := GetActivePublicStripeKey()
+	if err != nil {
+		respond.BadRequest(w, err.Error())
+		return
+	}
+
+	resp := map[string]string{
+		"public_key": key,
+	}
 	respond.JSON(w, http.StatusOK, resp)
 }

@@ -18,3 +18,12 @@ type STRIPE_KEYS struct {
 	IsActive      bool               `bson:"is_active"`      // Flag to enable/disable key pair
 	Metadata      map[string]string  `bson:"metadata"`       // Custom key-value pairs for flexibility
 }
+
+// `stripe_webhooks`
+type STRIPE_WEBHOOK struct {
+	ID        primitive.ObjectID `bson:"_id,omitempty"`
+	Secret    string             `bson:"secret"`    // Webhook signing secret from Stripe
+	IsActive  bool               `bson:"is_active"` // Only one active at a time
+	CreatedAt time.Time          `bson:"created_at"`
+	UpdatedAt time.Time          `bson:"updated_at"`
+}

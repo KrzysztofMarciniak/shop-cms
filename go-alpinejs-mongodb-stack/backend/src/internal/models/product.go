@@ -10,6 +10,7 @@ import (
 // 'products'
 type Product struct {
 	ID                primitive.ObjectID `bson:"_id,omitempty"`
+	StripeID          string             `bson:"stripeID,omitempty"`
 	SKU               string             `bson:"sku"` // unique stock keeping unit
 	Name              string             `bson:"name"`
 	Description       string             `bson:"description"`

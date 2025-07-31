@@ -30,6 +30,7 @@ var AllRoles = []Role{
 		AllPermissions[15].ID, // api:view
 		AllPermissions[16].ID, // product:history:view
 		AllPermissions[17].ID, // stripe:keys:manage
+		AllPermissions[18].ID, // stripe:webhook:manage
 	}},
 	{ID: primitive.NewObjectID(), Name: "verified_email", Permissions: []primitive.ObjectID{
 		AllPermissions[5].ID,  // review:add

@@ -12,7 +12,8 @@ import (
 	"backend/src/internal/management/product"
 	"backend/src/internal/management/role"
 	"backend/src/internal/management/user"
-	"backend/src/internal/management/stripe"
+	"backend/src/internal/management/stripe_keys"
+	"backend/src/internal/management/stripe_webhook"
 	"backend/src/internal/middleware"
 	"backend/src/internal/register"
 	"backend/src/internal/session"
@@ -80,15 +81,21 @@ func SetupRoutes() http.Handler {
 	protected.HandleFunc("/products/history", product.GetHistoryByID).Methods("GET")
 
 	// Stripe key management
-	protected.HandleFunc("/stripe/keys/public/add", stripe.AddPublicKeyHandler).Methods("POST")
-	protected.HandleFunc("/stripe/keys/private/add", stripe.AddPrivateKeyHandler).Methods("POST")
-	protected.HandleFunc("/stripe/keys/public/delete", stripe.DeletePublicKeyHandler).Methods("POST")
-	protected.HandleFunc("/stripe/keys/private/delete", stripe.DeletePrivateKeyHandler).Methods("POST")
-	protected.HandleFunc("/stripe/keys/public/activate", stripe.ActivatePublicKeyHandler).Methods("POST")
-	protected.HandleFunc("/stripe/keys/private/activate", stripe.ActivatePrivateKeyHandler).Methods("POST")
-	protected.HandleFunc("/stripe/keys/public/deactivate", stripe.DeactivatePublicKeyHandler).Methods("POST")
-	protected.HandleFunc("/stripe/keys/private/deactivate", stripe.DeactivatePrivateKeyHandler).Methods("POST")
-	protected.HandleFunc("/stripe/keys", stripe.ShowKeysHandler).Methods("GET")
+	protected.HandleFunc("/stripe/keys/public/add", stripe_keys.AddPublicKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/private/add", stripe_keys.AddPrivateKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/public/delete", stripe_keys.DeletePublicKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/private/delete", stripe_keys.DeletePrivateKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/public/activate", stripe_keys.ActivatePublicKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/private/activate", stripe_keys.ActivatePrivateKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/public/deactivate", stripe_keys.DeactivatePublicKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys/private/deactivate", stripe_keys.DeactivatePrivateKeyHandler).Methods("POST")
+	protected.HandleFunc("/stripe/keys", stripe_keys.ShowKeysHandler).Methods("GET")
+	protected.HandleFunc("/stripe/keys/public", stripe_keys.ShowKeysHandler).Methods("GET")
+	// Stripe webhook management
+	protected.HandleFunc("/stripe/webhook/add", stripe_webhook.AddWebhookHandler).Methods("POST")
+	protected.HandleFunc("/stripe/webhook/activate", stripe_webhook.ActivateWebhookHandler).Methods("POST")
+	protected.HandleFunc("/stripe/webhook/list", stripe_webhook.ListWebhooksHandler).Methods("GET")
+
 
 
 	// Apply authentication middleware to protected routes

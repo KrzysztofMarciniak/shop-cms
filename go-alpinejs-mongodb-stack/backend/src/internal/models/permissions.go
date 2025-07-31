@@ -33,4 +33,5 @@ var AllPermissions = []Permission{
 	{ID: primitive.NewObjectID(), Name: "api:view", Description: "Able to view api docs"},
 	{ID: primitive.NewObjectID(), Name: "product:history:view", Description: "Able to view products history changes"},
 	{ID: primitive.NewObjectID(), Name: "stripe:keys:manage", Description: "delete, add, activate and deactivate stripe keys."},
+	{ID: primitive.NewObjectID(), Name: "stripe:webhook:manage", Description: "delete, add, activate and deactivate stripe webhooks."},
 }

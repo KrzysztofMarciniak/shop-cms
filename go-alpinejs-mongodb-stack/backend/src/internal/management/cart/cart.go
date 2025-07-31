@@ -10,6 +10,10 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
+	"github.com/stripe/stripe-go/v82"
+	"github.com/stripe/stripe-go/v82/checkout/session"
+	//"github.com/stripe/stripe-go/v82/webhook"
+	"backend/src/internal/management/stripe_keys"
 	"net/http"
 	"time"
 
@@ -811,3 +815,198 @@ func AddItemToCart(w http.ResponseWriter, r *http.Request) {
 
 	respond.OK(w)
 }
+
+func CheckoutProducts(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetCurrentUser(r.Context())
+	if user == nil {
+		respond.UnauthorizedWithText(w)
+		return
+	}
+
+	// Load cart
+	cart, err := db.FindOneDecodedIn[models.ShoppingCart]("shopping_carts", bson.M{"userID": user.ID})
+	if err != nil || cart == nil {
+		respond.BadRequest(w, "Cart not found")
+		return
+	}
+
+	// Only include active items
+	activeItems := []models.ShoppingCartItem{}
+	productIDs := []primitive.ObjectID{}
+	for _, item := range cart.Items {
+		if item.Active {
+			activeItems = append(activeItems, item)
+			productIDs = append(productIDs, item.ProductID)
+		}
+	}
+	if len(activeItems) == 0 {
+		respond.BadRequest(w, "No active items in cart")
+		return
+	}
+
+	// Fetch current product details
+	products, err := db.FindManyDecodedIn[models.Product]("products", bson.M{"_id": bson.M{"$in": productIDs}})
+	if err != nil {
+		respond.ServerErrorWithText(w)
+		return
+	}
+
+	productMap := make(map[primitive.ObjectID]*models.Product)
+	for i := range products {
+		productMap[products[i].ID] = &products[i]
+	}
+
+	// Get active Stripe key
+	stripeKey, err := stripe_keys.GetActiveStripeKey()
+	if err != nil {
+		respond.ServerErrorWithText(w)
+		return
+	}
+	stripe.Key = stripeKey // assign active key
+
+	// Prepare line items
+	lineItems := []*stripe.CheckoutSessionLineItemParams{}
+	for _, item := range activeItems {
+		product := productMap[item.ProductID]
+		if product == nil || product.InStock < item.Quantity {
+			continue
+		}
+
+		lineItems = append(lineItems, &stripe.CheckoutSessionLineItemParams{
+			PriceData: &stripe.CheckoutSessionLineItemPriceDataParams{
+				Currency: stripe.String(string(product.Currency)),
+				ProductData: &stripe.CheckoutSessionLineItemPriceDataProductDataParams{
+					Name: stripe.String(product.Name),
+				},
+				UnitAmount: stripe.Int64(int64(product.Price * 100)), // convert dollars to cents
+			},
+			Quantity: stripe.Int64(int64(item.Quantity)),
+		})
+	}
+
+	if len(lineItems) == 0 {
+		respond.BadRequest(w, "No valid items to checkout")
+		return
+	}
+
+	// Create Stripe checkout session
+	params := &stripe.CheckoutSessionParams{
+		PaymentMethodTypes: stripe.StringSlice([]string{"card"}),
+		Mode:               stripe.String(string(stripe.CheckoutSessionModePayment)),
+		LineItems:          lineItems,
+		SuccessURL:         stripe.String("http://localhost/success?session_id={CHECKOUT_SESSION_ID}"),
+		CancelURL:          stripe.String("http://localhost/cancel"),
+		Metadata: map[string]string{
+			"userID": user.ID.Hex(),
+		},
+	}
+
+	s, err := session.New(params)
+	if err != nil {
+		respond.ServerErrorWithText(w)
+		return
+	}
+
+	respond.JSON(w, http.StatusOK, map[string]string{"sessionId": s.ID})
+}
+
+
+// // StripeWebhook handles Stripe events like checkout.session.completed
+// func StripeWebhook(w http.ResponseWriter, r *http.Request) {
+// 	const MaxBodyBytes = int64(65536)
+// 	r.Body = http.MaxBytesReader(w, r.Body, MaxBodyBytes)
+// 	payload, err := io.ReadAll(r.Body)
+// 	if err != nil {
+// 		http.Error(w, "Request body too large", http.StatusRequestEntityTooLarge)
+// 		return
+// 	}
+
+// 	endpointSecret := os.Getenv("STRIPE_WEBHOOK_SECRET")
+// 	event, err := webhook.ConstructEvent(payload, r.Header.Get("Stripe-Signature"), endpointSecret)
+// 	if err != nil {
+// 		http.Error(w, "Invalid webhook signature", http.StatusBadRequest)
+// 		return
+// 	}
+
+// 	if event.Type == "checkout.session.completed" {
+// 		var session stripe.CheckoutSession
+// 		if err := json.Unmarshal(event.Data.Raw, &session); err != nil {
+// 			http.Error(w, "Invalid session data", http.StatusBadRequest)
+// 			return
+// 		}
+
+// 		userIDHex := session.Metadata["userID"]
+// 		userOID, err := primitive.ObjectIDFromHex(userIDHex)
+// 		if err != nil {
+// 			http.Error(w, "Invalid user ID", http.StatusBadRequest)
+// 			return
+// 		}
+
+// 		// Load user's cart
+// 		cart, err := db.FindOneDecodedIn[models.ShoppingCart]("shopping_carts", bson.M{"userID": userOID})
+// 		if err != nil || cart == nil {
+// 			http.Error(w, "Cart not found", http.StatusBadRequest)
+// 			return
+// 		}
+
+// 		// Fetch product details
+// 		productIDs := make([]primitive.ObjectID, 0, len(cart.Items))
+// 		for _, item := range cart.Items {
+// 			if item.Active {
+// 				productIDs = append(productIDs, item.ProductID)
+// 			}
+// 		}
+// 		products, _ := db.FindManyDecodedIn[models.Product]("products", bson.M{"_id": bson.M{"$in": productIDs}})
+// 		productMap := make(map[primitive.ObjectID]*models.Product)
+// 		for i := range products {
+// 			productMap[products[i].ID] = &products[i]
+// 		}
+
+// 		// Prepare purchase items
+// 		var purchased []models.PurchasedItem
+// 		total := 0.0
+// 		currency := "usd"
+// 		for _, item := range cart.Items {
+// 			if !item.Active {
+// 				continue
+// 			}
+// 			prod := productMap[item.ProductID]
+// 			if prod == nil {
+// 				continue
+// 			}
+// 			total += prod.Price * float64(item.Quantity)
+// 			currency = string(prod.Currency)
+// 			purchased = append(purchased, models.PurchasedItem{
+// 				ProductID: prod.ID,
+// 				Name:      prod.Name,
+// 				Quantity:  item.Quantity,
+// 				UnitPrice: prod.Price,
+// 				Currency:  string(prod.Currency),
+// 			})
+// 		}
+
+
+// 		purchase := models.Purchase{
+// 			ID:              primitive.NewObjectID(),
+// 			UserID:          userOID,
+// 			Products:        purchased,
+// 			TotalAmount:     total,
+// 			Currency:        currency,
+// 			StripeSessionID: session.ID,
+// 			StripePaymentID: session.PaymentIntent.ID,
+// 			Status:          "paid",
+// 			CreatedAt:       time.Now(),
+// 			UpdatedAt:       time.Now(),
+// 		}
+
+// 		_, _ = db.InsertOneInto("purchases", purchase, nil)
+
+// 		// Clear the cart
+// 		cart.Items = []models.ShoppingCartItem{}
+// 		cart.TotalCost = 0
+// 		cart.UpdatedAt = time.Now()
+// 		_, _ = db.UpdateOneIn("shopping_carts", bson.M{"_id": cart.ID}, bson.M{"$set": cart})
+// 	}
+
+// 	w.WriteHeader(http.StatusOK)
+// }
