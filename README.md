@@ -1,4 +1,4 @@
-# shop-sklep
+# shop cms
 street wear clothes shop CMS 
 
 licence: MIT
